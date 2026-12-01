@@ -22,6 +22,16 @@ const (
 func (e DeploymentAction) ToPointer() *DeploymentAction {
 	return &e
 }
+
+// DeploymentActionValues returns every known DeploymentAction value in schema order.
+func DeploymentActionValues() []DeploymentAction {
+	return []DeploymentAction{
+		DeploymentActionPromote,
+		DeploymentActionRollback,
+		DeploymentActionStop,
+		DeploymentActionStart,
+	}
+}
 func (e *DeploymentAction) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

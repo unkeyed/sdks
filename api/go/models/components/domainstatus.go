@@ -25,6 +25,16 @@ const (
 func (e DomainStatus) ToPointer() *DomainStatus {
 	return &e
 }
+
+// DomainStatusValues returns every known DomainStatus value in schema order.
+func DomainStatusValues() []DomainStatus {
+	return []DomainStatus{
+		DomainStatusPending,
+		DomainStatusVerifying,
+		DomainStatusVerified,
+		DomainStatusFailed,
+	}
+}
 func (e *DomainStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

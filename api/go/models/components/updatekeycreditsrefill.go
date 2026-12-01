@@ -14,6 +14,14 @@ func (e UpdateKeyCreditsRefillInterval) ToPointer() *UpdateKeyCreditsRefillInter
 	return &e
 }
 
+// UpdateKeyCreditsRefillIntervalValues returns every known UpdateKeyCreditsRefillInterval value in schema order.
+func UpdateKeyCreditsRefillIntervalValues() []UpdateKeyCreditsRefillInterval {
+	return []UpdateKeyCreditsRefillInterval{
+		UpdateKeyCreditsRefillIntervalDaily,
+		UpdateKeyCreditsRefillIntervalMonthly,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *UpdateKeyCreditsRefillInterval) IsExact() bool {
 	if e != nil {

@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 1e71104d-54d7-4d66-ad20-a43a13855261
 management:
-  docChecksum: 056f3f10138ea4caae3107b043b757a3
+  docChecksum: 42d9917eb61b08f382ebc1dd7b4d23eb
   docVersion: 2.0.0
-  speakeasyVersion: 1.812.1
-  generationVersion: 2.968.17
-  releaseVersion: 4.0.0
-  configChecksum: 7587a4a97a6e8c111ee57f5d3bf473f6
+  speakeasyVersion: 1.813.1
+  generationVersion: 2.969.4
+  releaseVersion: 4.0.1
+  configChecksum: 58e1542f1e23ce4d358d99b43849895d
   repoURL: https://github.com/unkeyed/sdks.git
   repoSubDirectory: api/go
   installationURL: https://github.com/unkeyed/sdks
 persistentEdits:
-  generation_id: 55ebce66-3b5b-4c9a-85bb-a72e054b9082
-  pristine_commit_hash: 7751d850071ae80405cd072708a50463cad0d00f
-  pristine_tree_hash: 5328bdd6c78501db77f5dfd0899ce32178824ed6
+  generation_id: 5925c598-af38-4e21-806c-1718bdcf54e5
+  pristine_commit_hash: c06770177bae3eef6c71b34ec9bd2c57876d7b52
+  pristine_tree_hash: 1b87911974acb7c0004bcb6e59cc23a6f545b28a
 features:
   go:
     additionalDependencies: 0.1.0
@@ -59,6 +59,14 @@ trackedFiles:
     id: 278ed0b2f47c
     last_write_checksum: sha1:cce7c215758ace628f6cda0beb231332c94b53d5
     pristine_git_object: c194cfb408ca12f25f8bc8f99e2641a2914a2be3
+  connections.go:
+    id: ac4365dc1b72
+    last_write_checksum: sha1:bb656192236c9b2216beeb419538e0d1332976bd
+    pristine_git_object: 00b5940d2154f6e7534cf8a470bc0c50b629fe11
+  databases.go:
+    id: 87f8ac17399b
+    last_write_checksum: sha1:81b854ead6e005e8fa51573f3c0c9b1fa6b69916
+    pristine_git_object: 304595c18266d1846c53842f211118cc986a2650
   deployments.go:
     id: ff4c90b3f50f
     last_write_checksum: sha1:eebf6744f6fc1d1c58bd230edd4996ef2cae4d19
@@ -167,6 +175,90 @@ trackedFiles:
     id: ee3d6f2d513e
     last_write_checksum: sha1:82896051751a0bc6484bc8aa9614f07164be1a3e
     pristine_git_object: 73dad17c943f7c3b8e35b8e898a4d4b7e2f51026
+  docs/models/components/connection.md:
+    id: d23163567720
+    last_write_checksum: sha1:45e6068d50bb6d4b339a8ea5a0a581b506c5b844
+    pristine_git_object: 316e0d4d931b2df5aca808a6a4a513687382c6e6
+  docs/models/components/connectionconfig.md:
+    id: cb4a10dc5ab2
+    last_write_checksum: sha1:c92e29843aaf0b94bb975d79d6892dee6b84021e
+    pristine_git_object: 7d9077a3626202f7caba9d717f47c1df68a77b0f
+  docs/models/components/connectionresourcetype.md:
+    id: 4f5678bd21c7
+    last_write_checksum: sha1:42da3dd3e7318d74ca83289b441daafd9826b6c9
+    pristine_git_object: 2d3702062a4b13b51444dd373887a2475423c931
+  docs/models/components/database.md:
+    id: 8d78de203911
+    last_write_checksum: sha1:b38ddf14aacf9e990a6aea69560319aaa542b288
+    pristine_git_object: 56003f87538eb3d4e0b3e579e8eba1da2a9b7f71
+  docs/models/components/databasebranch.md:
+    id: bf19e07a8af0
+    last_write_checksum: sha1:68247299e137fa554a7611a893c4dc1d10359534
+    pristine_git_object: bc9a9662584f8d1bc8138548e4ec78627c2b30c2
+  docs/models/components/databasebranchcluster.md:
+    id: 4636ebc8abff
+    last_write_checksum: sha1:9d1a4aaf8f682365fa2a5df16e6c5126cad82583
+    pristine_git_object: e936eea6796a4a6a326a5cbf21162e5bcad726a7
+  docs/models/components/databasebranches.md:
+    id: 419026d98f13
+    last_write_checksum: sha1:c3a980e400059db7a087316833b577721f943d70
+    pristine_git_object: c7e8ba271f5eb38a4e406921240c767dadc5a487
+  docs/models/components/databasebranchreplicas.md:
+    id: cd42117f3b32
+    last_write_checksum: sha1:3e811924988cda2d45ea40979519b83becdbe43d
+    pristine_git_object: 23660c099c0f3a6f302c1bcb2d67cfb68ffbd260
+  docs/models/components/databasecluster.md:
+    id: 9bf9b43c75d5
+    last_write_checksum: sha1:f7be4403fb4d91c5d0cbfeda36e1bb0ac800cf99
+    pristine_git_object: 2309304778cc61851870e9f21dfe9444e5738847
+  docs/models/components/databasecpu.md:
+    id: 8f99c6ef3a45
+    last_write_checksum: sha1:d610bb7b62cea3ed9e47b7eb68032f46def6de20
+    pristine_git_object: a7d354d947cbca6f43122b91db6b09ed3ead68ee
+  docs/models/components/databasedetails.md:
+    id: e084f5c0fd21
+    last_write_checksum: sha1:ec728949f8c02626cc44eda62d6120ff8ff31453
+    pristine_git_object: e5e3f5a094e5032b2fd9a539c6224a6d81e74d28
+  docs/models/components/databaseengine.md:
+    id: 6843cc15cecc
+    last_write_checksum: sha1:edfe2f9460a5575a3112a692fe7a118590774112
+    pristine_git_object: de0d57f424c00f984e31d5b689559aeab1c03320
+  docs/models/components/databaseerror.md:
+    id: d3597ec824cb
+    last_write_checksum: sha1:89629979fd03ab016f7ae1067373a71ec518d1f2
+    pristine_git_object: 71c2d690c1ff6fae52600af1915f26c182708840
+  docs/models/components/databaselatency.md:
+    id: ceb5d9f16707
+    last_write_checksum: sha1:63fa03c4b0b2b74c4a5e8593475f72fb11807954
+    pristine_git_object: 1c043c066931a74c31351ea41b5637da3a2070da
+  docs/models/components/databasemetrics.md:
+    id: 0898cbc8d3d3
+    last_write_checksum: sha1:c694e6eba8561f3166e8bee24794e58e895bc05b
+    pristine_git_object: a858b4debfcbbf055fd1b0dc3986bf293bee5ffc
+  docs/models/components/databasemetricspoint.md:
+    id: e8ba953586aa
+    last_write_checksum: sha1:96bb31dc08e7adc728e41f5008d4dd7908a612cc
+    pristine_git_object: 81ef3be4a1f157c069fb02028343a9157e9438fb
+  docs/models/components/databaseplanetscale.md:
+    id: 53fd5c7c6849
+    last_write_checksum: sha1:a108c71a262da10b8b91a603eec6379c4c74f55d
+    pristine_git_object: f18d917ad94c3634a513c6b3a473affc878efdaf
+  docs/models/components/databaseregion.md:
+    id: 47b512de7314
+    last_write_checksum: sha1:523cbacffa45cdbca2cf039043b213146bcb7dcc
+    pristine_git_object: 98d43434ad628051c0790b10ba3b2edb450453bc
+  docs/models/components/databaseschema.md:
+    id: 8276b77b9fc8
+    last_write_checksum: sha1:237b415d61e1970a5750ff2091c4e92aed0fc2e9
+    pristine_git_object: 419c1e9881dea5b6a45f72efb7c2de8d02487023
+  docs/models/components/databasestatus.md:
+    id: e60d48ff324c
+    last_write_checksum: sha1:f3c643245cc4bcc4ca3660cdba7bd40df3a0398c
+    pristine_git_object: 236f686a9e0a32af4f41d3070a0d48c72f57be13
+  docs/models/components/databasestorage.md:
+    id: c1531cfa5d46
+    last_write_checksum: sha1:2e139169a7bc368be70823b742d0e97f010da588
+    pristine_git_object: 855c9519f48f770a9938877c06861a7b5ba007c5
   docs/models/components/deployment.md:
     id: 0eb0294c4eec
     last_write_checksum: sha1:49740436748fdafe3558ce0219ebf06b14f8fd7e
@@ -447,6 +539,14 @@ trackedFiles:
     id: 1627c686fe0e
     last_write_checksum: sha1:8ffe2b72c4e8c0b7098c08d0771df26256074544
     pristine_git_object: 2d12bdb9c554a0a35b1af43a5a44fa6fa7439e3b
+  docs/models/components/planetscaleconnectionenvvars.md:
+    id: d08ae094883d
+    last_write_checksum: sha1:fc0ac74f0e04e5689d16266874455745515dcab6
+    pristine_git_object: 6b30985c7083aa2ce5f7b27d235e4692d8e50327
+  docs/models/components/planetscaledatabaseconnectionconfig.md:
+    id: 5f11b1155d53
+    last_write_checksum: sha1:3fa1777119eaf313627ebb10f958fd837927e299
+    pristine_git_object: e35298828778ceb6324d61d7cca9bcbbd3e48989
   docs/models/components/policy.md:
     id: 66c097e1389b
     last_write_checksum: sha1:7dbf9cde0bf32c9efff57cf149e203e4fd960616
@@ -683,6 +783,122 @@ trackedFiles:
     id: 091dc9d81cb8
     last_write_checksum: sha1:f63417601ec29b9767b1d9afbd69d06e30d78787
     pristine_git_object: 0d1d62b20fbec9f301abd28f1d97c08cbe38be86
+  docs/models/components/v2connectionscreateconnectionrequestbody.md:
+    id: 1bb31554f6f2
+    last_write_checksum: sha1:a912072a8a7872d8cf8faf4b8c69d7a0ad95c5aa
+    pristine_git_object: f9eefb889a6e0d9c2bc235b8220807354d483740
+  docs/models/components/v2connectionscreateconnectionresponsebody.md:
+    id: f9099e774423
+    last_write_checksum: sha1:b976c7a8f8f1da5fbf46b66c28ed1352a31cda47
+    pristine_git_object: 5d2eb392e2d6fcf02332a794155857431696f383
+  docs/models/components/v2connectionscreateconnectionresponsedata.md:
+    id: 43fca3ebb84f
+    last_write_checksum: sha1:abe02c04538e2b130aff48608b306f3bad7f1a38
+    pristine_git_object: cdb456313152135254e23fd41d2750e8c11adc04
+  docs/models/components/v2connectionsdeleteconnectionrequestbody.md:
+    id: b86d7a1cddd0
+    last_write_checksum: sha1:6067385cc2ebda60dc4bfd58e2eb1f24416ca15c
+    pristine_git_object: 4b31830ded023c8802e6b87051f7378671137c04
+  docs/models/components/v2connectionsdeleteconnectionresponsebody.md:
+    id: bab776820af3
+    last_write_checksum: sha1:da3ce650579dee03496577825d95238a5737d286
+    pristine_git_object: e7b1d1d52e17022a838dca5174c796f8c8499124
+  docs/models/components/v2connectionslistconnectionsrequestbody.md:
+    id: bd5dee202154
+    last_write_checksum: sha1:e82f6c81e4e151a8b76b1a8d41b197a4e4cee36e
+    pristine_git_object: 7a28fdf9047870b00237653d313bfde8d1955f5d
+  docs/models/components/v2connectionslistconnectionsresponsebody.md:
+    id: 63d81e2ef049
+    last_write_checksum: sha1:ad1358af3c73a1bcb8d657afe2699a59faf851cb
+    pristine_git_object: 51b93fd4dd3a0dc3c020eb406decd781b764c4da
+  docs/models/components/v2connectionsupdateconnectionrequestbody.md:
+    id: bb0aaebf36e3
+    last_write_checksum: sha1:870f8dda04a37c0e74148b7be4ad82956e964668
+    pristine_git_object: a9f1606c1d76ea1037a511712b52b3eb811d432d
+  docs/models/components/v2connectionsupdateconnectionresponsebody.md:
+    id: 4d07093ed778
+    last_write_checksum: sha1:8768e7cfe05228c75082ea10be5837666d2c1daa
+    pristine_git_object: c77ea632e69a6dfefe9d7928f5a9b0b9785861f8
+  docs/models/components/v2databasesconnectdatabaseplanetscale.md:
+    id: 6159dc674e80
+    last_write_checksum: sha1:efdcec342942fb5729f28dcbb763b092d2a7d334
+    pristine_git_object: b15e3f82e814e7ccdc00444deb59ab961a2cae36
+  docs/models/components/v2databasesconnectdatabaserequestbody.md:
+    id: f679335e6a0a
+    last_write_checksum: sha1:21e5c3b9b11511acb848213e285fcba3ce7a0aa4
+    pristine_git_object: cdb80b3d5d79df481bf51f6c592cbef9f7fb731a
+  docs/models/components/v2databasesconnectdatabaseresponsebody.md:
+    id: c750488527f6
+    last_write_checksum: sha1:b16e10237e766708b16f88135fa0e56a22a28426
+    pristine_git_object: 40e37b447706a0cb6aeaf18a0f61e4a5128da2fe
+  docs/models/components/v2databasesconnectdatabaseresponsedata.md:
+    id: 0fd64d508bbe
+    last_write_checksum: sha1:fb0d8803d8f1f0e69ce182fad65a1838f24d7b95
+    pristine_git_object: bdb083455e84ec8e7f49d38c39c5f04a41789e1f
+  docs/models/components/v2databasescreatebranchcluster.md:
+    id: db9901a441ec
+    last_write_checksum: sha1:daece49a7c567a0f28ce888cc9a4e1993f2f7935
+    pristine_git_object: e90b585c0c84adba5334860e8e7607fd85f0d667
+  docs/models/components/v2databasescreatebranchrequestbody.md:
+    id: 513e50ddb7b8
+    last_write_checksum: sha1:d73acc7a6c409cfc6ca6b9c85aa2fc8f5615b61f
+    pristine_git_object: 66c0a62c9ab0a52b0c92f86b2c4098a651c1740d
+  docs/models/components/v2databasescreatebranchresponsebody.md:
+    id: de8f584733fb
+    last_write_checksum: sha1:2724e35d77b50bd6b24eb0f0c2bc260f6185a3d8
+    pristine_git_object: 15b2c850258035ad8e32b33bce3fce01b015a579
+  docs/models/components/v2databasescreatebranchresponsedata.md:
+    id: 3112f605b5f2
+    last_write_checksum: sha1:fdb14255097c3434926fcf81ecb936062118706b
+    pristine_git_object: 22107d8baa43d655b3f0e50a88a968a6bf0f12b2
+  docs/models/components/v2databasescreatedatabasecluster.md:
+    id: 89545e5d4db8
+    last_write_checksum: sha1:e3539980829967e9385fd27477d13de8b542ccb8
+    pristine_git_object: d2120bf6b3a705d3edf04b0a43715408a5a46809
+  docs/models/components/v2databasescreatedatabaseplanetscale.md:
+    id: 881b5171e813
+    last_write_checksum: sha1:1b61ed6aac027567033713318019d4c900e7a34a
+    pristine_git_object: ef4ebd01c4ebab4aabbbf1ff15497b104ee40971
+  docs/models/components/v2databasescreatedatabaserequestbody.md:
+    id: d4128153e328
+    last_write_checksum: sha1:96d1f69f2f0b7b151d2ba840016875aee45145b7
+    pristine_git_object: 237146a857221acb0175316a483272f6b09568f5
+  docs/models/components/v2databasescreatedatabaseresponsebody.md:
+    id: 3704456f6381
+    last_write_checksum: sha1:4c64aabb12889c726f61e368fd196afe5bbf79d3
+    pristine_git_object: 3c7b497f4c25785832798f234c195038cc719857
+  docs/models/components/v2databasescreatedatabaseresponsedata.md:
+    id: 0295b22d68f8
+    last_write_checksum: sha1:f5006a1fbed6f622abc6931e6d171de00b0bfaf6
+    pristine_git_object: a9001db36c93863b3df446302fc5f9cda0e663eb
+  docs/models/components/v2databasescreatedatabasestorage.md:
+    id: c0a8d589638e
+    last_write_checksum: sha1:c1558f94c32e8291df395b3e33bece2cce50446e
+    pristine_git_object: c3d646fcfdbb9f8e45cc6cc89fb8df62778107cf
+  docs/models/components/v2databasesdisconnectdatabaserequestbody.md:
+    id: 0906b810d781
+    last_write_checksum: sha1:83541c12a32c2ecf35bdb3cf326b600cacb2c92c
+    pristine_git_object: 5fb809e669a9935c864bba2e2977b470b020a9b4
+  docs/models/components/v2databasesdisconnectdatabaseresponsebody.md:
+    id: 2b3616bbc4f6
+    last_write_checksum: sha1:bfa9cf28d2e3973f52fa69820f8fdda0786a86d9
+    pristine_git_object: acf79ed9516cac86368de89095c944660ea75765
+  docs/models/components/v2databaseslistbranchesrequestbody.md:
+    id: 2f5b0b6dcb47
+    last_write_checksum: sha1:b05a68a65a6ba17dff4ca50be36455d2903587aa
+    pristine_git_object: c3491c43d26fd9f2791a20f4cf1714a4f567213a
+  docs/models/components/v2databaseslistbranchesresponsebody.md:
+    id: a51cb515d878
+    last_write_checksum: sha1:25cb4aa83ffca859450ae81da161d3614cbbbe4c
+    pristine_git_object: e26d8b20bf69b726322146d9f0029f4d8c5c6e5f
+  docs/models/components/v2databaseslistdatabasesrequestbody.md:
+    id: a10749deaa30
+    last_write_checksum: sha1:4f4f564c7e2ef8bf33a4b9b0561d0a3cf4cdb7e6
+    pristine_git_object: 64ef6d829509b75a2b103b1b4dbc7252733a0c12
+  docs/models/components/v2databaseslistdatabasesresponsebody.md:
+    id: 4a707527ceab
+    last_write_checksum: sha1:fcc92fce33de8009179ccf3c97fddbf32f6f5a02
+    pristine_git_object: 4c1aaf06c415ce5f366be9f4a9ea4199c0a0224f
   docs/models/components/v2deploycreatedeploymentrequestbody.md:
     id: 2a2d89cabd54
     last_write_checksum: sha1:da9761f624e23e5256294eb503601e37b6a82c7e
@@ -983,6 +1199,74 @@ trackedFiles:
     id: cd1f76aa1f0a
     last_write_checksum: sha1:40b66aa0ddcb71543b6a04cfc98a57915c834d23
     pristine_git_object: 28ca48ad9466d05b8ac2c9c643d7279884abc27d
+  docs/models/components/v2integrationsplanetscaleconnectaccountresponsebody.md:
+    id: 7c3983625137
+    last_write_checksum: sha1:686deee6d1aa7c4998305317309b72ab9f52550a
+    pristine_git_object: 472515f8162e20a69eedf2376a9bb5dabfe64d6a
+  docs/models/components/v2integrationsplanetscaleconnectaccountresponsedata.md:
+    id: 2b5628465f73
+    last_write_checksum: sha1:20f27357384542b5a62911b6372e550572bffc2e
+    pristine_git_object: 9aec012f6e071ced814cfa5d1dc08d35630fe37a
+  docs/models/components/v2integrationsplanetscaledisconnectaccountresponsebody.md:
+    id: 9270f32e7dda
+    last_write_checksum: sha1:ae5ff534cccd1de143a6ce32bef45f9650a32448
+    pristine_git_object: baf8b352fc54d826e08770ab9360fbbcb223b292
+  docs/models/components/v2integrationsplanetscalelistclustersizesarchitecture.md:
+    id: 00831874984f
+    last_write_checksum: sha1:eab490de49150c0d32ce60cf168a22cb20f7885e
+    pristine_git_object: d4deb8ef53477e9075a04fd88a3ed3453fb41c28
+  docs/models/components/v2integrationsplanetscalelistclustersizesmonthlyprice.md:
+    id: 87198e690d4a
+    last_write_checksum: sha1:5673c6c39652ef2e7184a92f0e11dcb1c9a2cb09
+    pristine_git_object: 13f03813a0178af43d2dc4923f263206d4209f56
+  docs/models/components/v2integrationsplanetscalelistclustersizesrequestbody.md:
+    id: d3e4256a38d0
+    last_write_checksum: sha1:8c010cdcc1f656f7189fc9fa98e9429db314e896
+    pristine_git_object: a6d96e4f62ea5c32129069ed0390b5e224689ccc
+  docs/models/components/v2integrationsplanetscalelistclustersizesresponsebody.md:
+    id: af8dab60ff26
+    last_write_checksum: sha1:008da612e54dfeb94cc56f16fd4c0c5fe92b5c1c
+    pristine_git_object: 7726d8fcd0659385ae9425fa32783b7a12f35246
+  docs/models/components/v2integrationsplanetscalelistclustersizesresponsedata.md:
+    id: 1116dbdaffe8
+    last_write_checksum: sha1:91fc9866f687630e3718b7566080abbc6530fa8e
+    pristine_git_object: 94053edb90a4490f2e325c5fa591af6f327bcf1b
+  docs/models/components/v2integrationsplanetscalelistorganizationdatabasesrequestbody.md:
+    id: 3c6fd15420a8
+    last_write_checksum: sha1:790a409420185395c69794fa1a428f3c4c42e2ff
+    pristine_git_object: e36c591d7a8f4f241933c3e805e3618de843c99a
+  docs/models/components/v2integrationsplanetscalelistorganizationdatabasesresponsebody.md:
+    id: cf0589ff767b
+    last_write_checksum: sha1:e1c1c6005d791c6ad9252099fe411c45f761dc71
+    pristine_git_object: 98efeb0199e04a9a0214b7ea16936eb244c97f9a
+  docs/models/components/v2integrationsplanetscalelistorganizationdatabasesresponsedata.md:
+    id: 68d719f1b9ea
+    last_write_checksum: sha1:1aa0d872e8ab5f1323cd9f82a7667b4cafbc3a50
+    pristine_git_object: e5bdcaf545149efb64597eb16e849ece457c8f44
+  docs/models/components/v2integrationsplanetscalelistorganizationsrequestbody.md:
+    id: 20ed3c641937
+    last_write_checksum: sha1:b5762fee545c6ba00d1e9b9740740907da91673a
+    pristine_git_object: 31362d852d7de3f3f776e3afec7f2d7f0e94fb01
+  docs/models/components/v2integrationsplanetscalelistorganizationsresponsebody.md:
+    id: 9187e252509c
+    last_write_checksum: sha1:b3434734c9ec1eb4f60038c58601ba0fcd6e903a
+    pristine_git_object: 07527814528d6c7235c6805154f807f6e2053e25
+  docs/models/components/v2integrationsplanetscalelistorganizationsresponsedata.md:
+    id: 87e379359d88
+    last_write_checksum: sha1:7aa353db4bd90903e04f20a77959987ce5b82f59
+    pristine_git_object: 03bb40743676339074cf49c9f383ec23bd9f59db
+  docs/models/components/v2integrationsplanetscalelistregionsrequestbody.md:
+    id: e49946bc2e95
+    last_write_checksum: sha1:3d7ca42edbf4a8bed445b6061c111aae56c06a20
+    pristine_git_object: 82a1a04f49c6d8f876efc56d6bace0f756c37f53
+  docs/models/components/v2integrationsplanetscalelistregionsresponsebody.md:
+    id: b74a601f3ff7
+    last_write_checksum: sha1:92b932b50511be97f3573db9bedf89e8c999165d
+    pristine_git_object: d36b059e56648d01ef98e5bba8e7ec736cfaf509
+  docs/models/components/v2integrationsplanetscalelistregionsresponsedata.md:
+    id: 2f017239861f
+    last_write_checksum: sha1:68d036d8631ebfb66b908ea94c6cdb1660c95728
+    pristine_git_object: 23012f8bb3a2b1a678b660c2c9d9824ff653b7ec
   docs/models/components/v2keysaddpermissionsrequestbody.md:
     id: 229de51ea7ce
     last_write_checksum: sha1:718f9561497f70e81c0889ebb3153407b1a6bd82
@@ -1827,6 +2111,46 @@ trackedFiles:
     id: 56bb5a10507f
     last_write_checksum: sha1:45b9605fd455b43f74bcb4993578d6f60b679646
     pristine_git_object: 363cc7097b16858424c0dc25c138060ecaecffbf
+  docs/models/operations/connectionscreateconnectionresponse.md:
+    id: d36fd48a4f1e
+    last_write_checksum: sha1:267abf0d7a6cd5053990f49a1ad6b0b6a6d6b217
+    pristine_git_object: 73f32b0b4cbced32e0a1364e640cf019b86009e9
+  docs/models/operations/connectionsdeleteconnectionresponse.md:
+    id: 489224d69747
+    last_write_checksum: sha1:e2e4be07b39f7bbbdef8aee22b9e94f03973479f
+    pristine_git_object: 56dd591a487981d93c5ccefc3125db797407622a
+  docs/models/operations/connectionslistconnectionsresponse.md:
+    id: 991878b00101
+    last_write_checksum: sha1:05d08e8bee3291d65184f11f36d5c1a472dfac93
+    pristine_git_object: 31180b3a90a932c64374706fb0270140950f49b2
+  docs/models/operations/connectionsupdateconnectionresponse.md:
+    id: 7baeabebfd1b
+    last_write_checksum: sha1:0f164928ac42ea02f168a5550b940b541cc671a1
+    pristine_git_object: 45131ce32f28f684f7dff917e1d7a1f7ad72b95d
+  docs/models/operations/databasesconnectdatabaseresponse.md:
+    id: 6e93444b31c4
+    last_write_checksum: sha1:d0f2b377783e7680874ce06eb64d357be10fe8e8
+    pristine_git_object: b21f64e71d1ba96e48c0bc0cb0083b210e0063bb
+  docs/models/operations/databasescreatebranchresponse.md:
+    id: 64034c2fa8c9
+    last_write_checksum: sha1:b7bd9b0cf1024d1338edefc49fb3e0c4cfe6b97f
+    pristine_git_object: 905897338bc39bda4d9d194923a4ccd1c674d08c
+  docs/models/operations/databasescreatedatabaseresponse.md:
+    id: 5cb119d6f9f0
+    last_write_checksum: sha1:d7886c20df37ed81b3a81bf916b2a1192a9aec1b
+    pristine_git_object: 8e23a4e1b494b061de95e4dad290e127f7dee595
+  docs/models/operations/databasesdisconnectdatabaseresponse.md:
+    id: ad51163d90a9
+    last_write_checksum: sha1:4d10f9780ab5b295ac2e4181c0dfa1e17d5c4cd2
+    pristine_git_object: 8077f2b05ee9d10a5815c32631d364d8697c01bb
+  docs/models/operations/databaseslistbranchesresponse.md:
+    id: b9a81a93aa7a
+    last_write_checksum: sha1:78b816d7ffec6395d0676500e5ce8db90f9b3e4b
+    pristine_git_object: 6c9601d3846f2c53f1651b5b08e5f836d3e73648
+  docs/models/operations/databaseslistdatabasesresponse.md:
+    id: 3d531ee69013
+    last_write_checksum: sha1:6d2778a373d0a92327fc31800c579ff9ac697bed
+    pristine_git_object: 385d3255ad9cc1d2397919341c01be28a26fc62b
   docs/models/operations/deploycreatedeploymentresponse.md:
     id: 73d7f347d04a
     last_write_checksum: sha1:bde021547eb5db124fb4a8c9349063f4132bd127
@@ -1959,6 +2283,30 @@ trackedFiles:
     id: c0b841472911
     last_write_checksum: sha1:a0224be2df1bb225e5c0700e80d05bf8d4e44562
     pristine_git_object: c97dd2af7347afd45b217f38ba4083fbb8c22845
+  docs/models/operations/integrationsplanetscaleconnectaccountresponse.md:
+    id: 5acbb658d046
+    last_write_checksum: sha1:96d32e807d06f72aeb9c6fe656b104422f666f9c
+    pristine_git_object: cc878ff326937602f65817fae98c367e637f07d3
+  docs/models/operations/integrationsplanetscaledisconnectaccountresponse.md:
+    id: f5a4d5efef44
+    last_write_checksum: sha1:57cfd0ccb9fe50d3715b156ca9e914761cb5a522
+    pristine_git_object: 9f0efb372dee5c210eb5540601097c635cb83b0e
+  docs/models/operations/integrationsplanetscalelistclustersizesresponse.md:
+    id: fb2548589d0e
+    last_write_checksum: sha1:f37fc9ee95e5b325ae6d312758856878b43f047d
+    pristine_git_object: 4b1958a8c0e7b0559456dbd79c7d43abaccfd4a5
+  docs/models/operations/integrationsplanetscalelistorganizationdatabasesresponse.md:
+    id: d3e75f7b950e
+    last_write_checksum: sha1:aee61ea73ac4fd1a28fac34e2fcd1a4e08fa5d68
+    pristine_git_object: a15a4d09b3a16aac491634504786cb48788452e1
+  docs/models/operations/integrationsplanetscalelistorganizationsresponse.md:
+    id: 6248e32b3c2c
+    last_write_checksum: sha1:1b261f64cd8da0c97bf024250ace4c7ea7d0588c
+    pristine_git_object: a6a917a715fce9650be0319a47143c4d324284b1
+  docs/models/operations/integrationsplanetscalelistregionsresponse.md:
+    id: 5f69c6d68686
+    last_write_checksum: sha1:8d957d8ed66dd312ec9cc77bccaff0c61300982a
+    pristine_git_object: d6656563f73bd964afebe180232400723bbd65bc
   docs/models/operations/keysaddpermissionsresponse.md:
     id: 38fdfb6e7616
     last_write_checksum: sha1:ca223c0d6f7f91a272eec6d51b7a7a211316a790
@@ -2267,6 +2615,14 @@ trackedFiles:
     id: 9c9c1a6527a3
     last_write_checksum: sha1:221d83eb92a89301cb65510759c154fb215db815
     pristine_git_object: a69a7605fa1de9cacc4278984ead578e451a15a3
+  docs/sdks/connections/README.md:
+    id: 3ef8931411ea
+    last_write_checksum: sha1:68f1a68201c239ddd6678d742161271e1f98b491
+    pristine_git_object: cae354bda11ed52424e26e042496727b9c4e0675
+  docs/sdks/databases/README.md:
+    id: 6c473ff0c329
+    last_write_checksum: sha1:4d7e8e4115832fe0f824bca8881bb4979988f9b3
+    pristine_git_object: bf61ef6a03615fb1bbf8750f1ad57bc6095dfd6b
   docs/sdks/deployments/README.md:
     id: e7c5559ab768
     last_write_checksum: sha1:1cfd13b8bc5941a056ac95294a7de0ba712ac34a
@@ -2307,6 +2663,10 @@ trackedFiles:
     id: 2e4061ce50d4
     last_write_checksum: sha1:389d48628bc3e7cfe5a8abc2980c086f9a769919
     pristine_git_object: 9032ec2e50b6de4effe4ad8eca32a9aa98db321c
+  docs/sdks/planetscale/README.md:
+    id: 7adcc9d3704c
+    last_write_checksum: sha1:7b2ad2d5234375c5d8d06160c364f9df48288d11
+    pristine_git_object: b854eead2a748e7c07addb18f0b3358667e09536
   docs/sdks/portal/README.md:
     id: 130ac1af4c35
     last_write_checksum: sha1:8fdb4cc154e955b1905d54395e2fe49546b9476d
@@ -2351,6 +2711,10 @@ trackedFiles:
     id: 55f83ce2dd53
     last_write_checksum: sha1:b6f1299615120e13476eae6a45d696c511211bf3
     pristine_git_object: 3f3a9de47cfbf4abb0b353b62e67df2ab6ed871f
+  integrations.go:
+    id: a4c798ef8218
+    last_write_checksum: sha1:b70dbd54a09b5a0d591d325265ec143f922947fb
+    pristine_git_object: a9aa64f064dc54625725914fa4fe7ec2a6bbde02
   internal.go:
     id: 61379923606a
     last_write_checksum: sha1:daee727534f9d64f6ecbc1b2689e92bd1c9c3750
@@ -2485,8 +2849,8 @@ trackedFiles:
     pristine_git_object: 7fba2d132fa03c21d50615e3ea70beab86cda472
   models/components/app.go:
     id: 9c69c824fb8f
-    last_write_checksum: sha1:7972959a7239236e49d62bddd29b10730ca3437c
-    pristine_git_object: e3ea39fa0aedc1dfc5d90bd70654c125b3bcfbfb
+    last_write_checksum: sha1:709a43733b727c6dd4b5450ec4309f50e7019458
+    pristine_git_object: a348a30c39641206fd84baddb44ab2c2e4a631c0
   models/components/appgit.go:
     id: 69457e545d93
     last_write_checksum: sha1:c1b1a41099c2aa96f5ddfce06aef5d723af3509f
@@ -2525,16 +2889,100 @@ trackedFiles:
     pristine_git_object: 151f6348b11f3b432e6438f2da9bf33fcca514a1
   models/components/buildlogoutput.go:
     id: 346c78a7ffb9
-    last_write_checksum: sha1:2c3beaa406fd3ac2375f197ef1028ded0783e697
-    pristine_git_object: baa0f61055e909e153a6c4107f8d7811bf2de548
+    last_write_checksum: sha1:3ef3651836097a471aec391fb556e85a4d26b04e
+    pristine_git_object: f3e54229d839c548d9556efea7dbb37677055cc0
+  models/components/connection.go:
+    id: ec3cda6288e4
+    last_write_checksum: sha1:4e74a6b4a2ba1eb11b361af36ad154270c65d39a
+    pristine_git_object: 0a7ebe0223d527dc82de9e8aa677b2ca3cff03e4
+  models/components/connectionconfig.go:
+    id: b58e9d69086a
+    last_write_checksum: sha1:846c7a82cc0cf396aaaef0f5e42fcd002579df14
+    pristine_git_object: 580ebef975c79e609cf1dd287abb0384cef0a85b
+  models/components/connectionresourcetype.go:
+    id: 3d3056bb3209
+    last_write_checksum: sha1:c71e1880bef3d1ddf52574fb5c15497f0b199b70
+    pristine_git_object: 718968f1ec40479dd4462211fe84a0b60772a29c
+  models/components/database.go:
+    id: 43171ba5248f
+    last_write_checksum: sha1:678f912cfe745c2208f0808fff7ce4f48a7e8528
+    pristine_git_object: 61fb4fc96f56ae8420aee336a4ed8732fa2dddf7
+  models/components/databasebranch.go:
+    id: b163aa100d8f
+    last_write_checksum: sha1:2c7cb6e21d427a23b40d507365e838c9fc7e2460
+    pristine_git_object: 8468c03d932c00132489365257c5ffa783793c67
+  models/components/databasebranchcluster.go:
+    id: 1767ae73e1d0
+    last_write_checksum: sha1:a192f31d5ed3a42b9075e4bec6f4e0aaeffd14b0
+    pristine_git_object: e22f3dba4480cb389b1b44088326b142aec4c9ed
+  models/components/databasebranches.go:
+    id: 4653dd7fecff
+    last_write_checksum: sha1:a32541b6d623a975dcf6e6e292e4307810faa1bb
+    pristine_git_object: 2a5a05eae33ea0bf57a0a2700c91dc8a47f58030
+  models/components/databasebranchreplicas.go:
+    id: 6b8958564b7d
+    last_write_checksum: sha1:458c35d8fc31cfc564565930e0dc5ea373e2440b
+    pristine_git_object: f134195cb7d8185a6891b497c01a2e2f52707f4f
+  models/components/databasecluster.go:
+    id: 0d5cd6852cc5
+    last_write_checksum: sha1:3b4e58df8139260a6594144530e7f908fb1f3db2
+    pristine_git_object: 74b0b1d2e60e740af55739c2be34d6ae198d0b12
+  models/components/databasecpu.go:
+    id: e96a999d4360
+    last_write_checksum: sha1:42e6a8fe73989b79a685d0ff052dd32c058ea186
+    pristine_git_object: d10a78106fc771433e5a788fd3eae0a88d926b5d
+  models/components/databasedetails.go:
+    id: 4c37631dc00c
+    last_write_checksum: sha1:7adf231175af1463dfb7f7af708cf08dd732c9d0
+    pristine_git_object: f66b00b209b7dfaabc94e099a85d544586b7b596
+  models/components/databaseengine.go:
+    id: da52df83e2f1
+    last_write_checksum: sha1:7ace592d35cb69abb64bc6cf6ccecfc3fcf179d4
+    pristine_git_object: 215c46ddf090448c7dba0b01a15ff397d42a7fbd
+  models/components/databaseerror.go:
+    id: 06eea5307d5c
+    last_write_checksum: sha1:04d43b66425dbf5f789a69bd23e0dc0f939352b5
+    pristine_git_object: 71dcc15b8342223bdccd3cf52d7a61d46c30d3b4
+  models/components/databaselatency.go:
+    id: e7b82dba38b7
+    last_write_checksum: sha1:4b2b8c16462fa6e2c047cd710c51db8b43caa1ef
+    pristine_git_object: 3a0d2f18609f89ecaec1d0968ae8d503f4a79ec5
+  models/components/databasemetrics.go:
+    id: e577f1cf7e77
+    last_write_checksum: sha1:86f37f40a196c95e5804630d027ff34e02efa212
+    pristine_git_object: 9fd6269b6085c55d401d72a97479818bda993134
+  models/components/databasemetricspoint.go:
+    id: d6ed93a96351
+    last_write_checksum: sha1:51cf687cd5c08e27d2e90e6359a06d15d0365ff1
+    pristine_git_object: 09577561fbcefbe8dce34022f85d438dbc51ba32
+  models/components/databaseplanetscale.go:
+    id: c7b928468b3c
+    last_write_checksum: sha1:ab29a101a6cea792c429ba99ab693ec27eed48a6
+    pristine_git_object: de40ac8534dc9fad1d039bbd4d433784d317d90e
+  models/components/databaseregion.go:
+    id: 4ad1a504f4de
+    last_write_checksum: sha1:4503b4633965e42d1aa0c25fae73697d262c7cec
+    pristine_git_object: a072e80cf15fabd24f3ba2f212ab20b785bf997a
+  models/components/databaseschema.go:
+    id: 539be03f9c08
+    last_write_checksum: sha1:45394071d18b923afa21dff1d1dccd50fce7fa99
+    pristine_git_object: 583430ba37e37848da2bb48a6efb763d0713d730
+  models/components/databasestatus.go:
+    id: 3a96add20b83
+    last_write_checksum: sha1:81b2d8a41fa243aa48117a865718f4eb88ece46e
+    pristine_git_object: bf406a78ef0ed28d347df34c15768fd5627ac3da
+  models/components/databasestorage.go:
+    id: 7af91b19e7f6
+    last_write_checksum: sha1:7d0a29ae69857c019da7a21a89e489a85b0d3adc
+    pristine_git_object: 7861e0adfaf6f610739268420b6d74113d92c4a1
   models/components/deployment.go:
     id: d0df92eda537
     last_write_checksum: sha1:4665ea866c84ae1ab68a36fb10d5f50fed29163c
     pristine_git_object: c394021fb12a722e028f95b4d47507b80d0810d3
   models/components/deploymentaction.go:
     id: d82bb6e55190
-    last_write_checksum: sha1:adf5d9d3f496f64806847739acb441758f27ecea
-    pristine_git_object: f6bc6b5446b7363568f156d06c116faf9b2bca64
+    last_write_checksum: sha1:b6fb751bad34dba37e849426d1064b5ce132f834
+    pristine_git_object: 523d27adbfb9be212b54ceea5b68c685b65639f4
   models/components/deploymentdocker.go:
     id: b7e3fe22b32b
     last_write_checksum: sha1:c9cf789213c05743e563b0380868f1b266b45279
@@ -2545,12 +2993,12 @@ trackedFiles:
     pristine_git_object: f03db3429022d76b6884aa6f5591fa9048979657
   models/components/deploymenterrorcode.go:
     id: 85e5c7f7b39e
-    last_write_checksum: sha1:1abbcd94695110b9eff735e54cfb8111418e6c29
-    pristine_git_object: 611d3666ae01e106df5fdb93f70a60fe196e131f
+    last_write_checksum: sha1:055694d9f5fb18c1e79e1c38dab379931af55099
+    pristine_git_object: 11964422cb659ad03e04817990216616ee224bd4
   models/components/deploymentexitreason.go:
     id: db88750501d4
-    last_write_checksum: sha1:61df13550c74185801ba8bc4ee8a7930184150cb
-    pristine_git_object: 12509fe9ec146564d0356bb28e70a385fc54ad16
+    last_write_checksum: sha1:7bea571f6699c8c0372cb701f352f63443493345
+    pristine_git_object: 8e8b94423545cc17aaede43ee1c168039973e668
   models/components/deploymentgit.go:
     id: abbcfbbed6d2
     last_write_checksum: sha1:dc880cea5155adcddcea65d1c3570ff850e38ad0
@@ -2569,8 +3017,8 @@ trackedFiles:
     pristine_git_object: 420687becacc446c165e3f2645281a1834753e5f
   models/components/deploymentissuetype.go:
     id: f45b076f1282
-    last_write_checksum: sha1:2275703e76c2fab9508172c609eae8a4d08ebf8b
-    pristine_git_object: 1a1dd4174924ee6e3f8cfc00024f5a49e7dd05aa
+    last_write_checksum: sha1:1fd5e7c45c6f7efb5b1083614713260326a33a2c
+    pristine_git_object: e895e58f511458d6c9f6458435b6e1e169ea3028
   models/components/deploymentruntime.go:
     id: 467dac7c68ab
     last_write_checksum: sha1:6c733ce9ae8a84920d1467b9e676729381f365b8
@@ -2593,20 +3041,20 @@ trackedFiles:
     pristine_git_object: ea8c479abf7b4386853929bf33aa73a6eb00c2d3
   models/components/deploymentstatus.go:
     id: 2d94de17bb1a
-    last_write_checksum: sha1:a9961f3226898123633504ce9ee4520c25f9489a
-    pristine_git_object: b82da5ffde37e65c07f88b0c03996b2f5d59193a
+    last_write_checksum: sha1:3e98a39c503ca1f884e11eb8a0fa2cb797f2fea5
+    pristine_git_object: 455a73b2171212ea3e374088cda397b57e318cab
   models/components/deploymenttrigger.go:
     id: 4ab69d2a1dce
-    last_write_checksum: sha1:685b482229a95e7f5198c63fe8a3576436e99630
-    pristine_git_object: 7ee0e5948f8818b18a3cb677df9f96655bba90f5
+    last_write_checksum: sha1:d9c30b201f8863cfa21505daf3394af8848a1e30
+    pristine_git_object: c9644bbd977f88d171a1254c6c33804c8a4dc508
   models/components/deploymenttriggeractor.go:
     id: 421a20b3358b
-    last_write_checksum: sha1:7db235c8771aeb46ffb45d602a6821690dde95c8
-    pristine_git_object: 187b8f2518cb83f587aa51c71d208f32c4caf962
+    last_write_checksum: sha1:fb8c756f2b659696cfa5fb30ab9e7f27c285a1d4
+    pristine_git_object: 0be60b988d73b2a0157ce384dff8cd72f83c63c6
   models/components/dnsrecord.go:
     id: f9ddc807ac98
-    last_write_checksum: sha1:b75ded1861a827cd4719d26ab61f21cd79a8d655
-    pristine_git_object: 34f8c0d102fd24fc74af2807e8f15fbba4246218
+    last_write_checksum: sha1:4c5329cebc7567e70c494c5ada848725fd3a36f5
+    pristine_git_object: 66ccc4710b65a0f01fd4235b94833352e9087f36
   models/components/domain.go:
     id: 3cb4097fb078
     last_write_checksum: sha1:5f40d70f07ad8cc61ce2beb48c46b218f62c625e
@@ -2617,8 +3065,8 @@ trackedFiles:
     pristine_git_object: bc98c869ebf052eca4cf43cc1ff5bfcf5e351ed5
   models/components/domainstatus.go:
     id: a4584646570a
-    last_write_checksum: sha1:ab2cf35ea16e4f054e1b3ef90d63da8bf817e202
-    pristine_git_object: d74bffecd934db9bc91178790478d7ba4009ca6d
+    last_write_checksum: sha1:c3bb3550e6c2b031a9a0aba8cf5c6e243a5f3471
+    pristine_git_object: f64363b82380a917f2f739eb1187bdcf7234fcff
   models/components/emptyresponse.go:
     id: 1c8645e9d6a5
     last_write_checksum: sha1:44cb220377f8dc697f6835954cc42a58ab3a036d
@@ -2633,12 +3081,12 @@ trackedFiles:
     pristine_git_object: fa6c6b222cc5f7ed545da9db95181dfb087c1f73
   models/components/environmenthealthcheck.go:
     id: 017c93a54692
-    last_write_checksum: sha1:449a88500c65dcb3af161a0a4371bd22891083f7
-    pristine_git_object: f3cee0cb3be21e1eb19998c5bbc3ff98d7ab3262
+    last_write_checksum: sha1:45350a46ffdce66c23b42be455008af03fb6c7e1
+    pristine_git_object: fec1a357419f2a821ad65a6e0d6d6d5078995d10
   models/components/environmentkind.go:
     id: 11d30e27f890
-    last_write_checksum: sha1:f997ba2485814d26631b18fac24bf575d2308f04
-    pristine_git_object: e988d0bfa4952666029686980dec25002705d624
+    last_write_checksum: sha1:f2eecfa9257ca4fcaf759420ba39834574ea6161
+    pristine_git_object: 00f772608490930ef6010fb8d5b139235a064a77
   models/components/environmentregion.go:
     id: b6f39a39010a
     last_write_checksum: sha1:5aa6d5f00b4526fe00c8e8db3c01a1ec302557c2
@@ -2649,24 +3097,24 @@ trackedFiles:
     pristine_git_object: 7905ce80daeb91937e5a1dee89358960804ea674
   models/components/environmentshutdownsignal.go:
     id: 8b914093cd60
-    last_write_checksum: sha1:d8c9c4b5774f17ee534faa10d22c9f9ab77a71b2
-    pristine_git_object: 5ef7eb24f865dcb8b08cbd612b4b2201b15692e2
+    last_write_checksum: sha1:9cfefaeed63b76b07ae5281c7de499d2353b8058
+    pristine_git_object: 91dc1d7a2b493d5ecb6dd50e05988ba914d78c60
   models/components/environmentupstreamprotocol.go:
     id: 6c9f2e6daebd
-    last_write_checksum: sha1:18d28d6812845626171ff783b883e6bcd40872f3
-    pristine_git_object: 6a42150d5dc1e8c9b70b9663a4eed5ed6d8da634
+    last_write_checksum: sha1:2607b39da252e944d648fa7ff78f864f182bfbe8
+    pristine_git_object: a3e61b5f04e5724e9097e5527fa07e9878aa9762
   models/components/environmentvariable.go:
     id: 832934efd6ef
     last_write_checksum: sha1:5de8ad24d09efa1fc144ca072865c81b0d58a844
     pristine_git_object: b68681e42d70512c93a001da209a784e6fde926b
   models/components/environmentvariableinput.go:
     id: 5d10bb36fa7e
-    last_write_checksum: sha1:c634c25c6da62e54594c92f779d750702d5dc1bd
-    pristine_git_object: 9f685b86c1e44c5639e819e85218aad7a9fb17dc
+    last_write_checksum: sha1:37e97a9b9ab5758dc324f40b5080e6866ad47ef5
+    pristine_git_object: 5a8a44b67268ef5d6c5b203f6bc79fe36cb57836
   models/components/environmentvariablekind.go:
     id: 40335ca7df44
-    last_write_checksum: sha1:539e9906d5bacb1c88e0e0b535ec9b1bf5dbb335
-    pristine_git_object: 2bfc1f2be4ceed19374eba87878320c06e45e37c
+    last_write_checksum: sha1:d32e20908e2b2c978eb65f9e571339463a909b59
+    pristine_git_object: 8cbcb3d25a9dfdace30c808f03d0bfe3db68953c
   models/components/exactfilter.go:
     id: 151ea8f6d91d
     last_write_checksum: sha1:48d859618ff6a0e3dbe7de3d44fb1f1abc313279
@@ -2677,8 +3125,8 @@ trackedFiles:
     pristine_git_object: f40b5bf16b527f0a3198b1463bcb0c0ea728431b
   models/components/firewallpolicy.go:
     id: a6f23e86316a
-    last_write_checksum: sha1:1ff76b2370d832b9581062a434a9788da5eba0da
-    pristine_git_object: b93e9eaf8bbacaeb4f31cd6d3d5e2c24d543a3a0
+    last_write_checksum: sha1:f324dfaef72357b7f6cd186d0b433f40492cff16
+    pristine_git_object: dbfd26c0ea49559e167684eb5108b4e96acc490e
   models/components/headerkey.go:
     id: 123ec1180f37
     last_write_checksum: sha1:aa5a12c023431c10cf4836e2fdb800b4c47baba8
@@ -2693,8 +3141,8 @@ trackedFiles:
     pristine_git_object: 148ec47fb2dea6c188ec68eb3532d93169608168
   models/components/httpmethod.go:
     id: 4eec1f16406f
-    last_write_checksum: sha1:2f183338e724fa044cbdc4785e29de10512a6b10
-    pristine_git_object: 01b4a10d44fdf0edda6aa2784512c3b6baac54a3
+    last_write_checksum: sha1:a87e69bf2d1f7c7a90421ff391a98a9f3c8ac63d
+    pristine_git_object: 428fc44953e1411e316601717b7820c9e3a0fc0e
   models/components/identity.go:
     id: 02b69e83b30f
     last_write_checksum: sha1:673b875ac151377095716d7d90a08327c9cdbb04
@@ -2713,8 +3161,8 @@ trackedFiles:
     pristine_git_object: 408362c9601a0614c0c7b4becf01f73bb7cf85c7
   models/components/keycreditsrefill.go:
     id: c8aa62aa3d37
-    last_write_checksum: sha1:c69b53b74f5fe66ec2eff85db16c5e0a56318356
-    pristine_git_object: ba4696ab3f462ebf17e667061c66ccac1805e906
+    last_write_checksum: sha1:c71cfc957ad7c60b4f5aa6e79ee195444a135318
+    pristine_git_object: 61d546e59c73d7eeb9068573c592670a4ad75c3c
   models/components/keylocation.go:
     id: 284a99425cc8
     last_write_checksum: sha1:acb4cf983c77624cd6914fac535bba127ed2217a
@@ -2753,8 +3201,8 @@ trackedFiles:
     pristine_git_object: 64e143118a33bc4afda146f29d6592cb9ea5d3f5
   models/components/methodmatch.go:
     id: 5ef452c171f9
-    last_write_checksum: sha1:463ec482599ea8f1370bd21d2f7b0c4a21e78818
-    pristine_git_object: 7d475b4bfa060764afbda41d963aebb45637a408
+    last_write_checksum: sha1:763ce3a2ef9cf7f028e0378ffc46cfbd94071193
+    pristine_git_object: ac5767337750621b3273c4fc12ba541d880d39e0
   models/components/openapipolicy.go:
     id: 6e268fa81243
     last_write_checksum: sha1:55a90d5ae566b5ec6ac5dc1f94d35442a159b9df
@@ -2775,6 +3223,14 @@ trackedFiles:
     id: 0482a4a8ece4
     last_write_checksum: sha1:07356b0139d33ef1dab77d32970842411d17f588
     pristine_git_object: 1af95682f0609588a598a28b29d6f106d784d63f
+  models/components/planetscaleconnectionenvvars.go:
+    id: 9af0f9ba93d1
+    last_write_checksum: sha1:cbc87354e077a9f8966c69e6ee4d9f852ca610f7
+    pristine_git_object: 1390ea043467865de4c360e56ddc5b26bcaafab2
+  models/components/planetscaledatabaseconnectionconfig.go:
+    id: f169842f8600
+    last_write_checksum: sha1:52b997ba6f6fe0c44f1dad58faa68a6e1b613c87
+    pristine_git_object: c0adae2b20318d9251002f0320bc97798ee23abd
   models/components/policy.go:
     id: b8dcd5f63d86
     last_write_checksum: sha1:4d0cdc16afebe52055d3f040ec68b10e3063a7f7
@@ -2869,8 +3325,8 @@ trackedFiles:
     pristine_git_object: 7a04d44704001142f3b46bca8cc998d6a6c71d27
   models/components/updatekeycreditsrefill.go:
     id: edc25620d48c
-    last_write_checksum: sha1:eeea8af46bd0771d28a2af8b2915a57bcd7eec2a
-    pristine_git_object: 1cb28e03f392dcad32308276d0a3bfe3d5e8a895
+    last_write_checksum: sha1:f230ca3d1ce131cce387da5591d5263fa4ec70d2
+    pristine_git_object: eb09196b04082b578552ecda1c4edd5e51e8d34a
   models/components/v2analyticsgetgatewayrequestsrequestbody.go:
     id: 897b385acad3
     last_write_checksum: sha1:debfd444b665002e4ee3d81e38b1cd4e67825d8f
@@ -2987,6 +3443,122 @@ trackedFiles:
     id: d219060b1e1a
     last_write_checksum: sha1:331ad8e770b25ad6b6eff77f10f25ceebbfcc15e
     pristine_git_object: 0440993b91d9da132070354deb502c4ed0b147df
+  models/components/v2connectionscreateconnectionrequestbody.go:
+    id: e2473f26f890
+    last_write_checksum: sha1:747ea9bcb5e92f3d7d44a9074aaad1c79b47e58a
+    pristine_git_object: 392c0689f749ab1bd36ed01ad964632afa5abb31
+  models/components/v2connectionscreateconnectionresponsebody.go:
+    id: 3ac27098dcfe
+    last_write_checksum: sha1:216c03dd62f1a866a0a8d987edb769074a3170cf
+    pristine_git_object: 3fcd5ee927a526602790f80fc3fdf449bb62b16d
+  models/components/v2connectionscreateconnectionresponsedata.go:
+    id: 655fcd1f063a
+    last_write_checksum: sha1:e45a1bb7a13f3010a305080a617f7541dccbea3e
+    pristine_git_object: eb3e3abbdb9cf95b91d65e0ab8b6dc139dfc607a
+  models/components/v2connectionsdeleteconnectionrequestbody.go:
+    id: 24e5a84ae8b0
+    last_write_checksum: sha1:5c5537b3a6049ef4f96bc2e69e71f43f91ce21c9
+    pristine_git_object: 3a5f5b13ef03f26712405bf891810a55dfc54d84
+  models/components/v2connectionsdeleteconnectionresponsebody.go:
+    id: 6b711649cf5a
+    last_write_checksum: sha1:a5dfa11521f74788991a544830c4dc31d10931c9
+    pristine_git_object: d007941a4610eed4af8484e1bce6e74d4e09a2f1
+  models/components/v2connectionslistconnectionsrequestbody.go:
+    id: fbd8c3c052ef
+    last_write_checksum: sha1:2a4cdc7906e5df847bd5b2d75693a954ad392d69
+    pristine_git_object: 02503611265f92e7e90d90391b1f67692c726af9
+  models/components/v2connectionslistconnectionsresponsebody.go:
+    id: bd0bca6be425
+    last_write_checksum: sha1:2adb41eeb0e7792693d11618b713eae9c001f4c5
+    pristine_git_object: d0d05ec7160c983fb1979660906c59945b4a35b6
+  models/components/v2connectionsupdateconnectionrequestbody.go:
+    id: 49057b67dd51
+    last_write_checksum: sha1:dfcc4a0a187996a92b8b9cde9a71144a8e38b9e8
+    pristine_git_object: 432424fb6df5ca58c5713a2af9905e8e3a1c714f
+  models/components/v2connectionsupdateconnectionresponsebody.go:
+    id: 35cc9a449559
+    last_write_checksum: sha1:46ca7e00ae93e98f713b393918edc41ffaa02740
+    pristine_git_object: ab3eb20d35e122446f346b546deac9edf90bedf3
+  models/components/v2databasesconnectdatabaseplanetscale.go:
+    id: 48b0dbc99477
+    last_write_checksum: sha1:65facaa4c094921211cdac82eb108255cb9f5729
+    pristine_git_object: bf523919bcc93fa426f737157c14c8d6c992a7f9
+  models/components/v2databasesconnectdatabaserequestbody.go:
+    id: ffcf48321d5b
+    last_write_checksum: sha1:31a980b0a4a2ff353d732fc269385e642a001a60
+    pristine_git_object: a76524de1e80caaa51641cb43a1c09362dcdb0e1
+  models/components/v2databasesconnectdatabaseresponsebody.go:
+    id: 313dee390244
+    last_write_checksum: sha1:81751bf75d60dc0e2861a7eebfa71c17ebe06741
+    pristine_git_object: fa0e8f43af6578260114bec997c4956a5a4a1cd4
+  models/components/v2databasesconnectdatabaseresponsedata.go:
+    id: 7d805887a6a4
+    last_write_checksum: sha1:5241589ca25f24fdb860a74a74caeecab97f4aa5
+    pristine_git_object: 350117fd8c8182c8e3f1ae6b6ab3ef900c74910c
+  models/components/v2databasescreatebranchcluster.go:
+    id: b00577bb11cf
+    last_write_checksum: sha1:141ed73832ecc0d330e59409075b0c87022cdf54
+    pristine_git_object: 8372116bffcc0e88767b0cadd6656c5b16c8677e
+  models/components/v2databasescreatebranchrequestbody.go:
+    id: 47b6dcc1eadf
+    last_write_checksum: sha1:7fa574d7294ba25d1eedd28c9bfbafd3052bbc05
+    pristine_git_object: fc6001e117d409cb2bd4b69291e3428fa0d5bfb2
+  models/components/v2databasescreatebranchresponsebody.go:
+    id: cde70398688d
+    last_write_checksum: sha1:92ff4343732627630796dfe8bc7ea38c68cee64a
+    pristine_git_object: e0cbc442942a2371bcf5bc0430b49b44f0b41c13
+  models/components/v2databasescreatebranchresponsedata.go:
+    id: 7150e5b1dfea
+    last_write_checksum: sha1:bdbc3a6c4fbfdd6887356d6ceaee1ef638588b27
+    pristine_git_object: 57fe6a49d0542285485f44877909a6d1d935b794
+  models/components/v2databasescreatedatabasecluster.go:
+    id: d4cb2b3eec67
+    last_write_checksum: sha1:05f3b5f29d1dae6e20dc9da5cf5ca29a327221b3
+    pristine_git_object: a92bedf716a27373a290dff36aea257c01f07431
+  models/components/v2databasescreatedatabaseplanetscale.go:
+    id: 3a87ea263eb6
+    last_write_checksum: sha1:8a1879f5ff68e6acd5d1bb78d1301ede71f0f696
+    pristine_git_object: f9f6617195e664dd688ec9fa6d1b5260c3acd988
+  models/components/v2databasescreatedatabaserequestbody.go:
+    id: 454aabd4d39b
+    last_write_checksum: sha1:1459bff563881994d3ce141638929e1a66eb866d
+    pristine_git_object: f8e1cacb45e805bbf8113169753c0a382ebaeb25
+  models/components/v2databasescreatedatabaseresponsebody.go:
+    id: 776208f02315
+    last_write_checksum: sha1:3474c0eba9d00722c9aae2aa55803ce596c868d8
+    pristine_git_object: 8beee2762a484117668a4f831a29dffa18ad0f8f
+  models/components/v2databasescreatedatabaseresponsedata.go:
+    id: c70ae6016892
+    last_write_checksum: sha1:cf5144277ccfedf4f7800f2339b8d5dbd7861d99
+    pristine_git_object: 96980c0412e44ba1a811860dba26d95512e15043
+  models/components/v2databasescreatedatabasestorage.go:
+    id: 243c56a8d252
+    last_write_checksum: sha1:fc0c2c63c61982e89c1446b426d52ab691c62d4f
+    pristine_git_object: 6da43b5bed94f0252bf387b3a104b3bf03c9d696
+  models/components/v2databasesdisconnectdatabaserequestbody.go:
+    id: fd19cd46c997
+    last_write_checksum: sha1:9690467f4c81fe6b49334eb7cb390842d3f77d9c
+    pristine_git_object: d656078f70e94c52c1445eefefda8329f79028bd
+  models/components/v2databasesdisconnectdatabaseresponsebody.go:
+    id: 29f0a06e9e56
+    last_write_checksum: sha1:332c4969c1fcfe50c32aa091f3db1910eb00a1dc
+    pristine_git_object: 1280050d7e8565d7810dafe3a50ec82a0f7a30a2
+  models/components/v2databaseslistbranchesrequestbody.go:
+    id: 092d4463132b
+    last_write_checksum: sha1:b4c946b4a5b0bc42ca72615c1d9bcb8707bbacb0
+    pristine_git_object: e4a9d5981e3e2405e1d86962827117297e0fb39d
+  models/components/v2databaseslistbranchesresponsebody.go:
+    id: 5568880d1d2a
+    last_write_checksum: sha1:a0c01425114fd0633a35541f3c652b3595f092df
+    pristine_git_object: a35899ef1d7b7db312a67f264703042db2fcdef3
+  models/components/v2databaseslistdatabasesrequestbody.go:
+    id: b12558a776e8
+    last_write_checksum: sha1:6cab7608b9010bf5f390a5f6dab5775a6a075750
+    pristine_git_object: d6af8d9088d0b1bb5021332bff13d11cf5a6eee6
+  models/components/v2databaseslistdatabasesresponsebody.go:
+    id: 5976a72d8213
+    last_write_checksum: sha1:7ecb763fc8f26398aebd8fea34d349da3b7c6f0b
+    pristine_git_object: f17d039cd45fca8ebb7bc7b247c476dc015129d4
   models/components/v2deploycreatedeploymentrequestbody.go:
     id: 714387a2c717
     last_write_checksum: sha1:b92fb059d88fe8b526cea0a5a5e6e8db382c18b5
@@ -3013,8 +3585,8 @@ trackedFiles:
     pristine_git_object: 0b9e77a1d61047ec3b7749d3b87ffccbfb8c96d0
   models/components/v2deploygetdeploymentresponsedata.go:
     id: 3c41133ba1cd
-    last_write_checksum: sha1:8019d272bb8bfaddde37ceac14705902edd26495
-    pristine_git_object: 127b5721ee1dba24fa5f19d24044512c5b9e19af
+    last_write_checksum: sha1:a678b996e24bfae7fb6332811845624f9d89f5da
+    pristine_git_object: e2f7d7e44f9238ea25a74e31f5915932804b27c4
   models/components/v2deploygitcommit.go:
     id: e3c02a95f282
     last_write_checksum: sha1:a95959548fad538e8af481969a6c6b2f40e72675
@@ -3271,6 +3843,74 @@ trackedFiles:
     id: 65284560fd70
     last_write_checksum: sha1:6c24d67f01eccab3af9e9ee6758409fc1c7def41
     pristine_git_object: 2b6d4f7bc66d3e7f8cd26f87a9ccd2e6427bbeed
+  models/components/v2integrationsplanetscaleconnectaccountresponsebody.go:
+    id: 9279da91e852
+    last_write_checksum: sha1:8ab392e7e7ea6d4d99ab6d5ce7caf90309b0e84b
+    pristine_git_object: 19cb9a2cdc2b4d229ac376cbe8b66b0bf5b4ba9b
+  models/components/v2integrationsplanetscaleconnectaccountresponsedata.go:
+    id: 0fad9f2e5c09
+    last_write_checksum: sha1:98af213bedc39f111144f94a68adbe6566996f94
+    pristine_git_object: b70341ce15e7a7edac5a0dde0c1e810c57b223f9
+  models/components/v2integrationsplanetscaledisconnectaccountresponsebody.go:
+    id: 011749e599ba
+    last_write_checksum: sha1:374aded632f2938737071a4337000c3248a79e04
+    pristine_git_object: 9b6b3666b912be8c4545016da7daaef42166fb73
+  models/components/v2integrationsplanetscalelistclustersizesarchitecture.go:
+    id: 73bfede17252
+    last_write_checksum: sha1:0e6e6a1be942d5ce32c7287d4958fc22addfde87
+    pristine_git_object: 2b63617690fac466218e6d07a36d5199d585b034
+  models/components/v2integrationsplanetscalelistclustersizesmonthlyprice.go:
+    id: 5a9edd1acb3c
+    last_write_checksum: sha1:ec72fe1199a6332ad6a42017f2ee0dd6efc9a998
+    pristine_git_object: 35f55fdb93831a061331ded4c09caf7ca37d8dd0
+  models/components/v2integrationsplanetscalelistclustersizesrequestbody.go:
+    id: 65ba708afa68
+    last_write_checksum: sha1:90b1ad01fb689c0d6c9a39d99483dc531c847471
+    pristine_git_object: 076be49f6be92e2c03aea6564194347d07647195
+  models/components/v2integrationsplanetscalelistclustersizesresponsebody.go:
+    id: 5fa11161cde7
+    last_write_checksum: sha1:65f9c8dc0ffea736589ef25089f66cf458b7c487
+    pristine_git_object: 1967139f662f6ccc2071f8626eab672d4da7dfb0
+  models/components/v2integrationsplanetscalelistclustersizesresponsedata.go:
+    id: e2c5e3f19a63
+    last_write_checksum: sha1:c9e0685c82fb46b94f4f6b8af1bf064415d69762
+    pristine_git_object: 114126f7c210cf1d26192dc26ef520ba6c2fc654
+  models/components/v2integrationsplanetscalelistorganizationdatabasesrequestbody.go:
+    id: 605942bec92c
+    last_write_checksum: sha1:34a87fa2d58d94e979547f54a3f0e43533001eda
+    pristine_git_object: 8e52aa3c456aff06974f7600a2558cb1c5f5cd7f
+  models/components/v2integrationsplanetscalelistorganizationdatabasesresponsebody.go:
+    id: e0de4f155d30
+    last_write_checksum: sha1:781801b51071cc0556791f9b9c3181a9e4e8b7a8
+    pristine_git_object: f292a0ab5c1f48f4344945b5f8d444e3d5d27b4e
+  models/components/v2integrationsplanetscalelistorganizationdatabasesresponsedata.go:
+    id: 5adcdf1325f4
+    last_write_checksum: sha1:ef2d3acbb180bccf5e1c9a428ee10e6f0ccac3ed
+    pristine_git_object: 6cf25b40b61cb0ecd9ce0dd4ed13c945c4d56d72
+  models/components/v2integrationsplanetscalelistorganizationsrequestbody.go:
+    id: 7c6a786f2aad
+    last_write_checksum: sha1:a6da503a37123f8be6058c01eb25e22a441444c5
+    pristine_git_object: cf1cae464eb0f6e3a1ba0b25926451d95e4ca648
+  models/components/v2integrationsplanetscalelistorganizationsresponsebody.go:
+    id: 337706d6ff62
+    last_write_checksum: sha1:b26bbcc7b65c4142bb27cda465d6f163b52e2800
+    pristine_git_object: 28cef6bc192041929f9c72064fe5e947779bd767
+  models/components/v2integrationsplanetscalelistorganizationsresponsedata.go:
+    id: 38c2176ab02d
+    last_write_checksum: sha1:a08d5ae1519ae03f086efb40b7c2cfdfdbc91a76
+    pristine_git_object: 25e885d6dcde516d0dfb072f52e93ab8a51acaf0
+  models/components/v2integrationsplanetscalelistregionsrequestbody.go:
+    id: d4964ec86c4b
+    last_write_checksum: sha1:7c63d84f80a4bc8de5246df9a675e022666b9ddd
+    pristine_git_object: 3f048f0c0d66a2392bfb039841e08f51785f2919
+  models/components/v2integrationsplanetscalelistregionsresponsebody.go:
+    id: 40b374c891df
+    last_write_checksum: sha1:b6e05cf99e095155b7d7de56a7a97addb573202a
+    pristine_git_object: c9cf8a1a7ed3766bed2df34117766f199b8ed86f
+  models/components/v2integrationsplanetscalelistregionsresponsedata.go:
+    id: ecbc3d32538b
+    last_write_checksum: sha1:8374a6b2d38c2e056af242c01984eb0a2954c09f
+    pristine_git_object: ff2cbc621500211d402eff6a5e3e2156225bbc5d
   models/components/v2keysaddpermissionsrequestbody.go:
     id: 68eb81d1f357
     last_write_checksum: sha1:d2a2ec0daf558e1e16dddee54c067628f35089c4
@@ -3381,8 +4021,8 @@ trackedFiles:
     pristine_git_object: fbeb26aa1d9bf417d15b8bf979bec42bb62df864
   models/components/v2keysupdatecreditsrequestbody.go:
     id: 615bcac59442
-    last_write_checksum: sha1:c26fa25cd516538594aa2dc8479cc4628b8dc8fb
-    pristine_git_object: c27802e7146d9128828e0d218b3e61f4e2a5334e
+    last_write_checksum: sha1:4bdcc50bb5b118c656508d8ac914e99a682b9609
+    pristine_git_object: 3920c308f81292019a18be5251c3816635bd011f
   models/components/v2keysupdatecreditsresponsebody.go:
     id: 8ad8f8301ffd
     last_write_checksum: sha1:6c5eff870f548f23755a7ee869684dab1cead6d8
@@ -3405,8 +4045,8 @@ trackedFiles:
     pristine_git_object: 2694bd3ebac86088495ceaefa638d939f99b2ec5
   models/components/v2keysverifykeyresponsedata.go:
     id: c87f1bbd63c4
-    last_write_checksum: sha1:c7c0d6ee0190af3f0e9b95e29a04b35a4b2305e9
-    pristine_git_object: 4831ec474901ee1f9faa373aa68f54602d1e2ec4
+    last_write_checksum: sha1:d7e59a431244ce084b058ac93f1d1293fc1f361f
+    pristine_git_object: 07ab0f1d05d379b9d0be5c0f85c7c28b84b8c4cb
   models/components/v2keyswhoamirequestbody.go:
     id: 8dbef28b7f7c
     last_write_checksum: sha1:db34229a4b79077e86a657d04b914142623c201d
@@ -3589,8 +4229,8 @@ trackedFiles:
     pristine_git_object: bdb33394ac7e9b13176b5610f043d901232c06bc
   models/components/v2portalcreatesessionrequestbody.go:
     id: 25cf7a72f322
-    last_write_checksum: sha1:c069e25b2d8fef00f8859d21e0a7ae1ea559e901
-    pristine_git_object: 7684297523b678f6af8c128dbfa0f04e33da83e9
+    last_write_checksum: sha1:341c4fdce8a30411b67f75031c380d990da67a8c
+    pristine_git_object: 763e441f3ae895218af44c2ff5ac988c2f958cc2
   models/components/v2portalcreatesessionresponsebody.go:
     id: 01cb6e5571e0
     last_write_checksum: sha1:bdf22699c17c7277f85d6a581fc1b525222f97ee
@@ -3701,8 +4341,8 @@ trackedFiles:
     pristine_git_object: c671f56f30e81108f78855dc5316b8be0456d93d
   models/components/v2portallistsessionssession.go:
     id: db846714e880
-    last_write_checksum: sha1:491d63d3197fc87e6b0161ff48629d69c4847eb6
-    pristine_git_object: 749bd89cbf369de62aaa30ac2a37a0bf69131171
+    last_write_checksum: sha1:ed5e67e8bbe7db8b6417148dea39dffdf412d841
+    pristine_git_object: 895581b44a9d5f94e3e97892bdf92362184df11e
   models/components/v2portalrevokesessionrequestbody.go:
     id: 1f93f771e13f
     last_write_checksum: sha1:8cc849bcf1b5966f810ad94f5a85743efa5da69f
@@ -3997,8 +4637,8 @@ trackedFiles:
     pristine_git_object: 23533290e8e39787829bab09a0e9ca3535ab47e3
   models/components/v3ratelimitlimitrequestbody.go:
     id: aeb7a4cafa74
-    last_write_checksum: sha1:95e08b79d6f8607d1add12dbc35d06592a8be196
-    pristine_git_object: 35b87cc17dbbde5c146f271f56a106d1da6c3652
+    last_write_checksum: sha1:1eea21a962b73574500da23c5cfe26a393a958e7
+    pristine_git_object: 9b3c5f4da8781002a406d6a5837656ee7d5ffb51
   models/components/v3ratelimitlimitresponsebody.go:
     id: ce9141a22297
     last_write_checksum: sha1:6d3fd7b1af876b65da94b7d21da24ea2859a67d2
@@ -4079,6 +4719,46 @@ trackedFiles:
     id: 1c9ebaf986dd
     last_write_checksum: sha1:59afd83e0935538425e3107fa5ba5699af56a312
     pristine_git_object: 7cecec54f63c12fb7d223f94fdeadc647b1eb661
+  models/operations/connectionscreateconnection.go:
+    id: a5984a89c13b
+    last_write_checksum: sha1:5b65fda30e5e6f57167f3ed9d54583fe468b6b17
+    pristine_git_object: 0f9c7328001b9b4fa6751d66e9ad62e4444a4795
+  models/operations/connectionsdeleteconnection.go:
+    id: 385b3a663384
+    last_write_checksum: sha1:372a86dcf025a52d63a8f254be8effa2fa65a81c
+    pristine_git_object: 5bdd2a690b6875537524a2c94341cd3b67d5b0f3
+  models/operations/connectionslistconnections.go:
+    id: 3b92fb51cc90
+    last_write_checksum: sha1:68df902573bf03dbb02dccc069d8d31459d7eeda
+    pristine_git_object: ce58ea4b398a01de865efa2b57fac234a0cb7b8e
+  models/operations/connectionsupdateconnection.go:
+    id: c0a1450130b0
+    last_write_checksum: sha1:eab98706a5a64af175023b67fb4aa20443725f1a
+    pristine_git_object: 6d7d48d56f6673b811988d559878c54d700635d0
+  models/operations/databasesconnectdatabase.go:
+    id: 3489def63202
+    last_write_checksum: sha1:56c9a0d0a62e68b6bc6d3bb8d47042e89731886e
+    pristine_git_object: c10018de85d46ffc856461b5d678d0d4be025a67
+  models/operations/databasescreatebranch.go:
+    id: 6aa76f8df902
+    last_write_checksum: sha1:cfa03294f49fc7acbe118b696678d03bd8a2ace8
+    pristine_git_object: d40d08bb41205bd70053da5ebbcc2c9d0d3d6dff
+  models/operations/databasescreatedatabase.go:
+    id: fcdb86a2e0fa
+    last_write_checksum: sha1:01bd9e082547d505ec97346b1f22b4ec3b51e9c8
+    pristine_git_object: 34b8d38f326c6793fdce6637b614b5cc6e6491b1
+  models/operations/databasesdisconnectdatabase.go:
+    id: 13f6f7ffbfc7
+    last_write_checksum: sha1:10677abc858c8c420aea2a3a04a92c21828f0aea
+    pristine_git_object: aa1933ad7782f774de2100f37d38e16dc11fb3f3
+  models/operations/databaseslistbranches.go:
+    id: 7cd94f8e376c
+    last_write_checksum: sha1:d64da09d6b5eabbf1bdf9e52c517f88a2c1b40c0
+    pristine_git_object: 732a605441c34de9292c20376462cbd7027b15a4
+  models/operations/databaseslistdatabases.go:
+    id: 32bda90b6251
+    last_write_checksum: sha1:f6ab88409e4fd2b03e67e5105838ae159029008e
+    pristine_git_object: 2a447501e95c16e919a8cfebbae500b29c86bd45
   models/operations/deploycreatedeployment.go:
     id: 83091fd02453
     last_write_checksum: sha1:fe6c86297840e1402dcbfd56cb45753bdf877c21
@@ -4211,6 +4891,30 @@ trackedFiles:
     id: a365424ff9dc
     last_write_checksum: sha1:8be7e9b69f3882e20b12d45149dc26dae495dad2
     pristine_git_object: adc2067ee99e05f506fe1bc8c5a5c69caf0f193c
+  models/operations/integrationsplanetscaleconnectaccount.go:
+    id: 856e988527bb
+    last_write_checksum: sha1:08270bb3d4c2a0670e9dbf495525ebf36aa39837
+    pristine_git_object: 6e3db673086cc469705fb5c7782da38a6de3d3a7
+  models/operations/integrationsplanetscaledisconnectaccount.go:
+    id: d86b25280954
+    last_write_checksum: sha1:0ed35b367de7b081e633dfda0f904d544b9b2cb1
+    pristine_git_object: 88a08931c91d7e11ff97b314f5561050a19065e7
+  models/operations/integrationsplanetscalelistclustersizes.go:
+    id: f3d534d2428c
+    last_write_checksum: sha1:45498f76cc8e27959007e77a86e388f619fcbcfa
+    pristine_git_object: 8b431e598a4f8a31cbe39826077b057308390478
+  models/operations/integrationsplanetscalelistorganizationdatabases.go:
+    id: 16958729c501
+    last_write_checksum: sha1:9ff6f3bb75530a622f54f79d459d4a081ba9781b
+    pristine_git_object: 5c1a869bd2b7ff983059659157ce64dcc32d4e98
+  models/operations/integrationsplanetscalelistorganizations.go:
+    id: 84519519bffa
+    last_write_checksum: sha1:3b62401bc9df7379746aa09979607840591d4741
+    pristine_git_object: 03cb51777ee022d33cb2a1c2d9e4bc725d8f6098
+  models/operations/integrationsplanetscalelistregions.go:
+    id: b4780794a2ff
+    last_write_checksum: sha1:4df28e4be64285a16b66c1f4ffc7e81222f410a4
+    pristine_git_object: 21bf7b1425ba0c76b430125c9571331d9d693331
   models/operations/keysaddpermissions.go:
     id: 0c6b906ed03f
     last_write_checksum: sha1:c80a9ce4d873e707069541e3202f7bc83c88eb73
@@ -4503,6 +5207,10 @@ trackedFiles:
     id: 24d6fe5c456e
     last_write_checksum: sha1:fecc4c76b0c747ae183c8ce9aa9aea6f92251e54
     pristine_git_object: df7e41aaf54d7c12cc0826eb91387e07d62cfd0c
+  planetscale.go:
+    id: 79f1b3448450
+    last_write_checksum: sha1:062aa8656e24da718a865a64683fe0afe8bcef04
+    pristine_git_object: 8179dafae179bbe1546e7c406d4b974b25834ee5
   portal.go:
     id: d4a27eb9bfa7
     last_write_checksum: sha1:0e75e3569915bef395ad285457500fb70a2f3554
@@ -4541,8 +5249,8 @@ trackedFiles:
     pristine_git_object: 35c439d2661e08fcb6a854096fd7b9a8561b3938
   unkey.go:
     id: e17c3d20e92b
-    last_write_checksum: sha1:21cbf508ab096a710a7ed9bab769ea8908eb0f73
-    pristine_git_object: 22ff121831d3cd2da0caa8e0a7eaccc2d4b27f41
+    last_write_checksum: sha1:ea897d991111052876c43784a716464149c5e4ad
+    pristine_git_object: 746c4071f55ee9799572106c201df8d3286bd4a6
   workspace.go:
     id: e884b92e3a6b
     last_write_checksum: sha1:93dd1903ed6c82249b3c7d647e4e386e548b0ed6
@@ -9710,9 +10418,958 @@ examples:
           application/problem+json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
         "500":
           application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+  connections.createConnection:
+    connect:
+      requestBody:
+        application/json: {"project": "payments-service", "resourceId": "psdb_1234abcd", "resourceType": "planetscale_database", "app": "payments-api", "environment": "production", "config": {"planetscaleDatabase": {"branch": "main", "envVars": {"url": "PAYMENTS_URL", "unpooledUrl": "PAYMENTS_UNPOOLED_URL"}}}}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_123"}, "data": {"connectionId": "conn_1234abcd"}}
+        "400":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found", "errors": [{"location": "body.permissions[0].name", "message": "Must be at least 3 characters long", "fix": "Ensure the name uses only alphanumeric characters, underscores, and hyphens"}]}}
+        "401":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "403":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "404":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "409":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "412":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "429":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "500":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "503":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+    withReadOnlyUrl:
+      requestBody:
+        application/json: {"project": "payments-service", "resourceId": "psdb_1234abcd", "resourceType": "planetscale_database", "app": "payments-api", "environment": "production", "config": {"planetscaleDatabase": {"branch": "main", "envVars": {"url": "PAYMENTS_URL", "unpooledUrl": "PAYMENTS_UNPOOLED_URL", "replicaUrl": "PAYMENTS_REPLICA_URL"}}}}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_123"}, "data": {"connectionId": "conn_1234abcd"}}
+        "400":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found", "errors": [{"location": "body.permissions[0].name", "message": "Must be at least 3 characters long", "fix": "Ensure the name uses only alphanumeric characters, underscores, and hyphens"}]}}
+        "401":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "403":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "404":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "409":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "412":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "429":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "500":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "503":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+    connected:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "resourceId": "proj_1234abcd", "resourceType": "planetscale_database", "app": "proj_1234abcd", "environment": "proj_1234abcd", "config": {"planetscaleDatabase": {"branch": "b4n8w2yc6rtv", "envVars": {"url": "PAYMENTS_URL", "unpooledUrl": "PAYMENTS_UNPOOLED_URL", "replicaUrl": "PAYMENTS_REPLICA_URL"}}}}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "data": {"connectionId": "conn_1234abcd"}}
+    keyTaken:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "resourceId": "proj_1234abcd", "resourceType": "planetscale_database", "app": "proj_1234abcd", "environment": "proj_1234abcd", "config": {"planetscaleDatabase": {"branch": "b4n8w2yc6rtv", "envVars": {"url": "PAYMENTS_URL", "unpooledUrl": "PAYMENTS_UNPOOLED_URL", "replicaUrl": "PAYMENTS_REPLICA_URL"}}}}
+      responses:
+        "400":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "The environment already has the variable PAYMENTS_URL. Remove or rename it first.", "status": 400, "title": "Bad Request", "type": "https://unkey.com/docs/errors/unkey/application/invalid_input", "errors": []}}
+    branchNotFound:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "resourceId": "proj_1234abcd", "resourceType": "planetscale_database", "app": "proj_1234abcd", "environment": "proj_1234abcd", "config": {"planetscaleDatabase": {"branch": "b4n8w2yc6rtv", "envVars": {"url": "PAYMENTS_URL", "unpooledUrl": "PAYMENTS_UNPOOLED_URL", "replicaUrl": "PAYMENTS_REPLICA_URL"}}}}
+      responses:
+        "404":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "PlanetScale has no branch with this id or name in this database, or the database is gone.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/data/database_branch_not_found"}}
+    databaseNotFound:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "resourceId": "proj_1234abcd", "resourceType": "planetscale_database", "app": "proj_1234abcd", "environment": "proj_1234abcd", "config": {"planetscaleDatabase": {"branch": "b4n8w2yc6rtv", "envVars": {"url": "PAYMENTS_URL", "unpooledUrl": "PAYMENTS_UNPOOLED_URL", "replicaUrl": "PAYMENTS_REPLICA_URL"}}}}
+      responses:
+        "404":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "The requested database does not exist.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/data/database_not_found"}}
+    environmentNotFound:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "resourceId": "proj_1234abcd", "resourceType": "planetscale_database", "app": "proj_1234abcd", "environment": "proj_1234abcd", "config": {"planetscaleDatabase": {"branch": "b4n8w2yc6rtv", "envVars": {"url": "PAYMENTS_URL", "unpooledUrl": "PAYMENTS_UNPOOLED_URL", "replicaUrl": "PAYMENTS_REPLICA_URL"}}}}
+      responses:
+        "404":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "The requested environment does not exist.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/data/environment_not_found"}}
+    connectionExists:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "resourceId": "proj_1234abcd", "resourceType": "planetscale_database", "app": "proj_1234abcd", "environment": "proj_1234abcd", "config": {"planetscaleDatabase": {"branch": "b4n8w2yc6rtv", "envVars": {"url": "PAYMENTS_URL", "unpooledUrl": "PAYMENTS_UNPOOLED_URL", "replicaUrl": "PAYMENTS_REPLICA_URL"}}}}
+      responses:
+        "409":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "The environment is already connected to this database. Change the config of the connection with connections.updateConnection.", "status": 409, "title": "Conflicting Resource", "type": "https://unkey.com/docs/errors/unkey/data/connection_already_exists"}}
+    noReplicas:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "resourceId": "proj_1234abcd", "resourceType": "planetscale_database", "app": "proj_1234abcd", "environment": "proj_1234abcd", "config": {"planetscaleDatabase": {"branch": "b4n8w2yc6rtv", "envVars": {"url": "PAYMENTS_URL", "unpooledUrl": "PAYMENTS_UNPOOLED_URL", "replicaUrl": "PAYMENTS_REPLICA_URL"}}}}
+      responses:
+        "412":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "This branch has no replicas that a read-only URL can reach.", "status": 412, "title": "Precondition Failed", "type": "https://unkey.com/docs/errors/unkey/application/precondition_failed"}}
+  connections.deleteConnection:
+    delete:
+      requestBody:
+        application/json: {"connectionId": "conn_1234abcd"}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_123"}, "data": {}}
+        "400":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found", "errors": [{"location": "body.permissions[0].name", "message": "Must be at least 3 characters long", "fix": "Ensure the name uses only alphanumeric characters, underscores, and hyphens"}]}}
+        "401":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "403":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "404":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "429":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "500":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+    deleted:
+      requestBody:
+        application/json: {"connectionId": "conn_1234abcd"}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "data": {}}
+    connectionNotFound:
+      requestBody:
+        application/json: {"connectionId": "conn_1234abcd"}
+      responses:
+        "404":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "The requested connection does not exist.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/data/connection_not_found"}}
+  connections.listConnections:
+    byDatabase:
+      requestBody:
+        application/json: {"project": "payments-service", "resourceId": "psdb_1234abcd", "resourceType": "planetscale_database", "limit": 100}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_123"}, "data": [], "pagination": {"cursor": "eyJrZXkiOiJrZXlfMTIzNCIsInRzIjoxNjk5Mzc4ODAwfQ==", "hasMore": true}}
+        "400":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found", "errors": []}}
+        "401":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "403":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "404":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "429":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "500":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+    byEnvironment:
+      requestBody:
+        application/json: {"project": "payments-service", "resourceType": "planetscale_database", "app": "payments-api", "environment": "production", "limit": 100}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_123"}, "data": [], "pagination": {"cursor": "eyJrZXkiOiJrZXlfMTIzNCIsInRzIjoxNjk5Mzc4ODAwfQ==", "hasMore": true}}
+        "400":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found", "errors": []}}
+        "401":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "403":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "404":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "429":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "500":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+    connectionList:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "resourceId": "proj_1234abcd", "resourceType": "planetscale_database", "app": "proj_1234abcd", "environment": "proj_1234abcd", "limit": 100, "cursor": "conn_1234abcd"}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "data": [{"id": "conn_1234abcd", "resourceType": "planetscale_database", "resourceId": "psdb_1234abcd", "appId": "app_1234abcd", "environmentId": "env_1234abcd", "createdAt": 1762189200000, "config": {"planetscaleDatabase": {"branch": "b4n8w2yc6rtv", "envVars": {"url": "PAYMENTS_URL", "unpooledUrl": "PAYMENTS_UNPOOLED_URL", "replicaUrl": "PAYMENTS_REPLICA_URL"}}}}], "pagination": {"hasMore": false}}
+    databaseNotFound:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "resourceId": "proj_1234abcd", "resourceType": "planetscale_database", "app": "proj_1234abcd", "environment": "proj_1234abcd", "limit": 100, "cursor": "conn_1234abcd"}
+      responses:
+        "404":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "The requested database does not exist.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/data/database_not_found"}}
+    environmentNotFound:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "resourceId": "proj_1234abcd", "resourceType": "planetscale_database", "app": "proj_1234abcd", "environment": "proj_1234abcd", "limit": 100, "cursor": "conn_1234abcd"}
+      responses:
+        "404":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "The requested environment does not exist.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/data/environment_not_found"}}
+  connections.updateConnection:
+    keyTaken:
+      requestBody:
+        application/json: {"connectionId": "conn_1234abcd", "config": {"planetscaleDatabase": {"branch": "b4n8w2yc6rtv", "envVars": {"url": "PAYMENTS_URL", "unpooledUrl": "PAYMENTS_UNPOOLED_URL", "replicaUrl": "PAYMENTS_REPLICA_URL"}}}}
+      responses:
+        "400":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "The environment already has the variable PAYMENTS_URL. Remove or rename it first.", "status": 400, "title": "Bad Request", "type": "https://unkey.com/docs/errors/unkey/application/invalid_input", "errors": []}}
+    branchNotFound:
+      requestBody:
+        application/json: {"connectionId": "conn_1234abcd", "config": {"planetscaleDatabase": {"branch": "b4n8w2yc6rtv", "envVars": {"url": "PAYMENTS_URL", "unpooledUrl": "PAYMENTS_UNPOOLED_URL", "replicaUrl": "PAYMENTS_REPLICA_URL"}}}}
+      responses:
+        "404":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "PlanetScale has no branch with this id or name in this database, or the database is gone.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/data/database_branch_not_found"}}
+    connectionNotFound:
+      requestBody:
+        application/json: {"connectionId": "conn_1234abcd", "config": {"planetscaleDatabase": {"branch": "b4n8w2yc6rtv", "envVars": {"url": "PAYMENTS_URL", "unpooledUrl": "PAYMENTS_UNPOOLED_URL", "replicaUrl": "PAYMENTS_REPLICA_URL"}}}}
+      responses:
+        "404":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "The requested connection does not exist.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/data/connection_not_found"}}
+    noReplicas:
+      requestBody:
+        application/json: {"connectionId": "conn_1234abcd", "config": {"planetscaleDatabase": {"branch": "b4n8w2yc6rtv", "envVars": {"url": "PAYMENTS_URL", "unpooledUrl": "PAYMENTS_UNPOOLED_URL", "replicaUrl": "PAYMENTS_REPLICA_URL"}}}}
+      responses:
+        "412":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "This branch has no replicas that a read-only URL can reach.", "status": 412, "title": "Precondition Failed", "type": "https://unkey.com/docs/errors/unkey/application/precondition_failed"}}
+    otherBranch:
+      requestBody:
+        application/json: {"connectionId": "conn_1234abcd", "config": {"planetscaleDatabase": {"branch": "b4n8w2yc6rtv", "envVars": {"url": "PAYMENTS_URL", "unpooledUrl": "PAYMENTS_UNPOOLED_URL", "replicaUrl": "PAYMENTS_REPLICA_URL"}}}}
+      responses:
+        "412":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "This connection is on another branch of the database. Delete the connection and create it again to move the environment to this branch.", "status": 412, "title": "Precondition Failed", "type": "https://unkey.com/docs/errors/unkey/application/precondition_failed"}}
+    speakeasy-default-connections-update-connection:
+      requestBody:
+        application/json: {"connectionId": "conn_1234abcd", "config": {"planetscaleDatabase": {"branch": "b4n8w2yc6rtv", "envVars": {"url": "PAYMENTS_URL", "unpooledUrl": "PAYMENTS_UNPOOLED_URL", "replicaUrl": "PAYMENTS_REPLICA_URL"}}}}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_123"}, "data": {}}
+        "400":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found", "errors": [{"location": "body.permissions[0].name", "message": "Must be at least 3 characters long", "fix": "Ensure the name uses only alphanumeric characters, underscores, and hyphens"}]}}
+        "401":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "403":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "404":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "412":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "429":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "500":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "503":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+  databases.connectDatabase:
+    connect:
+      requestBody:
+        application/json: {"project": "payments-service", "planetscale": {"organization": "acme", "database": "payments"}}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_123"}, "data": {"databaseId": "psdb_1234abcd"}}
+        "400":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found", "errors": []}}
+        "401":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "403":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "404":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "409":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "412":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "429":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "500":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "503":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+    connected:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "planetscale": {"organization": "acme", "database": "payments"}}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "data": {"databaseId": "psdb_1234abcd"}}
+    databaseNotFound:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "planetscale": {"organization": "acme", "database": "payments"}}
+      responses:
+        "404":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "PlanetScale did not find the resource, or the connected PlanetScale account cannot see it.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/planetscale/upstream/not_found"}}
+    projectNotFound:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "planetscale": {"organization": "acme", "database": "payments"}}
+      responses:
+        "404":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "The requested project does not exist.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/data/project_not_found"}}
+    alreadyConnected:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "planetscale": {"organization": "acme", "database": "payments"}}
+      responses:
+        "409":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "The database is already connected to this project.", "status": 409, "title": "Conflicting Resource", "type": "https://unkey.com/docs/errors/unkey/data/database_already_exists"}}
+    reconnectRequired:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "planetscale": {"organization": "acme", "database": "payments"}}
+      responses:
+        "412":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "PlanetScale refused the connection of this workspace. Connect PlanetScale again in the workspace settings.", "status": 412, "title": "Precondition Failed", "type": "https://unkey.com/docs/errors/planetscale/client/reconnect_required"}}
+  databases.createBranch:
+    fromParent:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "database": "psdb_1234abcd", "name": "staging", "parent": "main", "cluster": {"size": "PS_10_AWS_ARM"}}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_123"}, "data": {"branch": "q1z5m7kd3hpx"}}
+        "400":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found", "errors": [{"location": "body.permissions[0].name", "message": "Must be at least 3 characters long", "fix": "Ensure the name uses only alphanumeric characters, underscores, and hyphens"}]}}
+        "401":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "403":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "404":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "409":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "412":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "429":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "500":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "503":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+    preview:
+      requestBody:
+        application/json: {"project": "payments-service", "database": "payments", "name": "preview", "cluster": {"size": "PS_DEV_AWS_ARM"}}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_123"}, "data": {"branch": "q1z5m7kd3hpx"}}
+        "400":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found", "errors": [{"location": "body.permissions[0].name", "message": "Must be at least 3 characters long", "fix": "Ensure the name uses only alphanumeric characters, underscores, and hyphens"}]}}
+        "401":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "403":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "404":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "409":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "412":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "429":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "500":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "503":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+    created:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "database": "proj_1234abcd", "name": "preview", "parent": "main", "cluster": {"size": "PS_10_AWS_ARM"}}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "data": {"branch": "q1z5m7kd3hpx"}}
+    databaseNotFound:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "database": "proj_1234abcd", "name": "preview", "parent": "main", "cluster": {"size": "PS_10_AWS_ARM"}}
+      responses:
+        "404":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "The requested database does not exist.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/data/database_not_found"}}
+    parentNotFound:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "database": "proj_1234abcd", "name": "preview", "parent": "main", "cluster": {"size": "PS_10_AWS_ARM"}}
+      responses:
+        "404":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "The database has no branch with the name of the parent branch.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/data/database_branch_not_found"}}
+    branchExists:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "database": "proj_1234abcd", "name": "preview", "parent": "main", "cluster": {"size": "PS_10_AWS_ARM"}}
+      responses:
+        "409":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "The database already has a branch with this name.", "status": 409, "title": "Conflicting Resource", "type": "https://unkey.com/docs/errors/unkey/data/database_branch_already_exists"}}
+    notReady:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "database": "proj_1234abcd", "name": "preview", "parent": "main", "cluster": {"size": "PS_10_AWS_ARM"}}
+      responses:
+        "412":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "The database is not ready in PlanetScale. Try again when PlanetScale has finished creating it.", "status": 412, "title": "Precondition Failed", "type": "https://unkey.com/docs/errors/unkey/application/precondition_failed"}}
+    refused:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "database": "proj_1234abcd", "name": "preview", "parent": "main", "cluster": {"size": "PS_10_AWS_ARM"}}
+      responses:
+        "412":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "PlanetScale refused to create the branch. Check that PlanetScale offers the cluster size for this database.", "status": 412, "title": "Precondition Failed", "type": "https://unkey.com/docs/errors/unkey/application/precondition_failed"}}
+  databases.createDatabase:
+    postgres:
+      requestBody:
+        application/json: {"project": "payments-service", "planetscale": {"organization": "acme", "database": "payments"}, "engine": "postgresql", "region": "us-east", "cluster": {"type": "ha", "size": "PS_10_AWS_ARM"}}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_123"}, "data": {"databaseId": "psdb_1234abcd"}}
+        "400":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found", "errors": []}}
+        "401":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "403":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "404":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "409":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "412":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "429":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "500":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "503":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+    withStorage:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "planetscale": {"organization": "acme", "database": "analytics"}, "engine": "postgresql", "region": "us-east", "cluster": {"type": "single", "size": "PS_10_AWS_ARM"}, "storage": {"mibMin": 10240, "mibMax": 102400}}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_123"}, "data": {"databaseId": "psdb_1234abcd"}}
+        "400":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found", "errors": []}}
+        "401":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "403":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "404":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "409":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "412":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "429":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "500":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "503":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+    created:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "planetscale": {"organization": "acme", "database": "payments"}, "engine": "postgresql", "region": "us-east", "cluster": {"type": "ha", "size": "PS_10_AWS_ARM"}, "storage": {"mibMin": 10240, "mibMax": 102400}}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "data": {"databaseId": "psdb_1234abcd"}}
+    regionNotAws:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "planetscale": {"organization": "acme", "database": "payments"}, "engine": "postgresql", "region": "us-east", "cluster": {"type": "ha", "size": "PS_10_AWS_ARM"}, "storage": {"mibMin": 10240, "mibMax": 102400}}
+      responses:
+        "400":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "The region 'gcp-us-east4' is not an AWS region that the organization can create databases in. Unkey creates databases only on AWS. Take a region from integrations.planetscale.listRegions.", "status": 400, "title": "Bad Request", "type": "https://unkey.com/docs/errors/unkey/application/invalid_input", "errors": []}}
+    planetscaleForbids:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "planetscale": {"organization": "acme", "database": "payments"}, "engine": "postgresql", "region": "us-east", "cluster": {"type": "ha", "size": "PS_10_AWS_ARM"}, "storage": {"mibMin": 10240, "mibMax": 102400}}
+      responses:
+        "403":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "PlanetScale did not let Unkey create a database in this organization. Connect PlanetScale again and allow database creation.", "status": 403, "title": "Forbidden", "type": "https://unkey.com/docs/errors/planetscale/upstream/forbidden"}}
+    projectNotFound:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "planetscale": {"organization": "acme", "database": "payments"}, "engine": "postgresql", "region": "us-east", "cluster": {"type": "ha", "size": "PS_10_AWS_ARM"}, "storage": {"mibMin": 10240, "mibMax": 102400}}
+      responses:
+        "404":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "The requested project does not exist.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/data/project_not_found"}}
+    createdNotConnected:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "planetscale": {"organization": "acme", "database": "payments"}, "engine": "postgresql", "region": "us-east", "cluster": {"type": "ha", "size": "PS_10_AWS_ARM"}, "storage": {"mibMin": 10240, "mibMax": 102400}}
+      responses:
+        "409":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "The database payments was created in PlanetScale but not connected to this project. PlanetScale bills it. Connect it with databases.connectDatabase, or delete it in PlanetScale. The database is already connected to this project.", "status": 409, "title": "Conflicting Resource", "type": "https://unkey.com/docs/errors/unkey/data/database_created_not_connected"}}
+    nameTaken:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "planetscale": {"organization": "acme", "database": "payments"}, "engine": "postgresql", "region": "us-east", "cluster": {"type": "ha", "size": "PS_10_AWS_ARM"}, "storage": {"mibMin": 10240, "mibMax": 102400}}
+      responses:
+        "409":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "The organization already has a database with this name. Choose another name, or connect that database if it is yours.", "status": 409, "title": "Conflicting Resource", "type": "https://unkey.com/docs/errors/unkey/data/database_already_exists"}}
+    refused:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "planetscale": {"organization": "acme", "database": "payments"}, "engine": "postgresql", "region": "us-east", "cluster": {"type": "ha", "size": "PS_10_AWS_ARM"}, "storage": {"mibMin": 10240, "mibMax": 102400}}
+      responses:
+        "412":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "PlanetScale refused to create the database. Check that the organization has a payment method and that PlanetScale offers the cluster size in the region.", "status": 412, "title": "Precondition Failed", "type": "https://unkey.com/docs/errors/unkey/application/precondition_failed"}}
+    unconfirmed:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "planetscale": {"organization": "acme", "database": "payments"}, "engine": "postgresql", "region": "us-east", "cluster": {"type": "ha", "size": "PS_10_AWS_ARM"}, "storage": {"mibMin": 10240, "mibMax": 102400}}
+      responses:
+        "503":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "PlanetScale did not confirm the database. Check the organization in PlanetScale before you try again, so you are not billed twice.", "status": 503, "title": "Service Unavailable", "type": "https://unkey.com/docs/errors/planetscale/upstream/no_response"}}
+  databases.disconnectDatabase:
+    byId:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "database": "psdb_1234abcd"}
+      responses:
+        "202":
+          application/json: {"meta": {"requestId": "req_123"}, "data": {}}
+        "400":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found", "errors": [{"location": "body.permissions[0].name", "message": "Must be at least 3 characters long", "fix": "Ensure the name uses only alphanumeric characters, underscores, and hyphens"}]}}
+        "401":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "403":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "404":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "412":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "429":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "500":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+    byName:
+      requestBody:
+        application/json: {"project": "payments-service", "database": "payments"}
+      responses:
+        "202":
+          application/json: {"meta": {"requestId": "req_123"}, "data": {}}
+        "400":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found", "errors": [{"location": "body.permissions[0].name", "message": "Must be at least 3 characters long", "fix": "Ensure the name uses only alphanumeric characters, underscores, and hyphens"}]}}
+        "401":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "403":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "404":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "412":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "429":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "500":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+    disconnected:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "database": "proj_1234abcd"}
+      responses:
+        "202":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "data": {}}
+    databaseNotFound:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "database": "proj_1234abcd"}
+      responses:
+        "404":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "The requested database does not exist.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/data/database_not_found"}}
+    reconnectRequired:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "database": "proj_1234abcd"}
+      responses:
+        "412":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "Deployments still have credentials for this database, and Unkey has lost its access to PlanetScale, so it cannot delete them. Connect PlanetScale again, then send this request again.", "status": 412, "title": "Precondition Failed", "type": "https://unkey.com/docs/errors/planetscale/client/reconnect_required"}}
+  databases.listBranches:
+    byId:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "database": "psdb_1234abcd", "limit": 100}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_123"}, "data": [{"id": "b4n8w2yc6rtv", "name": "main", "production": true, "ready": true, "cluster": {"size": "PS_10_AWS_ARM", "replicas": {"enabled": true, "readOnly": false}}, "safeMigrations": true}], "pagination": {"cursor": "eyJrZXkiOiJrZXlfMTIzNCIsInRzIjoxNjk5Mzc4ODAwfQ==", "hasMore": true}}
+        "400":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found", "errors": []}}
+        "401":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "403":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "404":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "412":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "429":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "500":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "503":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+    byName:
+      requestBody:
+        application/json: {"project": "payments-service", "database": "payments", "limit": 100}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_123"}, "data": [{"id": "b4n8w2yc6rtv", "name": "main", "production": true, "ready": true, "cluster": {"size": "PS_10_AWS_ARM", "replicas": {"enabled": true, "readOnly": false}}, "safeMigrations": true}], "pagination": {"cursor": "eyJrZXkiOiJrZXlfMTIzNCIsInRzIjoxNjk5Mzc4ODAwfQ==", "hasMore": true}}
+        "400":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found", "errors": []}}
+        "401":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "403":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "404":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "412":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "429":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "500":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "503":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+    paginated:
+      requestBody:
+        application/json: {"project": "payments-service", "database": "payments", "limit": 20, "cursor": "2"}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_123"}, "data": [{"id": "b4n8w2yc6rtv", "name": "main", "production": true, "ready": true, "cluster": {"size": "PS_10_AWS_ARM", "replicas": {"enabled": true, "readOnly": false}}, "safeMigrations": true}], "pagination": {"cursor": "eyJrZXkiOiJrZXlfMTIzNCIsInRzIjoxNjk5Mzc4ODAwfQ==", "hasMore": true}}
+        "400":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found", "errors": []}}
+        "401":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "403":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "404":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "412":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "429":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "500":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "503":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+    branches:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "database": "proj_1234abcd", "limit": 100, "cursor": "2"}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "data": [{"id": "b4n8w2yc6rtv", "name": "main", "production": true, "ready": true, "cluster": {"size": "PS_10", "replicas": {"enabled": true, "readOnly": false}}, "safeMigrations": true}, {"id": "q1z5m7kd3hpx", "name": "preview", "production": false, "ready": false, "cluster": {"size": "PS_DEV", "replicas": {"enabled": false, "readOnly": false}}, "safeMigrations": false}], "pagination": {"hasMore": false}}
+    ambiguousName:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "database": "proj_1234abcd", "limit": 100, "cursor": "2"}
+      responses:
+        "400":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "More than one database of the project has this name. Use the id of the database.", "status": 400, "title": "Bad Request", "type": "https://unkey.com/docs/errors/unkey/application/invalid_input", "errors": []}}
+    planetscaleForbids:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "database": "proj_1234abcd", "limit": 100, "cursor": "2"}
+      responses:
+        "403":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "PlanetScale does not allow the connected PlanetScale account to do this. Check the access of the account in PlanetScale.", "status": 403, "title": "Forbidden", "type": "https://unkey.com/docs/errors/planetscale/upstream/forbidden"}}
+    databaseNotFound:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "database": "proj_1234abcd", "limit": 100, "cursor": "2"}
+      responses:
+        "404":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "The requested database does not exist.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/data/database_not_found"}}
+    reconnectRequired:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "database": "proj_1234abcd", "limit": 100, "cursor": "2"}
+      responses:
+        "412":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "PlanetScale refused the connection of this workspace. Connect PlanetScale again in the workspace settings.", "status": 412, "title": "Precondition Failed", "type": "https://unkey.com/docs/errors/planetscale/client/reconnect_required"}}
+    planetscaleRateLimited:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "database": "proj_1234abcd", "limit": 100, "cursor": "2"}
+      responses:
+        "429":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "PlanetScale rate limited the request. Try again in a minute.", "status": 429, "title": "Too Many Requests", "type": "https://unkey.com/docs/errors/planetscale/upstream/rate_limited"}}
+    planetscaleUnavailable:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "database": "proj_1234abcd", "limit": 100, "cursor": "2"}
+      responses:
+        "503":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "PlanetScale answered with a server error. Try again in a few seconds.", "status": 503, "title": "Service Unavailable", "type": "https://unkey.com/docs/errors/planetscale/upstream/server_error"}}
+  databases.listDatabases:
+    byProjectId:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "limit": 100}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_123"}, "data": [], "pagination": {"cursor": "eyJrZXkiOiJrZXlfMTIzNCIsInRzIjoxNjk5Mzc4ODAwfQ==", "hasMore": true}}
+        "400":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found", "errors": [{"location": "body.permissions[0].name", "message": "Must be at least 3 characters long", "fix": "Ensure the name uses only alphanumeric characters, underscores, and hyphens"}]}}
+        "401":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "403":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "404":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "429":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "500":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+    byProjectSlug:
+      requestBody:
+        application/json: {"project": "payments-service", "limit": 100}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_123"}, "data": [], "pagination": {"cursor": "eyJrZXkiOiJrZXlfMTIzNCIsInRzIjoxNjk5Mzc4ODAwfQ==", "hasMore": true}}
+        "400":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found", "errors": [{"location": "body.permissions[0].name", "message": "Must be at least 3 characters long", "fix": "Ensure the name uses only alphanumeric characters, underscores, and hyphens"}]}}
+        "401":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "403":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "404":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "429":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "500":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+    paginated:
+      requestBody:
+        application/json: {"project": "payments-service", "limit": 10, "cursor": "psdb_1234abcd"}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_123"}, "data": [], "pagination": {"cursor": "eyJrZXkiOiJrZXlfMTIzNCIsInRzIjoxNjk5Mzc4ODAwfQ==", "hasMore": true}}
+        "400":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found", "errors": [{"location": "body.permissions[0].name", "message": "Must be at least 3 characters long", "fix": "Ensure the name uses only alphanumeric characters, underscores, and hyphens"}]}}
+        "401":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "403":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "404":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "429":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "500":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+    databaseList:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "limit": 100, "cursor": "psdb_1234abcd"}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "data": [{"id": "psdb_1234abcd", "name": "payments", "engine": "postgresql", "createdAt": 1762102800000, "status": "ready", "planetscale": {"organization": "acme", "database": "payments", "id": "x7k2p9qhd1mz"}, "details": {"region": {"slug": "us-east", "displayName": "AWS us-east-1"}, "branches": {"default": "main", "count": 2}, "schema": {"tables": 14, "updatedAt": 1762102800000}, "metrics": {"queries": [{"time": 1763640000000, "value": 41.2}, {"time": 1763640060000, "value": 38.9}], "latency": {"p95Ms": 12.4}, "cpu": {"ratio": 0.31, "ratioHourMin": 0.08}, "storage": {"ratio": 0.42}, "connections": 18}}}, {"id": "psdb_5678efgh", "name": "analytics", "engine": "mysql", "createdAt": 1761500000000, "status": "deleted", "planetscale": {"organization": "acme", "database": "analytics", "id": "m3v8c1rkz0qa"}}, {"id": "psdb_9012ijkl", "name": "events", "engine": "postgresql", "createdAt": 1761400000000, "status": "unreachable", "planetscale": {"organization": "acme-labs", "database": "events", "id": "p4w9d2nhy7tb"}, "error": {"type": "https://unkey.com/docs/errors/planetscale/client/reconnect_required", "detail": "PlanetScale refused the connection of this workspace. Connect PlanetScale again in the workspace settings."}}], "pagination": {"hasMore": false}}
+    projectNotFound:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "limit": 100, "cursor": "psdb_1234abcd"}
+      responses:
+        "404":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "The requested project does not exist.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/data/project_not_found"}}
+  integrations.planetscale.connectAccount:
+    success:
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "data": {"url": "https://auth.planetscale.com/oauth/authorize?client_id=EXAMPLE&redirect_uri=https%3A%2F%2Fapp.unkey.com%2Fintegrations%2Fplanetscale%2Fcallback&state=eyJ...", "expiresAt": 1700000900000}}
+  integrations.planetscale.disconnectAccount:
+    disconnected:
+      responses:
+        "202":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "data": {}}
+    notConnected:
+      responses:
+        "404":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "No PlanetScale account is connected to this workspace. Connect PlanetScale in the workspace settings.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/planetscale/client/not_connected"}}
+    reconnectRequired:
+      responses:
+        "412":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "Deployments still have credentials for the databases of this workspace, and Unkey has lost its access to PlanetScale, so it cannot delete them. Connect PlanetScale again, then send this request again.", "status": 412, "title": "Precondition Failed", "type": "https://unkey.com/docs/errors/planetscale/client/reconnect_required"}}
+  integrations.planetscale.listClusterSizes:
+    postgres:
+      requestBody:
+        application/json: {"organization": "acme", "engine": "postgresql", "region": "us-east"}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "data": [{"size": "PS_10_AWS_ARM", "displayName": "PS-10", "cpu": "1/8", "memoryMib": 1024, "architecture": "arm64", "development": false, "monthlyPrice": {"single": 10, "ha": 30}}]}
+    notConnected:
+      requestBody:
+        application/json: {"organization": "acme", "engine": "postgresql", "region": "us-east"}
+      responses:
+        "404":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "No PlanetScale account is connected to this workspace. Connect PlanetScale in the workspace settings.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/planetscale/client/not_connected"}}
+    reconnectRequired:
+      requestBody:
+        application/json: {"organization": "acme", "engine": "postgresql", "region": "us-east"}
+      responses:
+        "412":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "PlanetScale refused the connection of this workspace. Connect PlanetScale again in the workspace settings.", "status": 412, "title": "Precondition Failed", "type": "https://unkey.com/docs/errors/planetscale/client/reconnect_required"}}
+    planetscaleRateLimited:
+      requestBody:
+        application/json: {"organization": "acme", "engine": "postgresql", "region": "us-east"}
+      responses:
+        "429":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "PlanetScale rate limited the request. Try again in a minute.", "status": 429, "title": "Too Many Requests", "type": "https://unkey.com/docs/errors/planetscale/upstream/rate_limited"}}
+    planetscaleUnavailable:
+      requestBody:
+        application/json: {"organization": "acme", "engine": "postgresql", "region": "us-east"}
+      responses:
+        "503":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "PlanetScale answered with a server error. Try again in a few seconds.", "status": 503, "title": "Service Unavailable", "type": "https://unkey.com/docs/errors/planetscale/upstream/server_error"}}
+  integrations.planetscale.listOrganizationDatabases:
+    firstPage:
+      requestBody:
+        application/json: {"organization": "acme", "limit": 100}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_123"}, "data": [], "pagination": {"cursor": "eyJrZXkiOiJrZXlfMTIzNCIsInRzIjoxNjk5Mzc4ODAwfQ==", "hasMore": true}}
+        "400":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found", "errors": []}}
+        "401":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "403":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "404":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "412":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "429":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "500":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "503":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+    paginated:
+      requestBody:
+        application/json: {"organization": "acme", "limit": 20, "cursor": "2"}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_123"}, "data": [], "pagination": {"cursor": "eyJrZXkiOiJrZXlfMTIzNCIsInRzIjoxNjk5Mzc4ODAwfQ==", "hasMore": true}}
+        "400":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found", "errors": []}}
+        "401":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "403":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "404":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "412":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "429":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "500":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "503":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+    databases:
+      requestBody:
+        application/json: {"organization": "acme", "limit": 100, "cursor": "2"}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "data": [{"id": "x7k2p9qhd1mz", "name": "payments", "engine": "postgresql", "status": "ready", "region": {"slug": "us-east", "displayName": "AWS us-east-1"}, "defaultBranch": "main", "createdAt": 1762102800000}], "pagination": {"hasMore": false}}
+    notConnected:
+      requestBody:
+        application/json: {"organization": "acme", "limit": 100, "cursor": "2"}
+      responses:
+        "404":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "No PlanetScale account is connected to this workspace. Connect PlanetScale in the workspace settings.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/planetscale/client/not_connected"}}
+    reconnectRequired:
+      requestBody:
+        application/json: {"organization": "acme", "limit": 100, "cursor": "2"}
+      responses:
+        "412":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "PlanetScale refused the connection of this workspace. Connect PlanetScale again in the workspace settings.", "status": 412, "title": "Precondition Failed", "type": "https://unkey.com/docs/errors/planetscale/client/reconnect_required"}}
+    planetscaleRateLimited:
+      requestBody:
+        application/json: {"organization": "acme", "limit": 100, "cursor": "2"}
+      responses:
+        "429":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "PlanetScale rate limited the request. Try again in a minute.", "status": 429, "title": "Too Many Requests", "type": "https://unkey.com/docs/errors/planetscale/upstream/rate_limited"}}
+    planetscaleUnavailable:
+      requestBody:
+        application/json: {"organization": "acme", "limit": 100, "cursor": "2"}
+      responses:
+        "503":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "PlanetScale answered with a server error. Try again in a few seconds.", "status": 503, "title": "Service Unavailable", "type": "https://unkey.com/docs/errors/planetscale/upstream/server_error"}}
+  integrations.planetscale.listOrganizations:
+    firstPage:
+      requestBody:
+        application/json: {"limit": 100}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_123"}, "data": [], "pagination": {"cursor": "eyJrZXkiOiJrZXlfMTIzNCIsInRzIjoxNjk5Mzc4ODAwfQ==", "hasMore": true}}
+        "400":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found", "errors": [{"location": "body.permissions[0].name", "message": "Must be at least 3 characters long", "fix": "Ensure the name uses only alphanumeric characters, underscores, and hyphens"}]}}
+        "401":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "403":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "404":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "412":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "429":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "500":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "503":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+    paginated:
+      requestBody:
+        application/json: {"limit": 20, "cursor": "2"}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_123"}, "data": [], "pagination": {"cursor": "eyJrZXkiOiJrZXlfMTIzNCIsInRzIjoxNjk5Mzc4ODAwfQ==", "hasMore": true}}
+        "400":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found", "errors": [{"location": "body.permissions[0].name", "message": "Must be at least 3 characters long", "fix": "Ensure the name uses only alphanumeric characters, underscores, and hyphens"}]}}
+        "401":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "403":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "404":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "412":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "429":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "500":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "503":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+    organizations:
+      requestBody:
+        application/json: {"limit": 100, "cursor": "2"}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "data": [{"id": "k8m3x1zp7qwe", "name": "acme"}], "pagination": {"hasMore": false}}
+    notConnected:
+      requestBody:
+        application/json: {"limit": 100, "cursor": "2"}
+      responses:
+        "404":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "No PlanetScale account is connected to this workspace. Connect PlanetScale in the workspace settings.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/planetscale/client/not_connected"}}
+    reconnectRequired:
+      requestBody:
+        application/json: {"limit": 100, "cursor": "2"}
+      responses:
+        "412":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "PlanetScale refused the connection of this workspace. Connect PlanetScale again in the workspace settings.", "status": 412, "title": "Precondition Failed", "type": "https://unkey.com/docs/errors/planetscale/client/reconnect_required"}}
+    planetscaleRateLimited:
+      requestBody:
+        application/json: {"limit": 100, "cursor": "2"}
+      responses:
+        "429":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "PlanetScale rate limited the request. Try again in a minute.", "status": 429, "title": "Too Many Requests", "type": "https://unkey.com/docs/errors/planetscale/upstream/rate_limited"}}
+    planetscaleUnavailable:
+      requestBody:
+        application/json: {"limit": 100, "cursor": "2"}
+      responses:
+        "503":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "PlanetScale answered with a server error. Try again in a few seconds.", "status": 503, "title": "Service Unavailable", "type": "https://unkey.com/docs/errors/planetscale/upstream/server_error"}}
+  integrations.planetscale.listRegions:
+    regions:
+      requestBody:
+        application/json: {"organization": "acme"}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "data": [{"slug": "us-east", "displayName": "AWS us-east-1", "default": true, "engines": ["postgresql", "mysql", "neki"]}]}
+    notConnected:
+      requestBody:
+        application/json: {"organization": "acme"}
+      responses:
+        "404":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "No PlanetScale account is connected to this workspace. Connect PlanetScale in the workspace settings.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/planetscale/client/not_connected"}}
+    reconnectRequired:
+      requestBody:
+        application/json: {"organization": "acme"}
+      responses:
+        "412":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "PlanetScale refused the connection of this workspace. Connect PlanetScale again in the workspace settings.", "status": 412, "title": "Precondition Failed", "type": "https://unkey.com/docs/errors/planetscale/client/reconnect_required"}}
+    planetscaleRateLimited:
+      requestBody:
+        application/json: {"organization": "acme"}
+      responses:
+        "429":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "PlanetScale rate limited the request. Try again in a minute.", "status": 429, "title": "Too Many Requests", "type": "https://unkey.com/docs/errors/planetscale/upstream/rate_limited"}}
+    planetscaleUnavailable:
+      requestBody:
+        application/json: {"organization": "acme"}
+      responses:
+        "503":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "PlanetScale answered with a server error. Try again in a few seconds.", "status": 503, "title": "Service Unavailable", "type": "https://unkey.com/docs/errors/planetscale/upstream/server_error"}}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: "## Go SDK Changes:\n* `Unkey.Ratelimit.Limit()`: \n  *  `request.Request.Record` **Added**\n  *  `response.Data` **Changed** (Breaking ⚠️)\n* `Unkey.Ratelimit.MultiLimit()`: \n  *  `request.Request[].Record` **Added**\n  *  `response.Data` **Changed** (Breaking ⚠️)\n* `Unkey.RootKeys.UpdateKey()`: \n  *  `request.Request.Expires` **Added**\n"
+releaseNotes: |
+  ## Go SDK Changes:
+  * `Unkey.Connections.CreateConnection()`: **Added**
+  * `Unkey.Connections.DeleteConnection()`: **Added**
+  * `Unkey.Connections.ListConnections()`: **Added**
+  * `Unkey.Connections.UpdateConnection()`: **Added**
+  * `Unkey.Databases.ConnectDatabase()`: **Added**
+  * `Unkey.Databases.CreateBranch()`: **Added**
+  * `Unkey.Databases.CreateDatabase()`: **Added**
+  * `Unkey.Databases.DisconnectDatabase()`: **Added**
+  * `Unkey.Databases.ListBranches()`: **Added**
+  * `Unkey.Databases.ListDatabases()`: **Added**
+  * `Unkey.Integrations.Planetscale.ConnectAccount()`: **Added**
+  * `Unkey.Integrations.Planetscale.DisconnectAccount()`: **Added**
+  * `Unkey.Integrations.Planetscale.ListClusterSizes()`: **Added**
+  * `Unkey.Integrations.Planetscale.ListOrganizationDatabases()`: **Added**
+  * `Unkey.Integrations.Planetscale.ListOrganizations()`: **Added**
+  * `Unkey.Integrations.Planetscale.ListRegions()`: **Added**
 generatedFiles:
   - .gitattributes
   - /models/apierrors/badrequesterrorresponse.go

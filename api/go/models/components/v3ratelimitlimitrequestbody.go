@@ -23,6 +23,15 @@ const (
 func (e Record) ToPointer() *Record {
 	return &e
 }
+
+// RecordValues returns every known Record value in schema order.
+func RecordValues() []Record {
+	return []Record{
+		RecordIfAllowed,
+		RecordAlways,
+		RecordNever,
+	}
+}
 func (e *Record) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

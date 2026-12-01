@@ -19,6 +19,15 @@ func (e Operation) ToPointer() *Operation {
 	return &e
 }
 
+// OperationValues returns every known Operation value in schema order.
+func OperationValues() []Operation {
+	return []Operation{
+		OperationSet,
+		OperationIncrement,
+		OperationDecrement,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Operation) IsExact() bool {
 	if e != nil {

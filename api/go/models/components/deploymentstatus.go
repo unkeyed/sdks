@@ -31,6 +31,25 @@ const (
 func (e DeploymentStatus) ToPointer() *DeploymentStatus {
 	return &e
 }
+
+// DeploymentStatusValues returns every known DeploymentStatus value in schema order.
+func DeploymentStatusValues() []DeploymentStatus {
+	return []DeploymentStatus{
+		DeploymentStatusPending,
+		DeploymentStatusStarting,
+		DeploymentStatusBuilding,
+		DeploymentStatusDeploying,
+		DeploymentStatusNetwork,
+		DeploymentStatusFinalizing,
+		DeploymentStatusReady,
+		DeploymentStatusFailed,
+		DeploymentStatusSkipped,
+		DeploymentStatusAwaitingApproval,
+		DeploymentStatusStopped,
+		DeploymentStatusSuperseded,
+		DeploymentStatusCancelled,
+	}
+}
 func (e *DeploymentStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

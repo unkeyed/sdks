@@ -1,0 +1,9 @@
+# DatabasesListBranchesResponse
+
+
+## Fields
+
+| Field                                                                                                             | Type                                                                                                              | Required                                                                                                          | Description                                                                                                       |
+| ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                                        | [components.HTTPMetadata](../../models/components/httpmetadata.md)                                                | :heavy_check_mark:                                                                                                | N/A                                                                                                               |
+| `V2DatabasesListBranchesResponseBody`                                                                             | [*components.V2DatabasesListBranchesResponseBody](../../models/components/v2databaseslistbranchesresponsebody.md) | :heavy_minus_sign:                                                                                                | The branches of the database.<br/>                                                                                |

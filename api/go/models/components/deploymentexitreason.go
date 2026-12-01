@@ -26,6 +26,17 @@ func (e DeploymentExitReason) ToPointer() *DeploymentExitReason {
 	return &e
 }
 
+// DeploymentExitReasonValues returns every known DeploymentExitReason value in schema order.
+func DeploymentExitReasonValues() []DeploymentExitReason {
+	return []DeploymentExitReason{
+		DeploymentExitReasonOutOfMemory,
+		DeploymentExitReasonExitedWithError,
+		DeploymentExitReasonStartFailed,
+		DeploymentExitReasonExitedCleanly,
+		DeploymentExitReasonUnknown,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *DeploymentExitReason) IsExact() bool {
 	if e != nil {

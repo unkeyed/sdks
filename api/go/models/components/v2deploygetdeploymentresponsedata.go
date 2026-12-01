@@ -30,6 +30,26 @@ func (e V2DeployGetDeploymentResponseDataStatus) ToPointer() *V2DeployGetDeploym
 	return &e
 }
 
+// V2DeployGetDeploymentResponseDataStatusValues returns every known V2DeployGetDeploymentResponseDataStatus value in schema order.
+func V2DeployGetDeploymentResponseDataStatusValues() []V2DeployGetDeploymentResponseDataStatus {
+	return []V2DeployGetDeploymentResponseDataStatus{
+		V2DeployGetDeploymentResponseDataStatusUnspecified,
+		V2DeployGetDeploymentResponseDataStatusPending,
+		V2DeployGetDeploymentResponseDataStatusStarting,
+		V2DeployGetDeploymentResponseDataStatusBuilding,
+		V2DeployGetDeploymentResponseDataStatusDeploying,
+		V2DeployGetDeploymentResponseDataStatusNetwork,
+		V2DeployGetDeploymentResponseDataStatusFinalizing,
+		V2DeployGetDeploymentResponseDataStatusReady,
+		V2DeployGetDeploymentResponseDataStatusFailed,
+		V2DeployGetDeploymentResponseDataStatusSkipped,
+		V2DeployGetDeploymentResponseDataStatusAwaitingApproval,
+		V2DeployGetDeploymentResponseDataStatusStopped,
+		V2DeployGetDeploymentResponseDataStatusSuperseded,
+		V2DeployGetDeploymentResponseDataStatusCancelled,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *V2DeployGetDeploymentResponseDataStatus) IsExact() bool {
 	if e != nil {

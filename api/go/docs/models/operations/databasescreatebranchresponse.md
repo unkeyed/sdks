@@ -1,0 +1,9 @@
+# DatabasesCreateBranchResponse
+
+
+## Fields
+
+| Field                                                                                                             | Type                                                                                                              | Required                                                                                                          | Description                                                                                                       |
+| ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                                        | [components.HTTPMetadata](../../models/components/httpmetadata.md)                                                | :heavy_check_mark:                                                                                                | N/A                                                                                                               |
+| `V2DatabasesCreateBranchResponseBody`                                                                             | [*components.V2DatabasesCreateBranchResponseBody](../../models/components/v2databasescreatebranchresponsebody.md) | :heavy_minus_sign:                                                                                                | The branch is created.<br/>                                                                                       |

@@ -1,0 +1,9 @@
+# DatabasesListDatabasesResponse
+
+
+## Fields
+
+| Field                                                                                                               | Type                                                                                                                | Required                                                                                                            | Description                                                                                                         |
+| ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                                          | [components.HTTPMetadata](../../models/components/httpmetadata.md)                                                  | :heavy_check_mark:                                                                                                  | N/A                                                                                                                 |
+| `V2DatabasesListDatabasesResponseBody`                                                                              | [*components.V2DatabasesListDatabasesResponseBody](../../models/components/v2databaseslistdatabasesresponsebody.md) | :heavy_minus_sign:                                                                                                  | The databases of the project.<br/>                                                                                  |

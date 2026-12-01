@@ -20,6 +20,14 @@ const (
 func (e EnvironmentVariableKind) ToPointer() *EnvironmentVariableKind {
 	return &e
 }
+
+// EnvironmentVariableKindValues returns every known EnvironmentVariableKind value in schema order.
+func EnvironmentVariableKindValues() []EnvironmentVariableKind {
+	return []EnvironmentVariableKind{
+		EnvironmentVariableKindRecoverable,
+		EnvironmentVariableKindWriteonly,
+	}
+}
 func (e *EnvironmentVariableKind) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
