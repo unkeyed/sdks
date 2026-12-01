@@ -29,6 +29,36 @@ if TYPE_CHECKING:
     from .bearertokenlocation import BearerTokenLocation, BearerTokenLocationTypedDict
     from .buildlogentry import BuildLogEntry, BuildLogEntryTypedDict
     from .buildlogoutput import BuildLogOutput
+    from .connection import Connection, ConnectionTypedDict
+    from .connectionconfig import ConnectionConfig, ConnectionConfigTypedDict
+    from .connectionresourcetype import ConnectionResourceType
+    from .database import Database, DatabaseTypedDict
+    from .databasebranch import DatabaseBranch, DatabaseBranchTypedDict
+    from .databasebranchcluster import (
+        DatabaseBranchCluster,
+        DatabaseBranchClusterTypedDict,
+    )
+    from .databasebranches import DatabaseBranches, DatabaseBranchesTypedDict
+    from .databasebranchreplicas import (
+        DatabaseBranchReplicas,
+        DatabaseBranchReplicasTypedDict,
+    )
+    from .databasecluster import DatabaseCluster
+    from .databasecpu import DatabaseCPU, DatabaseCPUTypedDict
+    from .databasedetails import DatabaseDetails, DatabaseDetailsTypedDict
+    from .databaseengine import DatabaseEngine
+    from .databaseerror import DatabaseError, DatabaseErrorTypedDict
+    from .databaselatency import DatabaseLatency, DatabaseLatencyTypedDict
+    from .databasemetrics import DatabaseMetrics, DatabaseMetricsTypedDict
+    from .databasemetricspoint import (
+        DatabaseMetricsPoint,
+        DatabaseMetricsPointTypedDict,
+    )
+    from .databaseplanetscale import DatabasePlanetscale, DatabasePlanetscaleTypedDict
+    from .databaseregion import DatabaseRegion, DatabaseRegionTypedDict
+    from .databaseschema import DatabaseSchema, DatabaseSchemaTypedDict
+    from .databasestatus import DatabaseStatus
+    from .databasestorage import DatabaseStorage, DatabaseStorageTypedDict
     from .deployment import Deployment, DeploymentTypedDict
     from .deploymentaction import DeploymentAction
     from .deploymentdocker import DeploymentDocker, DeploymentDockerTypedDict
@@ -149,6 +179,14 @@ if TYPE_CHECKING:
     from .permissions_listrolesop import (
         PermissionsListRolesResponse,
         PermissionsListRolesResponseTypedDict,
+    )
+    from .planetscaleconnectionenvvars import (
+        PlanetscaleConnectionEnvVars,
+        PlanetscaleConnectionEnvVarsTypedDict,
+    )
+    from .planetscaledatabaseconnectionconfig import (
+        PlanetscaleDatabaseConnectionConfig,
+        PlanetscaleDatabaseConnectionConfigTypedDict,
     )
     from .policy import Policy, PolicyTypedDict
     from .policyresponse import PolicyResponse, PolicyResponseTypedDict
@@ -354,6 +392,122 @@ if TYPE_CHECKING:
     from .v2appsupdateappresponsebody import (
         V2AppsUpdateAppResponseBody,
         V2AppsUpdateAppResponseBodyTypedDict,
+    )
+    from .v2connectionscreateconnectionrequestbody import (
+        V2ConnectionsCreateConnectionRequestBody,
+        V2ConnectionsCreateConnectionRequestBodyTypedDict,
+    )
+    from .v2connectionscreateconnectionresponsebody import (
+        V2ConnectionsCreateConnectionResponseBody,
+        V2ConnectionsCreateConnectionResponseBodyTypedDict,
+    )
+    from .v2connectionscreateconnectionresponsedata import (
+        V2ConnectionsCreateConnectionResponseData,
+        V2ConnectionsCreateConnectionResponseDataTypedDict,
+    )
+    from .v2connectionsdeleteconnectionrequestbody import (
+        V2ConnectionsDeleteConnectionRequestBody,
+        V2ConnectionsDeleteConnectionRequestBodyTypedDict,
+    )
+    from .v2connectionsdeleteconnectionresponsebody import (
+        V2ConnectionsDeleteConnectionResponseBody,
+        V2ConnectionsDeleteConnectionResponseBodyTypedDict,
+    )
+    from .v2connectionslistconnectionsrequestbody import (
+        V2ConnectionsListConnectionsRequestBody,
+        V2ConnectionsListConnectionsRequestBodyTypedDict,
+    )
+    from .v2connectionslistconnectionsresponsebody import (
+        V2ConnectionsListConnectionsResponseBody,
+        V2ConnectionsListConnectionsResponseBodyTypedDict,
+    )
+    from .v2connectionsupdateconnectionrequestbody import (
+        V2ConnectionsUpdateConnectionRequestBody,
+        V2ConnectionsUpdateConnectionRequestBodyTypedDict,
+    )
+    from .v2connectionsupdateconnectionresponsebody import (
+        V2ConnectionsUpdateConnectionResponseBody,
+        V2ConnectionsUpdateConnectionResponseBodyTypedDict,
+    )
+    from .v2databasesconnectdatabaseplanetscale import (
+        V2DatabasesConnectDatabasePlanetscale,
+        V2DatabasesConnectDatabasePlanetscaleTypedDict,
+    )
+    from .v2databasesconnectdatabaserequestbody import (
+        V2DatabasesConnectDatabaseRequestBody,
+        V2DatabasesConnectDatabaseRequestBodyTypedDict,
+    )
+    from .v2databasesconnectdatabaseresponsebody import (
+        V2DatabasesConnectDatabaseResponseBody,
+        V2DatabasesConnectDatabaseResponseBodyTypedDict,
+    )
+    from .v2databasesconnectdatabaseresponsedata import (
+        V2DatabasesConnectDatabaseResponseData,
+        V2DatabasesConnectDatabaseResponseDataTypedDict,
+    )
+    from .v2databasescreatebranchcluster import (
+        V2DatabasesCreateBranchCluster,
+        V2DatabasesCreateBranchClusterTypedDict,
+    )
+    from .v2databasescreatebranchrequestbody import (
+        V2DatabasesCreateBranchRequestBody,
+        V2DatabasesCreateBranchRequestBodyTypedDict,
+    )
+    from .v2databasescreatebranchresponsebody import (
+        V2DatabasesCreateBranchResponseBody,
+        V2DatabasesCreateBranchResponseBodyTypedDict,
+    )
+    from .v2databasescreatebranchresponsedata import (
+        V2DatabasesCreateBranchResponseData,
+        V2DatabasesCreateBranchResponseDataTypedDict,
+    )
+    from .v2databasescreatedatabasecluster import (
+        V2DatabasesCreateDatabaseCluster,
+        V2DatabasesCreateDatabaseClusterTypedDict,
+    )
+    from .v2databasescreatedatabaseplanetscale import (
+        V2DatabasesCreateDatabasePlanetscale,
+        V2DatabasesCreateDatabasePlanetscaleTypedDict,
+    )
+    from .v2databasescreatedatabaserequestbody import (
+        V2DatabasesCreateDatabaseRequestBody,
+        V2DatabasesCreateDatabaseRequestBodyTypedDict,
+    )
+    from .v2databasescreatedatabaseresponsebody import (
+        V2DatabasesCreateDatabaseResponseBody,
+        V2DatabasesCreateDatabaseResponseBodyTypedDict,
+    )
+    from .v2databasescreatedatabaseresponsedata import (
+        V2DatabasesCreateDatabaseResponseData,
+        V2DatabasesCreateDatabaseResponseDataTypedDict,
+    )
+    from .v2databasescreatedatabasestorage import (
+        V2DatabasesCreateDatabaseStorage,
+        V2DatabasesCreateDatabaseStorageTypedDict,
+    )
+    from .v2databasesdisconnectdatabaserequestbody import (
+        V2DatabasesDisconnectDatabaseRequestBody,
+        V2DatabasesDisconnectDatabaseRequestBodyTypedDict,
+    )
+    from .v2databasesdisconnectdatabaseresponsebody import (
+        V2DatabasesDisconnectDatabaseResponseBody,
+        V2DatabasesDisconnectDatabaseResponseBodyTypedDict,
+    )
+    from .v2databaseslistbranchesrequestbody import (
+        V2DatabasesListBranchesRequestBody,
+        V2DatabasesListBranchesRequestBodyTypedDict,
+    )
+    from .v2databaseslistbranchesresponsebody import (
+        V2DatabasesListBranchesResponseBody,
+        V2DatabasesListBranchesResponseBodyTypedDict,
+    )
+    from .v2databaseslistdatabasesrequestbody import (
+        V2DatabasesListDatabasesRequestBody,
+        V2DatabasesListDatabasesRequestBodyTypedDict,
+    )
+    from .v2databaseslistdatabasesresponsebody import (
+        V2DatabasesListDatabasesResponseBody,
+        V2DatabasesListDatabasesResponseBodyTypedDict,
     )
     from .v2deploycreatedeploymentrequestbody import (
         V2DeployCreateDeploymentRequestBody,
@@ -642,6 +796,73 @@ if TYPE_CHECKING:
     from .v2identitiesupdateidentityresponsebody import (
         V2IdentitiesUpdateIdentityResponseBody,
         V2IdentitiesUpdateIdentityResponseBodyTypedDict,
+    )
+    from .v2integrationsplanetscaleconnectaccountresponsebody import (
+        V2IntegrationsPlanetscaleConnectAccountResponseBody,
+        V2IntegrationsPlanetscaleConnectAccountResponseBodyTypedDict,
+    )
+    from .v2integrationsplanetscaleconnectaccountresponsedata import (
+        V2IntegrationsPlanetscaleConnectAccountResponseData,
+        V2IntegrationsPlanetscaleConnectAccountResponseDataTypedDict,
+    )
+    from .v2integrationsplanetscaledisconnectaccountresponsebody import (
+        V2IntegrationsPlanetscaleDisconnectAccountResponseBody,
+        V2IntegrationsPlanetscaleDisconnectAccountResponseBodyTypedDict,
+    )
+    from .v2integrationsplanetscalelistclustersizesarchitecture import (
+        V2IntegrationsPlanetscaleListClusterSizesArchitecture,
+    )
+    from .v2integrationsplanetscalelistclustersizesmonthlyprice import (
+        V2IntegrationsPlanetscaleListClusterSizesMonthlyPrice,
+        V2IntegrationsPlanetscaleListClusterSizesMonthlyPriceTypedDict,
+    )
+    from .v2integrationsplanetscalelistclustersizesrequestbody import (
+        V2IntegrationsPlanetscaleListClusterSizesRequestBody,
+        V2IntegrationsPlanetscaleListClusterSizesRequestBodyTypedDict,
+    )
+    from .v2integrationsplanetscalelistclustersizesresponsebody import (
+        V2IntegrationsPlanetscaleListClusterSizesResponseBody,
+        V2IntegrationsPlanetscaleListClusterSizesResponseBodyTypedDict,
+    )
+    from .v2integrationsplanetscalelistclustersizesresponsedata import (
+        V2IntegrationsPlanetscaleListClusterSizesResponseData,
+        V2IntegrationsPlanetscaleListClusterSizesResponseDataTypedDict,
+    )
+    from .v2integrationsplanetscalelistorganizationdatabasesrequestbody import (
+        V2IntegrationsPlanetscaleListOrganizationDatabasesRequestBody,
+        V2IntegrationsPlanetscaleListOrganizationDatabasesRequestBodyTypedDict,
+    )
+    from .v2integrationsplanetscalelistorganizationdatabasesresponsebody import (
+        V2IntegrationsPlanetscaleListOrganizationDatabasesResponseBody,
+        V2IntegrationsPlanetscaleListOrganizationDatabasesResponseBodyTypedDict,
+    )
+    from .v2integrationsplanetscalelistorganizationdatabasesresponsedata import (
+        V2IntegrationsPlanetscaleListOrganizationDatabasesResponseData,
+        V2IntegrationsPlanetscaleListOrganizationDatabasesResponseDataTypedDict,
+    )
+    from .v2integrationsplanetscalelistorganizationsrequestbody import (
+        V2IntegrationsPlanetscaleListOrganizationsRequestBody,
+        V2IntegrationsPlanetscaleListOrganizationsRequestBodyTypedDict,
+    )
+    from .v2integrationsplanetscalelistorganizationsresponsebody import (
+        V2IntegrationsPlanetscaleListOrganizationsResponseBody,
+        V2IntegrationsPlanetscaleListOrganizationsResponseBodyTypedDict,
+    )
+    from .v2integrationsplanetscalelistorganizationsresponsedata import (
+        V2IntegrationsPlanetscaleListOrganizationsResponseData,
+        V2IntegrationsPlanetscaleListOrganizationsResponseDataTypedDict,
+    )
+    from .v2integrationsplanetscalelistregionsrequestbody import (
+        V2IntegrationsPlanetscaleListRegionsRequestBody,
+        V2IntegrationsPlanetscaleListRegionsRequestBodyTypedDict,
+    )
+    from .v2integrationsplanetscalelistregionsresponsebody import (
+        V2IntegrationsPlanetscaleListRegionsResponseBody,
+        V2IntegrationsPlanetscaleListRegionsResponseBodyTypedDict,
+    )
+    from .v2integrationsplanetscalelistregionsresponsedata import (
+        V2IntegrationsPlanetscaleListRegionsResponseData,
+        V2IntegrationsPlanetscaleListRegionsResponseDataTypedDict,
     )
     from .v2keysaddpermissionsrequestbody import (
         V2KeysAddPermissionsRequestBody,
@@ -1448,9 +1669,47 @@ __all__ = [
     "BuildLogEntryTypedDict",
     "BuildLogOutput",
     "Code",
+    "Connection",
+    "ConnectionConfig",
+    "ConnectionConfigTypedDict",
+    "ConnectionResourceType",
+    "ConnectionTypedDict",
     "DNSRecord",
     "DNSRecordType",
     "DNSRecordTypedDict",
+    "Database",
+    "DatabaseBranch",
+    "DatabaseBranchCluster",
+    "DatabaseBranchClusterTypedDict",
+    "DatabaseBranchReplicas",
+    "DatabaseBranchReplicasTypedDict",
+    "DatabaseBranchTypedDict",
+    "DatabaseBranches",
+    "DatabaseBranchesTypedDict",
+    "DatabaseCPU",
+    "DatabaseCPUTypedDict",
+    "DatabaseCluster",
+    "DatabaseDetails",
+    "DatabaseDetailsTypedDict",
+    "DatabaseEngine",
+    "DatabaseError",
+    "DatabaseErrorTypedDict",
+    "DatabaseLatency",
+    "DatabaseLatencyTypedDict",
+    "DatabaseMetrics",
+    "DatabaseMetricsPoint",
+    "DatabaseMetricsPointTypedDict",
+    "DatabaseMetricsTypedDict",
+    "DatabasePlanetscale",
+    "DatabasePlanetscaleTypedDict",
+    "DatabaseRegion",
+    "DatabaseRegionTypedDict",
+    "DatabaseSchema",
+    "DatabaseSchemaTypedDict",
+    "DatabaseStatus",
+    "DatabaseStorage",
+    "DatabaseStorageTypedDict",
+    "DatabaseTypedDict",
     "Deployment",
     "DeploymentAction",
     "DeploymentDocker",
@@ -1584,6 +1843,10 @@ __all__ = [
     "PermissionsListPermissionsResponseTypedDict",
     "PermissionsListRolesResponse",
     "PermissionsListRolesResponseTypedDict",
+    "PlanetscaleConnectionEnvVars",
+    "PlanetscaleConnectionEnvVarsTypedDict",
+    "PlanetscaleDatabaseConnectionConfig",
+    "PlanetscaleDatabaseConnectionConfigTypedDict",
     "Policy",
     "PolicyResponse",
     "PolicyResponseTypedDict",
@@ -1722,6 +1985,64 @@ __all__ = [
     "V2AppsUpdateAppRequestBodyTypedDict",
     "V2AppsUpdateAppResponseBody",
     "V2AppsUpdateAppResponseBodyTypedDict",
+    "V2ConnectionsCreateConnectionRequestBody",
+    "V2ConnectionsCreateConnectionRequestBodyTypedDict",
+    "V2ConnectionsCreateConnectionResponseBody",
+    "V2ConnectionsCreateConnectionResponseBodyTypedDict",
+    "V2ConnectionsCreateConnectionResponseData",
+    "V2ConnectionsCreateConnectionResponseDataTypedDict",
+    "V2ConnectionsDeleteConnectionRequestBody",
+    "V2ConnectionsDeleteConnectionRequestBodyTypedDict",
+    "V2ConnectionsDeleteConnectionResponseBody",
+    "V2ConnectionsDeleteConnectionResponseBodyTypedDict",
+    "V2ConnectionsListConnectionsRequestBody",
+    "V2ConnectionsListConnectionsRequestBodyTypedDict",
+    "V2ConnectionsListConnectionsResponseBody",
+    "V2ConnectionsListConnectionsResponseBodyTypedDict",
+    "V2ConnectionsUpdateConnectionRequestBody",
+    "V2ConnectionsUpdateConnectionRequestBodyTypedDict",
+    "V2ConnectionsUpdateConnectionResponseBody",
+    "V2ConnectionsUpdateConnectionResponseBodyTypedDict",
+    "V2DatabasesConnectDatabasePlanetscale",
+    "V2DatabasesConnectDatabasePlanetscaleTypedDict",
+    "V2DatabasesConnectDatabaseRequestBody",
+    "V2DatabasesConnectDatabaseRequestBodyTypedDict",
+    "V2DatabasesConnectDatabaseResponseBody",
+    "V2DatabasesConnectDatabaseResponseBodyTypedDict",
+    "V2DatabasesConnectDatabaseResponseData",
+    "V2DatabasesConnectDatabaseResponseDataTypedDict",
+    "V2DatabasesCreateBranchCluster",
+    "V2DatabasesCreateBranchClusterTypedDict",
+    "V2DatabasesCreateBranchRequestBody",
+    "V2DatabasesCreateBranchRequestBodyTypedDict",
+    "V2DatabasesCreateBranchResponseBody",
+    "V2DatabasesCreateBranchResponseBodyTypedDict",
+    "V2DatabasesCreateBranchResponseData",
+    "V2DatabasesCreateBranchResponseDataTypedDict",
+    "V2DatabasesCreateDatabaseCluster",
+    "V2DatabasesCreateDatabaseClusterTypedDict",
+    "V2DatabasesCreateDatabasePlanetscale",
+    "V2DatabasesCreateDatabasePlanetscaleTypedDict",
+    "V2DatabasesCreateDatabaseRequestBody",
+    "V2DatabasesCreateDatabaseRequestBodyTypedDict",
+    "V2DatabasesCreateDatabaseResponseBody",
+    "V2DatabasesCreateDatabaseResponseBodyTypedDict",
+    "V2DatabasesCreateDatabaseResponseData",
+    "V2DatabasesCreateDatabaseResponseDataTypedDict",
+    "V2DatabasesCreateDatabaseStorage",
+    "V2DatabasesCreateDatabaseStorageTypedDict",
+    "V2DatabasesDisconnectDatabaseRequestBody",
+    "V2DatabasesDisconnectDatabaseRequestBodyTypedDict",
+    "V2DatabasesDisconnectDatabaseResponseBody",
+    "V2DatabasesDisconnectDatabaseResponseBodyTypedDict",
+    "V2DatabasesListBranchesRequestBody",
+    "V2DatabasesListBranchesRequestBodyTypedDict",
+    "V2DatabasesListBranchesResponseBody",
+    "V2DatabasesListBranchesResponseBodyTypedDict",
+    "V2DatabasesListDatabasesRequestBody",
+    "V2DatabasesListDatabasesRequestBodyTypedDict",
+    "V2DatabasesListDatabasesResponseBody",
+    "V2DatabasesListDatabasesResponseBodyTypedDict",
     "V2DeployCreateDeploymentRequestBody",
     "V2DeployCreateDeploymentRequestBodyTypedDict",
     "V2DeployCreateDeploymentResponseBody",
@@ -1871,6 +2192,39 @@ __all__ = [
     "V2IdentitiesUpdateIdentityRequestBodyTypedDict",
     "V2IdentitiesUpdateIdentityResponseBody",
     "V2IdentitiesUpdateIdentityResponseBodyTypedDict",
+    "V2IntegrationsPlanetscaleConnectAccountResponseBody",
+    "V2IntegrationsPlanetscaleConnectAccountResponseBodyTypedDict",
+    "V2IntegrationsPlanetscaleConnectAccountResponseData",
+    "V2IntegrationsPlanetscaleConnectAccountResponseDataTypedDict",
+    "V2IntegrationsPlanetscaleDisconnectAccountResponseBody",
+    "V2IntegrationsPlanetscaleDisconnectAccountResponseBodyTypedDict",
+    "V2IntegrationsPlanetscaleListClusterSizesArchitecture",
+    "V2IntegrationsPlanetscaleListClusterSizesMonthlyPrice",
+    "V2IntegrationsPlanetscaleListClusterSizesMonthlyPriceTypedDict",
+    "V2IntegrationsPlanetscaleListClusterSizesRequestBody",
+    "V2IntegrationsPlanetscaleListClusterSizesRequestBodyTypedDict",
+    "V2IntegrationsPlanetscaleListClusterSizesResponseBody",
+    "V2IntegrationsPlanetscaleListClusterSizesResponseBodyTypedDict",
+    "V2IntegrationsPlanetscaleListClusterSizesResponseData",
+    "V2IntegrationsPlanetscaleListClusterSizesResponseDataTypedDict",
+    "V2IntegrationsPlanetscaleListOrganizationDatabasesRequestBody",
+    "V2IntegrationsPlanetscaleListOrganizationDatabasesRequestBodyTypedDict",
+    "V2IntegrationsPlanetscaleListOrganizationDatabasesResponseBody",
+    "V2IntegrationsPlanetscaleListOrganizationDatabasesResponseBodyTypedDict",
+    "V2IntegrationsPlanetscaleListOrganizationDatabasesResponseData",
+    "V2IntegrationsPlanetscaleListOrganizationDatabasesResponseDataTypedDict",
+    "V2IntegrationsPlanetscaleListOrganizationsRequestBody",
+    "V2IntegrationsPlanetscaleListOrganizationsRequestBodyTypedDict",
+    "V2IntegrationsPlanetscaleListOrganizationsResponseBody",
+    "V2IntegrationsPlanetscaleListOrganizationsResponseBodyTypedDict",
+    "V2IntegrationsPlanetscaleListOrganizationsResponseData",
+    "V2IntegrationsPlanetscaleListOrganizationsResponseDataTypedDict",
+    "V2IntegrationsPlanetscaleListRegionsRequestBody",
+    "V2IntegrationsPlanetscaleListRegionsRequestBodyTypedDict",
+    "V2IntegrationsPlanetscaleListRegionsResponseBody",
+    "V2IntegrationsPlanetscaleListRegionsResponseBodyTypedDict",
+    "V2IntegrationsPlanetscaleListRegionsResponseData",
+    "V2IntegrationsPlanetscaleListRegionsResponseDataTypedDict",
     "V2KeysAddPermissionsRequestBody",
     "V2KeysAddPermissionsRequestBodyTypedDict",
     "V2KeysAddPermissionsResponseBody",
@@ -2298,6 +2652,44 @@ _dynamic_imports: dict[str, str] = {
     "BuildLogEntry": ".buildlogentry",
     "BuildLogEntryTypedDict": ".buildlogentry",
     "BuildLogOutput": ".buildlogoutput",
+    "Connection": ".connection",
+    "ConnectionTypedDict": ".connection",
+    "ConnectionConfig": ".connectionconfig",
+    "ConnectionConfigTypedDict": ".connectionconfig",
+    "ConnectionResourceType": ".connectionresourcetype",
+    "Database": ".database",
+    "DatabaseTypedDict": ".database",
+    "DatabaseBranch": ".databasebranch",
+    "DatabaseBranchTypedDict": ".databasebranch",
+    "DatabaseBranchCluster": ".databasebranchcluster",
+    "DatabaseBranchClusterTypedDict": ".databasebranchcluster",
+    "DatabaseBranches": ".databasebranches",
+    "DatabaseBranchesTypedDict": ".databasebranches",
+    "DatabaseBranchReplicas": ".databasebranchreplicas",
+    "DatabaseBranchReplicasTypedDict": ".databasebranchreplicas",
+    "DatabaseCluster": ".databasecluster",
+    "DatabaseCPU": ".databasecpu",
+    "DatabaseCPUTypedDict": ".databasecpu",
+    "DatabaseDetails": ".databasedetails",
+    "DatabaseDetailsTypedDict": ".databasedetails",
+    "DatabaseEngine": ".databaseengine",
+    "DatabaseError": ".databaseerror",
+    "DatabaseErrorTypedDict": ".databaseerror",
+    "DatabaseLatency": ".databaselatency",
+    "DatabaseLatencyTypedDict": ".databaselatency",
+    "DatabaseMetrics": ".databasemetrics",
+    "DatabaseMetricsTypedDict": ".databasemetrics",
+    "DatabaseMetricsPoint": ".databasemetricspoint",
+    "DatabaseMetricsPointTypedDict": ".databasemetricspoint",
+    "DatabasePlanetscale": ".databaseplanetscale",
+    "DatabasePlanetscaleTypedDict": ".databaseplanetscale",
+    "DatabaseRegion": ".databaseregion",
+    "DatabaseRegionTypedDict": ".databaseregion",
+    "DatabaseSchema": ".databaseschema",
+    "DatabaseSchemaTypedDict": ".databaseschema",
+    "DatabaseStatus": ".databasestatus",
+    "DatabaseStorage": ".databasestorage",
+    "DatabaseStorageTypedDict": ".databasestorage",
     "Deployment": ".deployment",
     "DeploymentTypedDict": ".deployment",
     "DeploymentAction": ".deploymentaction",
@@ -2433,6 +2825,10 @@ _dynamic_imports: dict[str, str] = {
     "PermissionsListPermissionsResponseTypedDict": ".permissions_listpermissionsop",
     "PermissionsListRolesResponse": ".permissions_listrolesop",
     "PermissionsListRolesResponseTypedDict": ".permissions_listrolesop",
+    "PlanetscaleConnectionEnvVars": ".planetscaleconnectionenvvars",
+    "PlanetscaleConnectionEnvVarsTypedDict": ".planetscaleconnectionenvvars",
+    "PlanetscaleDatabaseConnectionConfig": ".planetscaledatabaseconnectionconfig",
+    "PlanetscaleDatabaseConnectionConfigTypedDict": ".planetscaledatabaseconnectionconfig",
     "Policy": ".policy",
     "PolicyTypedDict": ".policy",
     "PolicyResponse": ".policyresponse",
@@ -2570,6 +2966,64 @@ _dynamic_imports: dict[str, str] = {
     "V2AppsUpdateAppRequestBodyTypedDict": ".v2appsupdateapprequestbody",
     "V2AppsUpdateAppResponseBody": ".v2appsupdateappresponsebody",
     "V2AppsUpdateAppResponseBodyTypedDict": ".v2appsupdateappresponsebody",
+    "V2ConnectionsCreateConnectionRequestBody": ".v2connectionscreateconnectionrequestbody",
+    "V2ConnectionsCreateConnectionRequestBodyTypedDict": ".v2connectionscreateconnectionrequestbody",
+    "V2ConnectionsCreateConnectionResponseBody": ".v2connectionscreateconnectionresponsebody",
+    "V2ConnectionsCreateConnectionResponseBodyTypedDict": ".v2connectionscreateconnectionresponsebody",
+    "V2ConnectionsCreateConnectionResponseData": ".v2connectionscreateconnectionresponsedata",
+    "V2ConnectionsCreateConnectionResponseDataTypedDict": ".v2connectionscreateconnectionresponsedata",
+    "V2ConnectionsDeleteConnectionRequestBody": ".v2connectionsdeleteconnectionrequestbody",
+    "V2ConnectionsDeleteConnectionRequestBodyTypedDict": ".v2connectionsdeleteconnectionrequestbody",
+    "V2ConnectionsDeleteConnectionResponseBody": ".v2connectionsdeleteconnectionresponsebody",
+    "V2ConnectionsDeleteConnectionResponseBodyTypedDict": ".v2connectionsdeleteconnectionresponsebody",
+    "V2ConnectionsListConnectionsRequestBody": ".v2connectionslistconnectionsrequestbody",
+    "V2ConnectionsListConnectionsRequestBodyTypedDict": ".v2connectionslistconnectionsrequestbody",
+    "V2ConnectionsListConnectionsResponseBody": ".v2connectionslistconnectionsresponsebody",
+    "V2ConnectionsListConnectionsResponseBodyTypedDict": ".v2connectionslistconnectionsresponsebody",
+    "V2ConnectionsUpdateConnectionRequestBody": ".v2connectionsupdateconnectionrequestbody",
+    "V2ConnectionsUpdateConnectionRequestBodyTypedDict": ".v2connectionsupdateconnectionrequestbody",
+    "V2ConnectionsUpdateConnectionResponseBody": ".v2connectionsupdateconnectionresponsebody",
+    "V2ConnectionsUpdateConnectionResponseBodyTypedDict": ".v2connectionsupdateconnectionresponsebody",
+    "V2DatabasesConnectDatabasePlanetscale": ".v2databasesconnectdatabaseplanetscale",
+    "V2DatabasesConnectDatabasePlanetscaleTypedDict": ".v2databasesconnectdatabaseplanetscale",
+    "V2DatabasesConnectDatabaseRequestBody": ".v2databasesconnectdatabaserequestbody",
+    "V2DatabasesConnectDatabaseRequestBodyTypedDict": ".v2databasesconnectdatabaserequestbody",
+    "V2DatabasesConnectDatabaseResponseBody": ".v2databasesconnectdatabaseresponsebody",
+    "V2DatabasesConnectDatabaseResponseBodyTypedDict": ".v2databasesconnectdatabaseresponsebody",
+    "V2DatabasesConnectDatabaseResponseData": ".v2databasesconnectdatabaseresponsedata",
+    "V2DatabasesConnectDatabaseResponseDataTypedDict": ".v2databasesconnectdatabaseresponsedata",
+    "V2DatabasesCreateBranchCluster": ".v2databasescreatebranchcluster",
+    "V2DatabasesCreateBranchClusterTypedDict": ".v2databasescreatebranchcluster",
+    "V2DatabasesCreateBranchRequestBody": ".v2databasescreatebranchrequestbody",
+    "V2DatabasesCreateBranchRequestBodyTypedDict": ".v2databasescreatebranchrequestbody",
+    "V2DatabasesCreateBranchResponseBody": ".v2databasescreatebranchresponsebody",
+    "V2DatabasesCreateBranchResponseBodyTypedDict": ".v2databasescreatebranchresponsebody",
+    "V2DatabasesCreateBranchResponseData": ".v2databasescreatebranchresponsedata",
+    "V2DatabasesCreateBranchResponseDataTypedDict": ".v2databasescreatebranchresponsedata",
+    "V2DatabasesCreateDatabaseCluster": ".v2databasescreatedatabasecluster",
+    "V2DatabasesCreateDatabaseClusterTypedDict": ".v2databasescreatedatabasecluster",
+    "V2DatabasesCreateDatabasePlanetscale": ".v2databasescreatedatabaseplanetscale",
+    "V2DatabasesCreateDatabasePlanetscaleTypedDict": ".v2databasescreatedatabaseplanetscale",
+    "V2DatabasesCreateDatabaseRequestBody": ".v2databasescreatedatabaserequestbody",
+    "V2DatabasesCreateDatabaseRequestBodyTypedDict": ".v2databasescreatedatabaserequestbody",
+    "V2DatabasesCreateDatabaseResponseBody": ".v2databasescreatedatabaseresponsebody",
+    "V2DatabasesCreateDatabaseResponseBodyTypedDict": ".v2databasescreatedatabaseresponsebody",
+    "V2DatabasesCreateDatabaseResponseData": ".v2databasescreatedatabaseresponsedata",
+    "V2DatabasesCreateDatabaseResponseDataTypedDict": ".v2databasescreatedatabaseresponsedata",
+    "V2DatabasesCreateDatabaseStorage": ".v2databasescreatedatabasestorage",
+    "V2DatabasesCreateDatabaseStorageTypedDict": ".v2databasescreatedatabasestorage",
+    "V2DatabasesDisconnectDatabaseRequestBody": ".v2databasesdisconnectdatabaserequestbody",
+    "V2DatabasesDisconnectDatabaseRequestBodyTypedDict": ".v2databasesdisconnectdatabaserequestbody",
+    "V2DatabasesDisconnectDatabaseResponseBody": ".v2databasesdisconnectdatabaseresponsebody",
+    "V2DatabasesDisconnectDatabaseResponseBodyTypedDict": ".v2databasesdisconnectdatabaseresponsebody",
+    "V2DatabasesListBranchesRequestBody": ".v2databaseslistbranchesrequestbody",
+    "V2DatabasesListBranchesRequestBodyTypedDict": ".v2databaseslistbranchesrequestbody",
+    "V2DatabasesListBranchesResponseBody": ".v2databaseslistbranchesresponsebody",
+    "V2DatabasesListBranchesResponseBodyTypedDict": ".v2databaseslistbranchesresponsebody",
+    "V2DatabasesListDatabasesRequestBody": ".v2databaseslistdatabasesrequestbody",
+    "V2DatabasesListDatabasesRequestBodyTypedDict": ".v2databaseslistdatabasesrequestbody",
+    "V2DatabasesListDatabasesResponseBody": ".v2databaseslistdatabasesresponsebody",
+    "V2DatabasesListDatabasesResponseBodyTypedDict": ".v2databaseslistdatabasesresponsebody",
     "V2DeployCreateDeploymentRequestBody": ".v2deploycreatedeploymentrequestbody",
     "V2DeployCreateDeploymentRequestBodyTypedDict": ".v2deploycreatedeploymentrequestbody",
     "V2DeployCreateDeploymentResponseBody": ".v2deploycreatedeploymentresponsebody",
@@ -2719,6 +3173,39 @@ _dynamic_imports: dict[str, str] = {
     "V2IdentitiesUpdateIdentityRequestBodyTypedDict": ".v2identitiesupdateidentityrequestbody",
     "V2IdentitiesUpdateIdentityResponseBody": ".v2identitiesupdateidentityresponsebody",
     "V2IdentitiesUpdateIdentityResponseBodyTypedDict": ".v2identitiesupdateidentityresponsebody",
+    "V2IntegrationsPlanetscaleConnectAccountResponseBody": ".v2integrationsplanetscaleconnectaccountresponsebody",
+    "V2IntegrationsPlanetscaleConnectAccountResponseBodyTypedDict": ".v2integrationsplanetscaleconnectaccountresponsebody",
+    "V2IntegrationsPlanetscaleConnectAccountResponseData": ".v2integrationsplanetscaleconnectaccountresponsedata",
+    "V2IntegrationsPlanetscaleConnectAccountResponseDataTypedDict": ".v2integrationsplanetscaleconnectaccountresponsedata",
+    "V2IntegrationsPlanetscaleDisconnectAccountResponseBody": ".v2integrationsplanetscaledisconnectaccountresponsebody",
+    "V2IntegrationsPlanetscaleDisconnectAccountResponseBodyTypedDict": ".v2integrationsplanetscaledisconnectaccountresponsebody",
+    "V2IntegrationsPlanetscaleListClusterSizesArchitecture": ".v2integrationsplanetscalelistclustersizesarchitecture",
+    "V2IntegrationsPlanetscaleListClusterSizesMonthlyPrice": ".v2integrationsplanetscalelistclustersizesmonthlyprice",
+    "V2IntegrationsPlanetscaleListClusterSizesMonthlyPriceTypedDict": ".v2integrationsplanetscalelistclustersizesmonthlyprice",
+    "V2IntegrationsPlanetscaleListClusterSizesRequestBody": ".v2integrationsplanetscalelistclustersizesrequestbody",
+    "V2IntegrationsPlanetscaleListClusterSizesRequestBodyTypedDict": ".v2integrationsplanetscalelistclustersizesrequestbody",
+    "V2IntegrationsPlanetscaleListClusterSizesResponseBody": ".v2integrationsplanetscalelistclustersizesresponsebody",
+    "V2IntegrationsPlanetscaleListClusterSizesResponseBodyTypedDict": ".v2integrationsplanetscalelistclustersizesresponsebody",
+    "V2IntegrationsPlanetscaleListClusterSizesResponseData": ".v2integrationsplanetscalelistclustersizesresponsedata",
+    "V2IntegrationsPlanetscaleListClusterSizesResponseDataTypedDict": ".v2integrationsplanetscalelistclustersizesresponsedata",
+    "V2IntegrationsPlanetscaleListOrganizationDatabasesRequestBody": ".v2integrationsplanetscalelistorganizationdatabasesrequestbody",
+    "V2IntegrationsPlanetscaleListOrganizationDatabasesRequestBodyTypedDict": ".v2integrationsplanetscalelistorganizationdatabasesrequestbody",
+    "V2IntegrationsPlanetscaleListOrganizationDatabasesResponseBody": ".v2integrationsplanetscalelistorganizationdatabasesresponsebody",
+    "V2IntegrationsPlanetscaleListOrganizationDatabasesResponseBodyTypedDict": ".v2integrationsplanetscalelistorganizationdatabasesresponsebody",
+    "V2IntegrationsPlanetscaleListOrganizationDatabasesResponseData": ".v2integrationsplanetscalelistorganizationdatabasesresponsedata",
+    "V2IntegrationsPlanetscaleListOrganizationDatabasesResponseDataTypedDict": ".v2integrationsplanetscalelistorganizationdatabasesresponsedata",
+    "V2IntegrationsPlanetscaleListOrganizationsRequestBody": ".v2integrationsplanetscalelistorganizationsrequestbody",
+    "V2IntegrationsPlanetscaleListOrganizationsRequestBodyTypedDict": ".v2integrationsplanetscalelistorganizationsrequestbody",
+    "V2IntegrationsPlanetscaleListOrganizationsResponseBody": ".v2integrationsplanetscalelistorganizationsresponsebody",
+    "V2IntegrationsPlanetscaleListOrganizationsResponseBodyTypedDict": ".v2integrationsplanetscalelistorganizationsresponsebody",
+    "V2IntegrationsPlanetscaleListOrganizationsResponseData": ".v2integrationsplanetscalelistorganizationsresponsedata",
+    "V2IntegrationsPlanetscaleListOrganizationsResponseDataTypedDict": ".v2integrationsplanetscalelistorganizationsresponsedata",
+    "V2IntegrationsPlanetscaleListRegionsRequestBody": ".v2integrationsplanetscalelistregionsrequestbody",
+    "V2IntegrationsPlanetscaleListRegionsRequestBodyTypedDict": ".v2integrationsplanetscalelistregionsrequestbody",
+    "V2IntegrationsPlanetscaleListRegionsResponseBody": ".v2integrationsplanetscalelistregionsresponsebody",
+    "V2IntegrationsPlanetscaleListRegionsResponseBodyTypedDict": ".v2integrationsplanetscalelistregionsresponsebody",
+    "V2IntegrationsPlanetscaleListRegionsResponseData": ".v2integrationsplanetscalelistregionsresponsedata",
+    "V2IntegrationsPlanetscaleListRegionsResponseDataTypedDict": ".v2integrationsplanetscalelistregionsresponsedata",
     "V2KeysAddPermissionsRequestBody": ".v2keysaddpermissionsrequestbody",
     "V2KeysAddPermissionsRequestBodyTypedDict": ".v2keysaddpermissionsrequestbody",
     "V2KeysAddPermissionsResponseBody": ".v2keysaddpermissionsresponsebody",

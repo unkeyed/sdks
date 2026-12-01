@@ -9,8 +9,8 @@ sources:
             - 2.0.0
     api-python:
         sourceNamespace: api-python
-        sourceRevisionDigest: sha256:1add08e98ed14bdf56a9702d7bcdfbe1c75abcb0a02a27d4be87b1366fd72bd6
-        sourceBlobDigest: sha256:52d3fc43360b945a6fcf2b9b782cdf5634deeb2458d65d9a3f9c613ccca0db7a
+        sourceRevisionDigest: sha256:79f6794fc7718f0e8def54eeaf0fb5aec5ffef64affbe304186e407826d61199
+        sourceBlobDigest: sha256:0ee41b70bda837de8788faffcfdb09e676f4de9a12025cf00955cec23db12061
         tags:
             - latest
             - 2.0.0
@@ -25,10 +25,10 @@ targets:
     api-py:
         source: api-python
         sourceNamespace: api-python
-        sourceRevisionDigest: sha256:1add08e98ed14bdf56a9702d7bcdfbe1c75abcb0a02a27d4be87b1366fd72bd6
-        sourceBlobDigest: sha256:52d3fc43360b945a6fcf2b9b782cdf5634deeb2458d65d9a3f9c613ccca0db7a
+        sourceRevisionDigest: sha256:79f6794fc7718f0e8def54eeaf0fb5aec5ffef64affbe304186e407826d61199
+        sourceBlobDigest: sha256:0ee41b70bda837de8788faffcfdb09e676f4de9a12025cf00955cec23db12061
         codeSamplesNamespace: api-python-code-samples
-        codeSamplesRevisionDigest: sha256:5d35fd4041a560fc63889ebf89127a3fee15c333ad4df986afd3306dddd0feef
+        codeSamplesRevisionDigest: sha256:0b9b5bb209ff5c3354b5bb6c79be237c663fc32bf5fc099a6ee4083601771366
     api-ts:
         source: api
         sourceNamespace: api

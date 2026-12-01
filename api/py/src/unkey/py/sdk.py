@@ -18,12 +18,15 @@ if TYPE_CHECKING:
     from unkey.py.analytics import Analytics
     from unkey.py.apis import Apis
     from unkey.py.apps import Apps
+    from unkey.py.connections import Connections
+    from unkey.py.databases import Databases
     from unkey.py.deployments import Deployments
     from unkey.py.domains import Domains
     from unkey.py.environments import Environments
     from unkey.py.gateway import Gateway
     from unkey.py.github import Github
     from unkey.py.identities import Identities
+    from unkey.py.integrations import Integrations
     from unkey.py.internal import Internal
     from unkey.py.keys import Keys
     from unkey.py.logs import Logs
@@ -120,6 +123,10 @@ class Unkey(BaseSDK):
     r"""API management operations"""
     apps: "Apps"
     r"""App management operations"""
+    connections: "Connections"
+    r"""Operations on the connections of an environment to a resource"""
+    databases: "Databases"
+    r"""Database operations"""
     internal: "Internal"
     deployments: "Deployments"
     r"""Deployment operations"""
@@ -133,6 +140,7 @@ class Unkey(BaseSDK):
     r"""GitHub App installation operations"""
     identities: "Identities"
     r"""Identity management operations"""
+    integrations: "Integrations"
     keys: "Keys"
     r"""API key management operations"""
     logs: "Logs"
@@ -151,6 +159,8 @@ class Unkey(BaseSDK):
         "analytics": ("unkey.py.analytics", "Analytics"),
         "apis": ("unkey.py.apis", "Apis"),
         "apps": ("unkey.py.apps", "Apps"),
+        "connections": ("unkey.py.connections", "Connections"),
+        "databases": ("unkey.py.databases", "Databases"),
         "internal": ("unkey.py.internal", "Internal"),
         "deployments": ("unkey.py.deployments", "Deployments"),
         "domains": ("unkey.py.domains", "Domains"),
@@ -158,6 +168,7 @@ class Unkey(BaseSDK):
         "gateway": ("unkey.py.gateway", "Gateway"),
         "github": ("unkey.py.github", "Github"),
         "identities": ("unkey.py.identities", "Identities"),
+        "integrations": ("unkey.py.integrations", "Integrations"),
         "keys": ("unkey.py.keys", "Keys"),
         "logs": ("unkey.py.logs", "Logs"),
         "permissions": ("unkey.py.permissions", "Permissions"),

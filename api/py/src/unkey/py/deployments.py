@@ -112,8 +112,9 @@ class Deployments(BaseSDK):
                 extensions={
                     "x-unkey-idempotency": "conditionally-idempotent",
                     "x-unkey-mcp": {
-                        "destructive": False,
+                        "destructive": True,
                         "idempotent": True,
+                        "openWorld": True,
                         "readOnly": False,
                         "toolsets": ["v2"],
                     },
@@ -272,8 +273,9 @@ class Deployments(BaseSDK):
                 extensions={
                     "x-unkey-idempotency": "conditionally-idempotent",
                     "x-unkey-mcp": {
-                        "destructive": False,
+                        "destructive": True,
                         "idempotent": True,
+                        "openWorld": True,
                         "readOnly": False,
                         "toolsets": ["v2"],
                     },
@@ -3531,6 +3533,7 @@ class Deployments(BaseSDK):
                     "x-unkey-mcp": {
                         "destructive": False,
                         "idempotent": False,
+                        "openWorld": True,
                         "readOnly": False,
                         "toolsets": ["v2", "compute"],
                     }
@@ -3718,6 +3721,7 @@ class Deployments(BaseSDK):
                     "x-unkey-mcp": {
                         "destructive": False,
                         "idempotent": False,
+                        "openWorld": True,
                         "readOnly": False,
                         "toolsets": ["v2", "compute"],
                     }
