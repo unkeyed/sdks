@@ -296,6 +296,22 @@ run();
 * [listApps](docs/sdks/apps/README.md#listapps) - List apps
 * [updateApp](docs/sdks/apps/README.md#updateapp) - Update app
 
+### [Connections](docs/sdks/connections/README.md)
+
+* [createConnection](docs/sdks/connections/README.md#createconnection) - Create connection
+* [deleteConnection](docs/sdks/connections/README.md#deleteconnection) - Delete connection
+* [listConnections](docs/sdks/connections/README.md#listconnections) - List connections
+* [updateConnection](docs/sdks/connections/README.md#updateconnection) - Update connection
+
+### [Databases](docs/sdks/databases/README.md)
+
+* [connectDatabase](docs/sdks/databases/README.md#connectdatabase) - Connect database
+* [createBranch](docs/sdks/databases/README.md#createbranch) - Create database branch
+* [createDatabase](docs/sdks/databases/README.md#createdatabase) - Create database
+* [disconnectDatabase](docs/sdks/databases/README.md#disconnectdatabase) - Disconnect database
+* [listBranches](docs/sdks/databases/README.md#listbranches) - List database branches
+* [listDatabases](docs/sdks/databases/README.md#listdatabases) - List databases
+
 ### [Deployments](docs/sdks/deployments/README.md)
 
 * [authorizeDeployment](docs/sdks/deployments/README.md#authorizedeployment) - Authorize deployment
@@ -344,6 +360,15 @@ run();
 * [getIdentity](docs/sdks/identities/README.md#getidentity) - Get Identity
 * [listIdentities](docs/sdks/identities/README.md#listidentities) - List Identities
 * [updateIdentity](docs/sdks/identities/README.md#updateidentity) - Update Identity
+
+### [Integrations.Planetscale](docs/sdks/planetscale/README.md)
+
+* [connectAccount](docs/sdks/planetscale/README.md#connectaccount) - Connect PlanetScale
+* [disconnectAccount](docs/sdks/planetscale/README.md#disconnectaccount) - Disconnect PlanetScale
+* [listClusterSizes](docs/sdks/planetscale/README.md#listclustersizes) - List the cluster sizes of a PlanetScale region
+* [listOrganizationDatabases](docs/sdks/planetscale/README.md#listorganizationdatabases) - List the databases of a PlanetScale organization
+* [listOrganizations](docs/sdks/planetscale/README.md#listorganizations) - List PlanetScale organizations
+* [listRegions](docs/sdks/planetscale/README.md#listregions) - List the regions of a PlanetScale organization
 
 ### [~~Internal~~](docs/sdks/internal/README.md)
 
@@ -474,6 +499,16 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`appsGetApp`](docs/sdks/apps/README.md#getapp) - Get app
 - [`appsListApps`](docs/sdks/apps/README.md#listapps) - List apps
 - [`appsUpdateApp`](docs/sdks/apps/README.md#updateapp) - Update app
+- [`connectionsCreateConnection`](docs/sdks/connections/README.md#createconnection) - Create connection
+- [`connectionsDeleteConnection`](docs/sdks/connections/README.md#deleteconnection) - Delete connection
+- [`connectionsListConnections`](docs/sdks/connections/README.md#listconnections) - List connections
+- [`connectionsUpdateConnection`](docs/sdks/connections/README.md#updateconnection) - Update connection
+- [`databasesConnectDatabase`](docs/sdks/databases/README.md#connectdatabase) - Connect database
+- [`databasesCreateBranch`](docs/sdks/databases/README.md#createbranch) - Create database branch
+- [`databasesCreateDatabase`](docs/sdks/databases/README.md#createdatabase) - Create database
+- [`databasesDisconnectDatabase`](docs/sdks/databases/README.md#disconnectdatabase) - Disconnect database
+- [`databasesListBranches`](docs/sdks/databases/README.md#listbranches) - List database branches
+- [`databasesListDatabases`](docs/sdks/databases/README.md#listdatabases) - List databases
 - [`deploymentsAuthorizeDeployment`](docs/sdks/deployments/README.md#authorizedeployment) - Authorize deployment
 - [`deploymentsCancelDeployment`](docs/sdks/deployments/README.md#canceldeployment) - Cancel deployment
 - [`deploymentsCreateDeploymentV3`](docs/sdks/deployments/README.md#createdeploymentv3) - Create deployment
@@ -504,6 +539,12 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`identitiesGetIdentity`](docs/sdks/identities/README.md#getidentity) - Get Identity
 - [`identitiesListIdentities`](docs/sdks/identities/README.md#listidentities) - List Identities
 - [`identitiesUpdateIdentity`](docs/sdks/identities/README.md#updateidentity) - Update Identity
+- [`integrationsPlanetscaleConnectAccount`](docs/sdks/planetscale/README.md#connectaccount) - Connect PlanetScale
+- [`integrationsPlanetscaleDisconnectAccount`](docs/sdks/planetscale/README.md#disconnectaccount) - Disconnect PlanetScale
+- [`integrationsPlanetscaleListClusterSizes`](docs/sdks/planetscale/README.md#listclustersizes) - List the cluster sizes of a PlanetScale region
+- [`integrationsPlanetscaleListOrganizationDatabases`](docs/sdks/planetscale/README.md#listorganizationdatabases) - List the databases of a PlanetScale organization
+- [`integrationsPlanetscaleListOrganizations`](docs/sdks/planetscale/README.md#listorganizations) - List PlanetScale organizations
+- [`integrationsPlanetscaleListRegions`](docs/sdks/planetscale/README.md#listregions) - List the regions of a PlanetScale organization
 - [`keysAddPermissions`](docs/sdks/keys/README.md#addpermissions) - Add key permissions
 - [`keysAddRoles`](docs/sdks/keys/README.md#addroles) - Add key roles
 - [`keysCreateKey`](docs/sdks/keys/README.md#createkey) - Create API key
@@ -745,8 +786,9 @@ run();
   * [`InternalServerErrorResponse`](./src/models/errors/internalservererrorresponse.ts): Error response when an unexpected error occurs on the server. This indicates a problem with Unkey's systems rather than your request.  When you encounter this error: - The request ID in the response can help Unkey support investigate the issue - The error is likely temporary and retrying may succeed - If the error persists, contact Unkey support with the request ID. Status code `500`.
   * [`TooManyRequestsErrorResponse`](./src/models/errors/toomanyrequestserrorresponse.ts): Error response when the client has sent too many requests in a given time period. This occurs when you've exceeded a rate limit or quota for the resource you're accessing.  The rate limit resets automatically after the time window expires. To avoid this error: - Implement exponential backoff when retrying requests - Cache results where appropriate to reduce request frequency - Check the error detail message for specific quota information - Contact support if you need a higher quota for your use case. Status code `429`. *
   * [`ForbiddenErrorResponse`](./src/models/errors/forbiddenerrorresponse.ts): Error response when the provided credentials are valid but lack sufficient permissions for the requested operation. This occurs when: - The root key doesn't have the required permissions for this endpoint - The operation requires elevated privileges that the current key lacks - Access to the requested resource is restricted based on workspace settings  To resolve this error, ensure your root key has the necessary permissions or contact your workspace administrator. Status code `403`. *
+  * [`NotFoundErrorResponse`](./src/models/errors/notfounderrorresponse.ts): Error response when the requested resource cannot be found. This occurs when: - The specified resource ID doesn't exist in your workspace - The resource has been deleted or moved - The resource exists but is not accessible with current permissions  To resolve this error, verify the resource ID is correct and that you have access to it. Status code `404`. *
 
-<details><summary>Less common errors (12)</summary>
+<details><summary>Less common errors (11)</summary>
 
 <br />
 
@@ -759,12 +801,11 @@ run();
 
 
 **Inherit from [`UnkeyError`](./src/models/errors/unkeyerror.ts)**:
-* [`NotFoundErrorResponse`](./src/models/errors/notfounderrorresponse.ts): Error response when the requested resource cannot be found. This occurs when: - The specified resource ID doesn't exist in your workspace - The resource has been deleted or moved - The resource exists but is not accessible with current permissions  To resolve this error, verify the resource ID is correct and that you have access to it. Status code `404`. Applicable to 91 of 115 methods.*
-* [`ConflictErrorResponse`](./src/models/errors/conflicterrorresponse.ts): Error response when the request conflicts with the current state of the resource. This occurs when: - Attempting to create a resource that already exists - Modifying a resource that has been changed by another operation - Violating unique constraints or business rules  To resolve this error, check the current state of the resource and adjust your request accordingly. Status code `409`. Applicable to 16 of 115 methods.*
-* [`PreconditionFailedErrorResponse`](./src/models/errors/preconditionfailederrorresponse.ts): Error response when one or more conditions specified in the request headers are not met. This typically occurs when: - Using conditional requests with If-Match or If-None-Match headers - The resource version doesn't match the expected value - Optimistic concurrency control detects a conflict  To resolve this error, fetch the latest version of the resource and retry with updated conditions. Status code `412`. Applicable to 16 of 115 methods.*
-* [`UnprocessableEntityErrorResponse`](./src/models/errors/unprocessableentityerrorresponse.ts): Error response when the request is syntactically valid but cannot be processed due to semantic constraints or resource limitations. This occurs when: - A query exceeds execution time limits - A query uses more memory than allowed - A query scans too many rows - A query result exceeds size limits  The request syntax is correct, but the operation cannot be completed due to business rules or resource constraints. Review the error details for specific limitations and adjust your request accordingly. Status code `422`. Applicable to 7 of 115 methods.*
-* [`ServiceUnavailableErrorResponse`](./src/models/errors/serviceunavailableerrorresponse.ts): Error response when a required service is temporarily unavailable. This indicates that the service exists but cannot be reached or is not responding.  When you encounter this error: - The service is likely experiencing temporary issues - Retrying the request after a short delay may succeed - If the error persists, the service may be undergoing maintenance - Contact Unkey support if the issue continues. Status code `503`. Applicable to 7 of 115 methods.*
-* [`GoneErrorResponse`](./src/models/errors/goneerrorresponse.ts): Error response when the requested resource has been soft-deleted and is no longer available. This occurs when: - The resource has been marked as deleted but still exists in the database - The resource is intentionally unavailable but could potentially be restored - The resource cannot be restored through the API or dashboard  To resolve this error, contact support if you need the resource restored. Status code `410`. Applicable to 2 of 115 methods.*
+* [`PreconditionFailedErrorResponse`](./src/models/errors/preconditionfailederrorresponse.ts): Error response when one or more conditions specified in the request headers are not met. This typically occurs when: - Using conditional requests with If-Match or If-None-Match headers - The resource version doesn't match the expected value - Optimistic concurrency control detects a conflict  To resolve this error, fetch the latest version of the resource and retry with updated conditions. Status code `412`. Applicable to 28 of 131 methods.*
+* [`ConflictErrorResponse`](./src/models/errors/conflicterrorresponse.ts): Error response when the request conflicts with the current state of the resource. This occurs when: - Attempting to create a resource that already exists - Modifying a resource that has been changed by another operation - Violating unique constraints or business rules  To resolve this error, check the current state of the resource and adjust your request accordingly. Status code `409`. Applicable to 20 of 131 methods.*
+* [`ServiceUnavailableErrorResponse`](./src/models/errors/serviceunavailableerrorresponse.ts): Error response when a required service is temporarily unavailable. This indicates that the service exists but cannot be reached or is not responding.  When you encounter this error: - The service is likely experiencing temporary issues - Retrying the request after a short delay may succeed - If the error persists, the service may be undergoing maintenance - Contact Unkey support if the issue continues. Status code `503`. Applicable to 17 of 131 methods.*
+* [`UnprocessableEntityErrorResponse`](./src/models/errors/unprocessableentityerrorresponse.ts): Error response when the request is syntactically valid but cannot be processed due to semantic constraints or resource limitations. This occurs when: - A query exceeds execution time limits - A query uses more memory than allowed - A query scans too many rows - A query result exceeds size limits  The request syntax is correct, but the operation cannot be completed due to business rules or resource constraints. Review the error details for specific limitations and adjust your request accordingly. Status code `422`. Applicable to 7 of 131 methods.*
+* [`GoneErrorResponse`](./src/models/errors/goneerrorresponse.ts): Error response when the requested resource has been soft-deleted and is no longer available. This occurs when: - The resource has been marked as deleted but still exists in the database - The resource is intentionally unavailable but could potentially be restored - The resource cannot be restored through the API or dashboard  To resolve this error, contact support if you need the resource restored. Status code `410`. Applicable to 2 of 131 methods.*
 * [`ResponseValidationError`](./src/models/errors/responsevalidationerror.ts): Type mismatch between the data returned from the server and the structure expected by the SDK. See `error.rawValue` for the raw value and `error.pretty()` for a nicely formatted multi-line string.
 
 </details>
