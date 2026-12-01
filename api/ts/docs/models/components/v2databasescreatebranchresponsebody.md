@@ -1,0 +1,23 @@
+# V2DatabasesCreateBranchResponseBody
+
+## Example Usage
+
+```typescript
+import { V2DatabasesCreateBranchResponseBody } from "@unkey/api/models/components";
+
+let value: V2DatabasesCreateBranchResponseBody = {
+  meta: {
+    requestId: "req_123",
+  },
+  data: {
+    branch: "q1z5m7kd3hpx",
+  },
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                                                                                                                           | Type                                                                                                                                                                                                                                                            | Required                                                                                                                                                                                                                                                        | Description                                                                                                                                                                                                                                                     |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `meta`                                                                                                                                                                                                                                                          | [components.Meta](../../models/components/meta.md)                                                                                                                                                                                                              | :heavy_check_mark:                                                                                                                                                                                                                                              | Metadata object included in every API response. This provides context about the request and is essential for debugging, audit trails, and support inquiries. The `requestId` is particularly important when troubleshooting issues with the Unkey support team. |
+| `data`                                                                                                                                                                                                                                                          | [components.V2DatabasesCreateBranchResponseData](../../models/components/v2databasescreatebranchresponsedata.md)                                                                                                                                                | :heavy_check_mark:                                                                                                                                                                                                                                              | N/A                                                                                                                                                                                                                                                             |

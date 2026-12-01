@@ -6,12 +6,15 @@ import { ClientSDK } from "../lib/sdks.js";
 import { Analytics } from "./analytics.js";
 import { Apis } from "./apis.js";
 import { Apps } from "./apps.js";
+import { Connections } from "./connections.js";
+import { Databases } from "./databases.js";
 import { Deployments } from "./deployments.js";
 import { Domains } from "./domains.js";
 import { Environments } from "./environments.js";
 import { Gateway } from "./gateway.js";
 import { Github } from "./github.js";
 import { Identities } from "./identities.js";
+import { Integrations } from "./integrations.js";
 import { Internal } from "./internal.js";
 import { Keys } from "./keys.js";
 import { Logs } from "./logs.js";
@@ -36,6 +39,16 @@ export class Unkey extends ClientSDK {
   private _apps?: Apps;
   get apps(): Apps {
     return (this._apps ??= new Apps(this._options));
+  }
+
+  private _connections?: Connections;
+  get connections(): Connections {
+    return (this._connections ??= new Connections(this._options));
+  }
+
+  private _databases?: Databases;
+  get databases(): Databases {
+    return (this._databases ??= new Databases(this._options));
   }
 
   private _internal?: Internal;
@@ -71,6 +84,11 @@ export class Unkey extends ClientSDK {
   private _identities?: Identities;
   get identities(): Identities {
     return (this._identities ??= new Identities(this._options));
+  }
+
+  private _integrations?: Integrations;
+  get integrations(): Integrations {
+    return (this._integrations ??= new Integrations(this._options));
   }
 
   private _keys?: Keys;
