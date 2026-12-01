@@ -199,3 +199,13 @@ Based on:
 - [python v4.0.0] api/py
 ### Releases
 - [PyPI v4.0.0] https://pypi.org/project/unkey.py/4.0.0 - api/py
+
+## 2026-12-01 00:09:49
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.813.1 (2.969.4) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [python v4.0.1] api/py
+### Releases
+- [PyPI v4.0.1] https://pypi.org/project/unkey.py/4.0.1 - api/py

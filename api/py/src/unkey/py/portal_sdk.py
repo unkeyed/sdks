@@ -112,6 +112,7 @@ class PortalSDK(BaseSDK):
                     "x-unkey-mcp": {
                         "destructive": False,
                         "idempotent": False,
+                        "openWorld": True,
                         "readOnly": False,
                         "toolsets": ["v2"],
                     }
@@ -271,6 +272,7 @@ class PortalSDK(BaseSDK):
                     "x-unkey-mcp": {
                         "destructive": False,
                         "idempotent": False,
+                        "openWorld": True,
                         "readOnly": False,
                         "toolsets": ["v2"],
                     }
@@ -5429,6 +5431,7 @@ class PortalSDK(BaseSDK):
                     "x-unkey-mcp": {
                         "destructive": False,
                         "idempotent": True,
+                        "openWorld": True,
                         "readOnly": False,
                         "toolsets": ["v2"],
                     }
@@ -5580,6 +5583,7 @@ class PortalSDK(BaseSDK):
                     "x-unkey-mcp": {
                         "destructive": False,
                         "idempotent": True,
+                        "openWorld": True,
                         "readOnly": False,
                         "toolsets": ["v2"],
                     }
