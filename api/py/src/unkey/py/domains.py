@@ -134,6 +134,7 @@ class Domains(BaseSDK):
                     "x-unkey-mcp": {
                         "destructive": False,
                         "idempotent": False,
+                        "openWorld": True,
                         "readOnly": False,
                         "toolsets": ["v2", "compute"],
                     },
@@ -315,6 +316,7 @@ class Domains(BaseSDK):
                     "x-unkey-mcp": {
                         "destructive": False,
                         "idempotent": False,
+                        "openWorld": True,
                         "readOnly": False,
                         "toolsets": ["v2", "compute"],
                     },
@@ -1523,6 +1525,7 @@ class Domains(BaseSDK):
                     "x-unkey-mcp": {
                         "destructive": False,
                         "idempotent": True,
+                        "openWorld": True,
                         "readOnly": False,
                         "toolsets": ["v2", "compute"],
                     },
@@ -1685,6 +1688,7 @@ class Domains(BaseSDK):
                     "x-unkey-mcp": {
                         "destructive": False,
                         "idempotent": True,
+                        "openWorld": True,
                         "readOnly": False,
                         "toolsets": ["v2", "compute"],
                     },

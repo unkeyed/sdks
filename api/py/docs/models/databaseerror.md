@@ -1,0 +1,11 @@
+# DatabaseError
+
+Why PlanetScale couldn't answer for the database. Only there when `status` is `unreachable`.
+
+
+## Fields
+
+| Field                                                                                                      | Type                                                                                                       | Required                                                                                                   | Description                                                                                                | Example                                                                                                    |
+| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `type`                                                                                                     | *str*                                                                                                      | :heavy_check_mark:                                                                                         | The URL of the error's documentation, as in an error response.                                             | https://unkey.com/docs/errors/planetscale/client/reconnect_required                                        |
+| `detail`                                                                                                   | *str*                                                                                                      | :heavy_check_mark:                                                                                         | What went wrong and what to do about it.                                                                   | PlanetScale refused the connection of this workspace. Connect PlanetScale again in the workspace settings. |
