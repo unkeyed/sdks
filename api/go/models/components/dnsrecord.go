@@ -21,6 +21,15 @@ const (
 func (e DNSRecordType) ToPointer() *DNSRecordType {
 	return &e
 }
+
+// DNSRecordTypeValues returns every known DNSRecordType value in schema order.
+func DNSRecordTypeValues() []DNSRecordType {
+	return []DNSRecordType{
+		DNSRecordTypeCname,
+		DNSRecordTypeAlias,
+		DNSRecordTypeTxt,
+	}
+}
 func (e *DNSRecordType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

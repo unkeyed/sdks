@@ -19,6 +19,14 @@ const (
 func (e V2PortalListSessionsSessionStatus) ToPointer() *V2PortalListSessionsSessionStatus {
 	return &e
 }
+
+// V2PortalListSessionsSessionStatusValues returns every known V2PortalListSessionsSessionStatus value in schema order.
+func V2PortalListSessionsSessionStatusValues() []V2PortalListSessionsSessionStatus {
+	return []V2PortalListSessionsSessionStatus{
+		V2PortalListSessionsSessionStatusPending,
+		V2PortalListSessionsSessionStatusActive,
+	}
+}
 func (e *V2PortalListSessionsSessionStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -22,6 +22,19 @@ const (
 func (e MethodMatchMethod) ToPointer() *MethodMatchMethod {
 	return &e
 }
+
+// MethodMatchMethodValues returns every known MethodMatchMethod value in schema order.
+func MethodMatchMethodValues() []MethodMatchMethod {
+	return []MethodMatchMethod{
+		MethodMatchMethodGet,
+		MethodMatchMethodPost,
+		MethodMatchMethodPut,
+		MethodMatchMethodPatch,
+		MethodMatchMethodDelete,
+		MethodMatchMethodHead,
+		MethodMatchMethodOptions,
+	}
+}
 func (e *MethodMatchMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -1,0 +1,9 @@
+# DatabasesCreateDatabaseResponse
+
+
+## Fields
+
+| Field                                                                                                                 | Type                                                                                                                  | Required                                                                                                              | Description                                                                                                           |
+| --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                                            | [components.HTTPMetadata](../../models/components/httpmetadata.md)                                                    | :heavy_check_mark:                                                                                                    | N/A                                                                                                                   |
+| `V2DatabasesCreateDatabaseResponseBody`                                                                               | [*components.V2DatabasesCreateDatabaseResponseBody](../../models/components/v2databasescreatedatabaseresponsebody.md) | :heavy_minus_sign:                                                                                                    | The database is created in PlanetScale and connected to the project.<br/>                                             |

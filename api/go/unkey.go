@@ -2,7 +2,7 @@
 
 package v4
 
-// Generated from OpenAPI doc version 2.0.0 and generator version 2.968.17
+// Generated from OpenAPI doc version 2.0.0 and generator version 2.969.4
 
 import (
 	"context"
@@ -135,8 +135,12 @@ type Unkey struct {
 	// API management operations
 	Apis *Apis
 	// App management operations
-	Apps     *Apps
-	Internal *Internal
+	Apps *Apps
+	// Operations on the connections of an environment to a resource
+	Connections *Connections
+	// Database operations
+	Databases *Databases
+	Internal  *Internal
 	// Deployment operations
 	Deployments *Deployments
 	// Custom domain operations
@@ -148,7 +152,8 @@ type Unkey struct {
 	// GitHub App installation operations
 	Github *Github
 	// Identity management operations
-	Identities *Identities
+	Identities   *Identities
+	Integrations *Integrations
 	// API key management operations
 	Keys *Keys
 	// Log listing operations
@@ -239,11 +244,11 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *Unkey {
 	sdk := &Unkey{
-		SDKVersion: "4.0.0",
+		SDKVersion: "4.0.1",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 4.0.0 2.968.17 2.0.0 github.com/unkeyed/sdks/api/go/v4",
-			SDKVersion:        "4.0.0",
-			GenVersion:        "2.968.17",
+			UserAgent:         "speakeasy-sdk/go 4.0.1 2.969.4 2.0.0 github.com/unkeyed/sdks/api/go/v4",
+			SDKVersion:        "4.0.1",
+			GenVersion:        "2.969.4",
 			OpenAPIDocVersion: "2.0.0",
 			ServerList:        ServerList,
 		},
@@ -275,6 +280,8 @@ func New(opts ...SDKOption) *Unkey {
 	sdk.Analytics = newAnalytics(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Apis = newApis(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Apps = newApps(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Connections = newConnections(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Databases = newDatabases(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Internal = newInternal(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Deployments = newDeployments(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Domains = newDomains(sdk, sdk.sdkConfiguration, sdk.hooks)
@@ -282,6 +289,7 @@ func New(opts ...SDKOption) *Unkey {
 	sdk.Gateway = newGateway(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Github = newGithub(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Identities = newIdentities(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Integrations = newIntegrations(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Keys = newKeys(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Logs = newLogs(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Permissions = newPermissions(sdk, sdk.sdkConfiguration, sdk.hooks)

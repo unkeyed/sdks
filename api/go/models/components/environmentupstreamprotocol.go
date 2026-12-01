@@ -18,6 +18,14 @@ const (
 func (e EnvironmentUpstreamProtocol) ToPointer() *EnvironmentUpstreamProtocol {
 	return &e
 }
+
+// EnvironmentUpstreamProtocolValues returns every known EnvironmentUpstreamProtocol value in schema order.
+func EnvironmentUpstreamProtocolValues() []EnvironmentUpstreamProtocol {
+	return []EnvironmentUpstreamProtocol{
+		EnvironmentUpstreamProtocolHttp1,
+		EnvironmentUpstreamProtocolH2c,
+	}
+}
 func (e *EnvironmentUpstreamProtocol) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

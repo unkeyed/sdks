@@ -18,6 +18,14 @@ const (
 func (e EnvironmentHealthcheckMethod) ToPointer() *EnvironmentHealthcheckMethod {
 	return &e
 }
+
+// EnvironmentHealthcheckMethodValues returns every known EnvironmentHealthcheckMethod value in schema order.
+func EnvironmentHealthcheckMethodValues() []EnvironmentHealthcheckMethod {
+	return []EnvironmentHealthcheckMethod{
+		EnvironmentHealthcheckMethodGet,
+		EnvironmentHealthcheckMethodPost,
+	}
+}
 func (e *EnvironmentHealthcheckMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

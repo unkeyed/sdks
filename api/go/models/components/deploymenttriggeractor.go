@@ -23,6 +23,17 @@ const (
 func (e DeploymentTriggerActorType) ToPointer() *DeploymentTriggerActorType {
 	return &e
 }
+
+// DeploymentTriggerActorTypeValues returns every known DeploymentTriggerActorType value in schema order.
+func DeploymentTriggerActorTypeValues() []DeploymentTriggerActorType {
+	return []DeploymentTriggerActorType{
+		DeploymentTriggerActorTypeUser,
+		DeploymentTriggerActorTypeRootKey,
+		DeploymentTriggerActorTypeGithub,
+		DeploymentTriggerActorTypeSystem,
+		DeploymentTriggerActorTypeUnknown,
+	}
+}
 func (e *DeploymentTriggerActorType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

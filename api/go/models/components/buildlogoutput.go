@@ -19,6 +19,14 @@ const (
 func (e BuildLogOutput) ToPointer() *BuildLogOutput {
 	return &e
 }
+
+// BuildLogOutputValues returns every known BuildLogOutput value in schema order.
+func BuildLogOutputValues() []BuildLogOutput {
+	return []BuildLogOutput{
+		BuildLogOutputStdout,
+		BuildLogOutputStderr,
+	}
+}
 func (e *BuildLogOutput) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
