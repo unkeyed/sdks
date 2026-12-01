@@ -20,6 +20,16 @@ const (
 func (e EnvironmentShutdownSignal) ToPointer() *EnvironmentShutdownSignal {
 	return &e
 }
+
+// EnvironmentShutdownSignalValues returns every known EnvironmentShutdownSignal value in schema order.
+func EnvironmentShutdownSignalValues() []EnvironmentShutdownSignal {
+	return []EnvironmentShutdownSignal{
+		EnvironmentShutdownSignalSigterm,
+		EnvironmentShutdownSignalSigint,
+		EnvironmentShutdownSignalSigquit,
+		EnvironmentShutdownSignalSigkill,
+	}
+}
 func (e *EnvironmentShutdownSignal) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

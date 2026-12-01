@@ -20,6 +20,14 @@ const (
 func (e SourceType) ToPointer() *SourceType {
 	return &e
 }
+
+// SourceTypeValues returns every known SourceType value in schema order.
+func SourceTypeValues() []SourceType {
+	return []SourceType{
+		SourceTypeGit,
+		SourceTypeOci,
+	}
+}
 func (e *SourceType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

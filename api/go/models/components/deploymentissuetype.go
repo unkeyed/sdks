@@ -18,6 +18,13 @@ func (e DeploymentIssueType) ToPointer() *DeploymentIssueType {
 	return &e
 }
 
+// DeploymentIssueTypeValues returns every known DeploymentIssueType value in schema order.
+func DeploymentIssueTypeValues() []DeploymentIssueType {
+	return []DeploymentIssueType{
+		DeploymentIssueTypeCrashLoop,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *DeploymentIssueType) IsExact() bool {
 	if e != nil {

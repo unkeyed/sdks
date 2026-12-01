@@ -18,10 +18,10 @@ targets:
     api-go:
         source: api
         sourceNamespace: api
-        sourceRevisionDigest: sha256:1add08e98ed14bdf56a9702d7bcdfbe1c75abcb0a02a27d4be87b1366fd72bd6
-        sourceBlobDigest: sha256:52d3fc43360b945a6fcf2b9b782cdf5634deeb2458d65d9a3f9c613ccca0db7a
+        sourceRevisionDigest: sha256:79f6794fc7718f0e8def54eeaf0fb5aec5ffef64affbe304186e407826d61199
+        sourceBlobDigest: sha256:0ee41b70bda837de8788faffcfdb09e676f4de9a12025cf00955cec23db12061
         codeSamplesNamespace: api-go-code-samples
-        codeSamplesRevisionDigest: sha256:e2f228ac711f5c666c51574d03cccb57c54e829d1d4f9392886a449537151fe5
+        codeSamplesRevisionDigest: sha256:fdc22df342789995270fab24af266cfb8d331ad2a86d20fba4b9175974f17c8d
     api-py:
         source: api-python
         sourceNamespace: api-python

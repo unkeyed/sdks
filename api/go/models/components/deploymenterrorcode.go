@@ -24,6 +24,19 @@ const (
 func (e DeploymentErrorCode) ToPointer() *DeploymentErrorCode {
 	return &e
 }
+
+// DeploymentErrorCodeValues returns every known DeploymentErrorCode value in schema order.
+func DeploymentErrorCodeValues() []DeploymentErrorCode {
+	return []DeploymentErrorCode{
+		DeploymentErrorCodeNoSchedulableRegions,
+		DeploymentErrorCodeInvalidRuntimeSettings,
+		DeploymentErrorCodeCPUQuotaExceeded,
+		DeploymentErrorCodeMemoryQuotaExceeded,
+		DeploymentErrorCodeStorageQuotaExceeded,
+		DeploymentErrorCodeBuildFailed,
+		DeploymentErrorCodeUnknown,
+	}
+}
 func (e *DeploymentErrorCode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

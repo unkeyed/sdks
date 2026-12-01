@@ -278,6 +278,22 @@ func main() {
 * [ListApps](docs/sdks/apps/README.md#listapps) - List apps
 * [UpdateApp](docs/sdks/apps/README.md#updateapp) - Update app
 
+### [Connections](docs/sdks/connections/README.md)
+
+* [CreateConnection](docs/sdks/connections/README.md#createconnection) - Create connection
+* [DeleteConnection](docs/sdks/connections/README.md#deleteconnection) - Delete connection
+* [ListConnections](docs/sdks/connections/README.md#listconnections) - List connections
+* [UpdateConnection](docs/sdks/connections/README.md#updateconnection) - Update connection
+
+### [Databases](docs/sdks/databases/README.md)
+
+* [ConnectDatabase](docs/sdks/databases/README.md#connectdatabase) - Connect database
+* [CreateBranch](docs/sdks/databases/README.md#createbranch) - Create database branch
+* [CreateDatabase](docs/sdks/databases/README.md#createdatabase) - Create database
+* [DisconnectDatabase](docs/sdks/databases/README.md#disconnectdatabase) - Disconnect database
+* [ListBranches](docs/sdks/databases/README.md#listbranches) - List database branches
+* [ListDatabases](docs/sdks/databases/README.md#listdatabases) - List databases
+
 ### [Deployments](docs/sdks/deployments/README.md)
 
 * [AuthorizeDeployment](docs/sdks/deployments/README.md#authorizedeployment) - Authorize deployment
@@ -326,6 +342,15 @@ func main() {
 * [GetIdentity](docs/sdks/identities/README.md#getidentity) - Get Identity
 * [ListIdentities](docs/sdks/identities/README.md#listidentities) - List Identities
 * [UpdateIdentity](docs/sdks/identities/README.md#updateidentity) - Update Identity
+
+### [Integrations.Planetscale](docs/sdks/planetscale/README.md)
+
+* [ConnectAccount](docs/sdks/planetscale/README.md#connectaccount) - Connect PlanetScale
+* [DisconnectAccount](docs/sdks/planetscale/README.md#disconnectaccount) - Disconnect PlanetScale
+* [ListClusterSizes](docs/sdks/planetscale/README.md#listclustersizes) - List the cluster sizes of a PlanetScale region
+* [ListOrganizationDatabases](docs/sdks/planetscale/README.md#listorganizationdatabases) - List the databases of a PlanetScale organization
+* [ListOrganizations](docs/sdks/planetscale/README.md#listorganizations) - List PlanetScale organizations
+* [ListRegions](docs/sdks/planetscale/README.md#listregions) - List the regions of a PlanetScale organization
 
 ### [~~Internal~~](docs/sdks/internal/README.md)
 

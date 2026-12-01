@@ -20,6 +20,16 @@ const (
 func (e Scope) ToPointer() *Scope {
 	return &e
 }
+
+// ScopeValues returns every known Scope value in schema order.
+func ScopeValues() []Scope {
+	return []Scope{
+		ScopeKeysRead,
+		ScopeKeysReroll,
+		ScopeKeysCreate,
+		ScopeAnalyticsRead,
+	}
+}
 func (e *Scope) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

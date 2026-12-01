@@ -26,6 +26,18 @@ const (
 func (e Via) ToPointer() *Via {
 	return &e
 }
+
+// ViaValues returns every known Via value in schema order.
+func ViaValues() []Via {
+	return []Via{
+		ViaUnknown,
+		ViaGithub,
+		ViaAPI,
+		ViaCli,
+		ViaDashboard,
+		ViaUnkey,
+	}
+}
 func (e *Via) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
