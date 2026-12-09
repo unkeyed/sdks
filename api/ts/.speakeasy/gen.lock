@@ -1,20 +1,20 @@
 lockVersion: 2.0.0
 id: 43fe009f-2e53-4f59-b943-58496679a998
 management:
-  docChecksum: 42d9917eb61b08f382ebc1dd7b4d23eb
+  docChecksum: 85a0938517c3d894bdd8832b315cbfde
   docVersion: 2.0.0
-  speakeasyVersion: 1.813.1
-  generationVersion: 2.969.4
-  releaseVersion: 3.0.1
-  configChecksum: 015686603ad3c2ec88beb8269050b2e7
+  speakeasyVersion: 1.814.2
+  generationVersion: 2.970.2
+  releaseVersion: 3.0.2
+  configChecksum: 7339842079d63b56a5d75065092871b9
   repoURL: https://github.com/unkeyed/sdks.git
   repoSubDirectory: api/ts
   installationURL: https://github.com/unkeyed/sdks
   published: true
 persistentEdits:
-  generation_id: a352ac22-46d3-48fa-a622-4f7b843b62ca
-  pristine_commit_hash: a3357c600b70370c20e9d3691ad1ce3c5dbf2e9c
-  pristine_tree_hash: ccfb6122e539a634aabcfb5afd4c8add84ef3429
+  generation_id: b0c79603-ef6c-44f1-a76b-02b12d4b86ec
+  pristine_commit_hash: 82c9ff8b602ae3683f6ec02e902a27860f529e30
+  pristine_tree_hash: e283e042eb7e97374f70f5c662cfd9effbb151ad
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -80,6 +80,14 @@ trackedFiles:
     id: a31b0d7743a7
     last_write_checksum: sha1:9ae52f24c140c1f38308a97364b3432783343368
     pristine_git_object: 8334da07e146b1282b59575995dc957f1661d31b
+  docs/models/components/appconnectionconfig.md:
+    id: 6d7417d5c4e0
+    last_write_checksum: sha1:bf282b7397be8d5d1130cff7f38f5da58f49f9f2
+    pristine_git_object: 99f3f1fc7c9029c35974dac8fe7d410abbdccf8f
+  docs/models/components/appconnectionenvvars.md:
+    id: 7e12adb131ae
+    last_write_checksum: sha1:02c586360e49cf0b79a44aa200fd91dbe801e393
+    pristine_git_object: ab33b05ea6001501d28667f585cd1cadd41d4bc9
   docs/models/components/appgit.md:
     id: 507be128f11b
     last_write_checksum: sha1:fe326c96090ee8f509a4402e9f2675c9b62b9c17
@@ -126,16 +134,32 @@ trackedFiles:
     pristine_git_object: 90b27c447ff3d12f09097350eabd402685ad1486
   docs/models/components/connection.md:
     id: d23163567720
-    last_write_checksum: sha1:4c1be3b8ba0b1a70088e632a5ea04ad1a9420edf
-    pristine_git_object: 3470be6ed9dd9a085cd14d4b58ec835c5f13c3e0
-  docs/models/components/connectionconfig.md:
-    id: cb4a10dc5ab2
-    last_write_checksum: sha1:adc657f86503ee40eb33013a1a9b43104ef4e82c
-    pristine_git_object: d9bbf9008ad2231491f7a1c989ed96af12c8c92f
+    last_write_checksum: sha1:23863c70b4cb0859711502aa0d22d150b2bc270d
+    pristine_git_object: 332f6aadb66ad5a0f52f375524f265fd8108847b
+  docs/models/components/connectionconfig1.md:
+    id: 06a0d7bc4dc9
+    last_write_checksum: sha1:835c7d4c284826168f074f97996cd2492bdbcfa4
+    pristine_git_object: da8dfeb221bb83d712f31f3e1dec6717e1cfc085
+  docs/models/components/connectionconfig2.md:
+    id: b898e0903574
+    last_write_checksum: sha1:314b33d879fe2c7d31ea9dd6d6898caafc6979a0
+    pristine_git_object: d07f0202bdcc5e5ec1b6a1978ce125c0af04cf99
+  docs/models/components/connectionconfigunion.md:
+    id: 831c80dedd75
+    last_write_checksum: sha1:cebae585eb6fba149b54cd2d3c548a9134b30bfb
+    pristine_git_object: 11ed714e46ea8704f3fe8ab1705244697020caf4
   docs/models/components/connectionresourcetype.md:
     id: 4f5678bd21c7
-    last_write_checksum: sha1:724347b8fecb19a1832823ffdcf425ac2c184f89
-    pristine_git_object: 848b295e909f68f5739f9232c2ef24d2df1b42e0
+    last_write_checksum: sha1:58375d17c6b5eadfa0f48bf44a27e7ab22417687
+    pristine_git_object: a850e0bf3a48cf040021aa50e71fff1d8318ab44
+  docs/models/components/connectiontarget.md:
+    id: 27867744e844
+    last_write_checksum: sha1:c248cb15d5171a72033bc44dbcab592faa12e326
+    pristine_git_object: 55daec1811bd132d31aa5427d42f271f019d4314
+  docs/models/components/connectiontargettype.md:
+    id: b78500927eed
+    last_write_checksum: sha1:c2ec6368e6825ecf069a0cbf841417853a3f258c
+    pristine_git_object: af26e716c7b7dc24fca345aad0ce72929d6c294d
   docs/models/components/database.md:
     id: 8d78de203911
     last_write_checksum: sha1:be45ec7e5d4f2d9a58def0b0e7164134c5cfb14a
@@ -210,8 +234,8 @@ trackedFiles:
     pristine_git_object: 88656f3ed6a6a92034e8e735d7113df4d364efaf
   docs/models/components/deployment.md:
     id: 0eb0294c4eec
-    last_write_checksum: sha1:c0f29de884a62ec4579dec4afbff6ea97c095e5d
-    pristine_git_object: 8c364d119c6e2c04afc2f5ed0f596a85553935d4
+    last_write_checksum: sha1:abf6dc2d02bb0419d62f32d54ccc901893ca3477
+    pristine_git_object: 43ff8bed586a0340bef1f26472249bb000714060
   docs/models/components/deploymentaction.md:
     id: e17b7c40d5c8
     last_write_checksum: sha1:4f63d33f96a06ea17fdd88be4f8c20aada6cafe7
@@ -254,8 +278,8 @@ trackedFiles:
     pristine_git_object: 2380de3b21be206e390a27158e890e2c5cef023c
   docs/models/components/deploymentruntime.md:
     id: cfe43b95cc8f
-    last_write_checksum: sha1:5969e9d0237bad1be1df4f6f117adb094b53e863
-    pristine_git_object: 08d28066d6326f1f1bf7b778621c8360a67794fe
+    last_write_checksum: sha1:1e0563f7cb325afb48d489bd7ec1cd9597d5ce25
+    pristine_git_object: 964b4d8a4053c5905f1fa394088b3bb884e67e2d
   docs/models/components/deploymentsourcedeployment.md:
     id: 10ade4fec4a0
     last_write_checksum: sha1:fc4d2d294617ff9d29472b067d9fa0b949bbd2e8
@@ -314,8 +338,8 @@ trackedFiles:
     pristine_git_object: f5107791f3a6fa919cd1e6b00d1b66f4f40880c6
   docs/models/components/environment.md:
     id: 2bbd505fcb39
-    last_write_checksum: sha1:981ed9f36483a70f0e885027f4a33ed58db16ca7
-    pristine_git_object: 7a1051c1c4aa678d58c0b33e526d751455fbd83b
+    last_write_checksum: sha1:92988a6b2959f1b492f7f99f8c5ac49369fc6e88
+    pristine_git_object: 349d4a76b0e3fa2d1a9ba4cca7f205af7cea9089
   docs/models/components/environmentbuild.md:
     id: aeef3f86f35a
     last_write_checksum: sha1:31539a9a149620119970db9fab7d0bdc01abc9bc
@@ -328,6 +352,10 @@ trackedFiles:
     id: 06e1b61d5a7d
     last_write_checksum: sha1:b81485407080c6de7af79f534b97aa3f28aedbdd
     pristine_git_object: 6b9d3a04e5d428852146d7b2919a871cb5703f0c
+  docs/models/components/environmentingressmode.md:
+    id: 8307c77737e4
+    last_write_checksum: sha1:849cccbf656bec9bd34f1ef953678875ecafd92e
+    pristine_git_object: 30b52483cb698bde19c1aa0d1755ef9ac7d74860
   docs/models/components/environmentkind.md:
     id: 917f203ada36
     last_write_checksum: sha1:1f727f95aaacbf8cd67689afc2afe0cab7fee380
@@ -338,8 +366,8 @@ trackedFiles:
     pristine_git_object: e7c94163827e9dab432911f6584aca402326a75b
   docs/models/components/environmentruntime.md:
     id: 70b08bc58c40
-    last_write_checksum: sha1:824ed9a425ce7a027b184ada5b975ef42a86680f
-    pristine_git_object: 833867cce4db0b125924c855a52e6a4b90a21bb4
+    last_write_checksum: sha1:9cdffa1cf16da7d5bc20e0532fcf5664c16b96c4
+    pristine_git_object: c19cc4489a92c05d58e97ab4f0b23da802ff7328
   docs/models/components/environmentshutdownsignal.md:
     id: 0ed98d2af9da
     last_write_checksum: sha1:790401dca9731da4f298f89a910d45a131c1f7b7
@@ -550,8 +578,8 @@ trackedFiles:
     pristine_git_object: fb6cfe003c9473384c6c4b9cd17409f83ca40be9
   docs/models/components/recordt.md:
     id: 9c45ba397f0f
-    last_write_checksum: sha1:74ec7978a03b56285084f4b65ba78ad2d431e202
-    pristine_git_object: 534f587fd5e029fb97b9d944fc32594732df6497
+    last_write_checksum: sha1:06f8b34743db8dc9b308698c1c18610578d73641
+    pristine_git_object: 38953bec398a32a2cba14993860f4d0c88a78282
   docs/models/components/remoteipkey.md:
     id: 66c8c84b1359
     last_write_checksum: sha1:048a5db9d2b05ed3f11b2f1f68136a0956723150
@@ -730,8 +758,8 @@ trackedFiles:
     pristine_git_object: f9531176555ebf4aa9c22ee12b6f126c18aabf6a
   docs/models/components/v2connectionscreateconnectionrequestbody.md:
     id: 1bb31554f6f2
-    last_write_checksum: sha1:c694f5139ffcba258eea64f714a93e6f1a8ee2ef
-    pristine_git_object: de5f8744c06a2037171e56d4a9c37147d8303941
+    last_write_checksum: sha1:6b3149496d7309cd43add2c8e0df41f245dda2d7
+    pristine_git_object: f9750c6e991bbf69390ac85dbb1bee7ba8a6db3e
   docs/models/components/v2connectionscreateconnectionresponsebody.md:
     id: f9099e774423
     last_write_checksum: sha1:9369b9e8939922ab55e9ab4d31cc1e0fa8c066c4
@@ -750,16 +778,16 @@ trackedFiles:
     pristine_git_object: a97449e5292aa1f855993ed5f7b2cd8a117febaa
   docs/models/components/v2connectionslistconnectionsrequestbody.md:
     id: bd5dee202154
-    last_write_checksum: sha1:f111c3eb711b6f7d77deb7b252e9a471aa3aeccd
-    pristine_git_object: a38333c02bee47fe757d850267ddc690ac5424ab
+    last_write_checksum: sha1:eba67d0e57ee75d216502c694697db792a292bbd
+    pristine_git_object: 5eb9f21258710fc433236f4d62dafc4119216a43
   docs/models/components/v2connectionslistconnectionsresponsebody.md:
     id: 63d81e2ef049
     last_write_checksum: sha1:991fe5fd92b5f6ff8fbcde59e418806846006c19
     pristine_git_object: 9bbda30cb71b6b04933dfc9d916759b018e7a60b
   docs/models/components/v2connectionsupdateconnectionrequestbody.md:
     id: bb0aaebf36e3
-    last_write_checksum: sha1:806cb5e89ced20761416b3bd7037db36a14f6e80
-    pristine_git_object: f5dce41ab7903d4648bcbcbd997cf6b1d26401a8
+    last_write_checksum: sha1:eef161390a74b9dfa519455952cd5e687cdf92d8
+    pristine_git_object: 1c9960cf5530f212803c2d4a18e7004428ca2fee
   docs/models/components/v2connectionsupdateconnectionresponsebody.md:
     id: 4d07093ed778
     last_write_checksum: sha1:50f7c033577ea67d163875b936c1ea1e5705fb99
@@ -926,8 +954,8 @@ trackedFiles:
     pristine_git_object: a8e69aa76957a1ac6d858af33c0f5f26995cf3b8
   docs/models/components/v2deploymentsgetdeploymentresponsebody.md:
     id: 3c0e9c7faac2
-    last_write_checksum: sha1:0f9619d48249b21184e9777c86f2ce1530490b23
-    pristine_git_object: 8dd22f10b05af51df6987f7f542cdf48e5c9ca46
+    last_write_checksum: sha1:33da7ac3f22e49c7fa9cf15bf1957908ac395279
+    pristine_git_object: 12b41349ef2be130118998243f530b995f8d9f21
   docs/models/components/v2deploymentslistbuildlogsrequestbody.md:
     id: ed1feafb4294
     last_write_checksum: sha1:2ad5495f1c2cf5ca83ea9e1bce3f9e589faf50d4
@@ -942,8 +970,8 @@ trackedFiles:
     pristine_git_object: d8e6ca36dcbf2ed49b941f3c3a1b9d6d3fd86483
   docs/models/components/v2deploymentslistdeploymentsresponsebody.md:
     id: 2db20254efea
-    last_write_checksum: sha1:022d85db3bd4985966898133d63ba029115450b6
-    pristine_git_object: d4d9745e1da2f88db0eb7b3d03a70d6117a10ba5
+    last_write_checksum: sha1:5a908cb75e7ee4e45202109e38efb86a330ded4c
+    pristine_git_object: e295eebcb20e416d7186c3346c7dbaee33e8da75
   docs/models/components/v2deploymentspromotedeploymentrequestbody.md:
     id: 8b2e64282d6e
     last_write_checksum: sha1:ed81bac9bbf188ccccd24171e7898ad1e2550e01
@@ -1026,16 +1054,16 @@ trackedFiles:
     pristine_git_object: edfdcdf1e00b67bfe58d3f5a11e7fc62bb62bdaf
   docs/models/components/v2environmentsgetenvironmentresponsebody.md:
     id: 6fd50159abc7
-    last_write_checksum: sha1:f994ba91b67031f46f92814f48698e659cbcace3
-    pristine_git_object: 85eb592fe074d13f61d0e3002ed9166c19006ac6
+    last_write_checksum: sha1:42e7cbfa0766f06a35471994a44c90877cbbce9d
+    pristine_git_object: 09be450cde24b733376a3cc65a330304178eb941
   docs/models/components/v2environmentslistenvironmentsrequestbody.md:
     id: f16763aef3a5
     last_write_checksum: sha1:4564e8f8d92e042c85cccb072fcdc9c6600a482c
     pristine_git_object: b29a93b12a49285ad2ef3852c87a336066e50bfc
   docs/models/components/v2environmentslistenvironmentsresponsebody.md:
     id: 9afe28d7018e
-    last_write_checksum: sha1:00e365435e67f70039182e0c2cc8b14388a26c41
-    pristine_git_object: 8f19df98b8110d173260adcdbc5b7e6b193d15d5
+    last_write_checksum: sha1:e1afcc051e0878529dbf82f003a5b2ad6bb8e499
+    pristine_git_object: 85cbf4da6e77334ffc2c8d43849e4b8711e63e04
   docs/models/components/v2environmentslistenvironmentvariablesrequestbody.md:
     id: 5c4cf687e59c
     last_write_checksum: sha1:dc995ef9b415f7cb2233efa2ce937924cb8860a5
@@ -1062,8 +1090,8 @@ trackedFiles:
     pristine_git_object: 98664fdf0171ef505af56c8d6c64d83712aa817d
   docs/models/components/v2environmentsupdatesettingsrequestbody.md:
     id: 6f68e5d65d94
-    last_write_checksum: sha1:dde558c28e8b8ab23d90b91b714e55117129f53f
-    pristine_git_object: 2ec96f28a1143aeb35142789fb04a64682523b18
+    last_write_checksum: sha1:c2f38b54d1a25856f5b74f23464a30ec40fffc2d
+    pristine_git_object: b177eb2a28c8623c4358b5f4627280adb95ba7a5
   docs/models/components/v2environmentsupdatesettingsresponsebody.md:
     id: eb0057afe822
     last_write_checksum: sha1:5e376f86b8145e5583ea3d6e17aeabeee574dea2
@@ -1968,10 +1996,22 @@ trackedFiles:
     id: e6e9229173cc
     last_write_checksum: sha1:b01bc5129c27cf5b7efb519d805be7d63ff43135
     pristine_git_object: 59db65de4522d8078331e55eaee85a80c769eed6
+  docs/models/components/v3keysrerollkeyrequestbody.md:
+    id: e2b09ca62527
+    last_write_checksum: sha1:c84461aa492b65367026b0b213afd1faacb4426c
+    pristine_git_object: b0da84a017ee22ea833c4d9a41bf1bde47d4a7d5
+  docs/models/components/v3keysrerollkeyresponsebody.md:
+    id: b257fada37e3
+    last_write_checksum: sha1:3bf0eb8c202192dc513cf8807f1e1d79d8761ac0
+    pristine_git_object: d42a86c492a2187d634f47929b9e0ea1c247b2c5
+  docs/models/components/v3keysrerollkeyresponsedata.md:
+    id: c2acb4648a17
+    last_write_checksum: sha1:5f62c80a283e195a5f58470117c53d892355974e
+    pristine_git_object: f57c9fa515cb569635a8b62de37cb9567c4d109a
   docs/models/components/v3ratelimitlimitrequestbody.md:
     id: 6cd8921a104f
-    last_write_checksum: sha1:d2523cca26736a7463248855d35a26e9b6390cf6
-    pristine_git_object: 1dcf313074c535b214fccc4478834400f04229d4
+    last_write_checksum: sha1:1c34220c606d75a6a45f78fc2150dd4079870dee
+    pristine_git_object: c945fa9466f6951ceba4fd6b48082bc864301581
   docs/models/components/v3ratelimitlimitresponsebody.md:
     id: 498642a0e179
     last_write_checksum: sha1:79389f7a084d7ec9d051d5f514107bfd6c681805
@@ -2056,14 +2096,26 @@ trackedFiles:
     id: 750932944f33
     last_write_checksum: sha1:d6c3bb780915e5e91c4c7eef73de8eb81a66d5af
     pristine_git_object: dac99fe41498976d4e03dce31c1da6d15bd0c736
+  docs/models/operations/connectionslistconnectionsresponse.md:
+    id: 991878b00101
+    last_write_checksum: sha1:4cded76c832bace0fb554cbeec5d8d63759b5d34
+    pristine_git_object: 0f50e4eb20741c218b1abbf6cc0593438ec666b3
+  docs/models/operations/databaseslistbranchesresponse.md:
+    id: b9a81a93aa7a
+    last_write_checksum: sha1:eb40cbd9a6a98f94d90306635265085396beac83
+    pristine_git_object: 6f00a9ff55d8489f6e92dfe6f1a42f874e4935d7
+  docs/models/operations/databaseslistdatabasesresponse.md:
+    id: 3d531ee69013
+    last_write_checksum: sha1:2702dfb90e1996a55d4160d53d88d4865bc892ec
+    pristine_git_object: 13e87a3c2d2bba71bbc03f86c2490c4fe9dd601d
   docs/models/operations/deploymentslistbuildlogsresponse.md:
     id: baf703ebe1f1
     last_write_checksum: sha1:e45c87e490fd60c76f5003cf45f15ef734a2a678
     pristine_git_object: c7c21cb47e48cdd579c3257737923dfa5c980531
   docs/models/operations/deploymentslistdeploymentsresponse.md:
     id: 798587fd86d7
-    last_write_checksum: sha1:dc47d706e7e0e161a3b4ca8e425eb69745099c4c
-    pristine_git_object: cd975b3663d7bcad2d45280b68b787e13932fac7
+    last_write_checksum: sha1:83292611918448f2f8fe0bcce25c68af8a554e90
+    pristine_git_object: 1dbfbc644724969adc95a755cc969915e19e5f92
   docs/models/operations/domainslistdomainsresponse.md:
     id: f32b6358d731
     last_write_checksum: sha1:c031b8a7b90f2409c97bf68437b0e36e973e144b
@@ -2076,6 +2128,14 @@ trackedFiles:
     id: 7f1676432a5f
     last_write_checksum: sha1:3ea8656e6d46b02348e6a5be20648b4e541db44f
     pristine_git_object: 57d4b8877f48a2771a75fb8dac72d373b35aac50
+  docs/models/operations/integrationsplanetscalelistorganizationdatabasesresponse.md:
+    id: d3e75f7b950e
+    last_write_checksum: sha1:29cec0cafaeaa49a14438358c85bf164543f4b50
+    pristine_git_object: 7e5039257f4f4407ebc6c74259ff96671746eb52
+  docs/models/operations/integrationsplanetscalelistorganizationsresponse.md:
+    id: 6248e32b3c2c
+    last_write_checksum: sha1:91f63866d5b49af50d0a9e4e765aafbc2061f350
+    pristine_git_object: 7c40ac0b8e7e522b4e0a4c610797fef22ad04e96
   docs/models/operations/logslistapirequestsresponse.md:
     id: 2529ca3c0eda
     last_write_checksum: sha1:3f728342d895e0890413a5c921638f774ff1deaf
@@ -2150,24 +2210,24 @@ trackedFiles:
     pristine_git_object: 0d85fe94164f0f32b8598de153ebe288db726d27
   docs/sdks/connections/README.md:
     id: 3ef8931411ea
-    last_write_checksum: sha1:d1504fcc31a1fe8aac56b3c6fb32446b075a5704
-    pristine_git_object: f26aa748d5f72a7f3d487f78ea7ab457afbc572f
+    last_write_checksum: sha1:f41c786aa7697598b3f2c2ee914bddbdfc83ef08
+    pristine_git_object: 16796c1b6dbd79da77cd277178d64d4c6e2c79a8
   docs/sdks/databases/README.md:
     id: 6c473ff0c329
-    last_write_checksum: sha1:9b497dcae222c6e5ebaca23ab2a7c7840f460179
-    pristine_git_object: c6cbe795b34127f9abaca76b8c01f8e712f52ce2
+    last_write_checksum: sha1:802527d247e688a9043ec93abe187d6536c76ecd
+    pristine_git_object: 459dc57e6cd356753caa53ba396aac5a45dc7ece
   docs/sdks/deployments/README.md:
     id: e7c5559ab768
     last_write_checksum: sha1:a44cf54c69cbee04f8afba825e17aa48533b1273
     pristine_git_object: 3b998e0be9e406420bbb1884817a7bb82f92a79a
   docs/sdks/domains/README.md:
     id: 06e9beb4063b
-    last_write_checksum: sha1:3ca1c83ca20b65cbab30eabd4f82e7c867588604
-    pristine_git_object: 6365eff69192d4c15995168de033e26244ec3cf4
+    last_write_checksum: sha1:66b5c201a5985b7a24509e1c6ee74f16c073418c
+    pristine_git_object: 1a1b5b615ca96036b443025e7e48ebced6f20fc3
   docs/sdks/environments/README.md:
     id: d15fc95481b6
-    last_write_checksum: sha1:c57705629d6efcd01e87c3bd868862f0b80375f3
-    pristine_git_object: cfd8f4d712d53140f63c3332afe8e060cf2e4766
+    last_write_checksum: sha1:ba7a013d6d20520dc3a05d3f753bc3aa4a297686
+    pristine_git_object: 9a9f25d00483dba01cf44f54ad1f780b8c1e4da2
   docs/sdks/gateway/README.md:
     id: 61f4d543d34b
     last_write_checksum: sha1:179dcc07fa0ebab66d875739c1024b5ca61c5cfc
@@ -2186,8 +2246,8 @@ trackedFiles:
     pristine_git_object: 0735de6948b1eb740d5f90f995609f0545ed8f1d
   docs/sdks/keys/README.md:
     id: 9a567cd0daf2
-    last_write_checksum: sha1:260edd2abd021db47a7155144c36db0fc5158395
-    pristine_git_object: d095fd4bbf88204154a85fa2810967bdf0bca8bc
+    last_write_checksum: sha1:815ff66136c6a3813981c856e674d5e9cf456935
+    pristine_git_object: 65156c48009c0c817b8efa4ea3c0cbb0fc8a72e0
   docs/sdks/logs/README.md:
     id: 5adacd63da21
     last_write_checksum: sha1:4cc01d898dee5c9ed42a1872755da04a7cdca867
@@ -2198,8 +2258,8 @@ trackedFiles:
     pristine_git_object: 62601c5d4beeecb84a36cbbb322bba2d26f0a7dd
   docs/sdks/planetscale/README.md:
     id: 7adcc9d3704c
-    last_write_checksum: sha1:6bd622c00af983a30858d7b5507878ae7df716b4
-    pristine_git_object: cfcfa449dad87d83f8f6c902d765a55087844094
+    last_write_checksum: sha1:e6ada9de3b9e4c910659cd55f5a93570dc79b144
+    pristine_git_object: fc5d4197b54039a34c8f1a01b369764d9e854838
   docs/sdks/portal/README.md:
     id: 130ac1af4c35
     last_write_checksum: sha1:a1161152d497a21c4d03b28253000f1f8bcf0bf0
@@ -2242,12 +2302,12 @@ trackedFiles:
     pristine_git_object: de0a8fbcae19f26332e9eee7b811267c13c45b9a
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:537ae41481cdef7456b7eceed455b2fbeb4fd4a5
-    pristine_git_object: f0d537c14ca208d9e706795b0c00b09c7af89659
+    last_write_checksum: sha1:309085d29202b01fb1cc85cf0658b93e48659cd5
+    pristine_git_object: e6676ade3940c24e6a98515285cc3cd2877e1225
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:95e736df952d85defeacb1ea0a7f0df439bbe26f
-    pristine_git_object: 9fec1bc4b1587cc651322ea9f634f4884722d024
+    last_write_checksum: sha1:b91316c07c47db6d0dbcd3b2c0ed16728b381171
+    pristine_git_object: bc4f2d47678400264b683f7fc9857b83ebcd7a42
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:5ca9cd6962a4ff7751198caa08a951300c4e8982
@@ -2306,28 +2366,28 @@ trackedFiles:
     pristine_git_object: b3cfa3f9f7e8ec3ba65581b79b647ad5d41f5ee9
   src/funcs/connectionsCreateConnection.ts:
     id: f98a77473b37
-    last_write_checksum: sha1:b9d132f65016278ab145e9b41956b3c8d952799a
-    pristine_git_object: 116aad75598e9219630d6663b276d95b2460ec61
+    last_write_checksum: sha1:506b7b1e55e2df9f83df9bcc4f86fa2560403473
+    pristine_git_object: 25d005d2a6755bb68e4d7893a3a175883a576304
   src/funcs/connectionsDeleteConnection.ts:
     id: a5465e40a397
     last_write_checksum: sha1:128c3e833f446c4fe972ef6583d7ca5c56d65a07
     pristine_git_object: b67f07c725347f7b7545c04a41e7fe6a7d58d1b3
   src/funcs/connectionsListConnections.ts:
     id: 958c86c1eba6
-    last_write_checksum: sha1:989484969f3574fc0cb29e34a4e1785d42d2592d
-    pristine_git_object: 65cad3eabc3dd9e36e99c955d49f0335e2f038fd
+    last_write_checksum: sha1:dc867adc8d274a6ab62795072b660f09695929d7
+    pristine_git_object: 5c5c5d4de1d4d9f3ae3e51644e15a82fb8828c87
   src/funcs/connectionsUpdateConnection.ts:
     id: 78c64cc4f885
-    last_write_checksum: sha1:247e01e407f8e9d3ea1c36df39a71700e6c0856a
-    pristine_git_object: c76920993c08c1d1b28a7ec22370c658506ccf4a
+    last_write_checksum: sha1:643d3a34982cfc35dd9492fbc5333f55f47166af
+    pristine_git_object: d75a4fe4b084376c15799ed8c1092328bfeb1972
   src/funcs/databasesConnectDatabase.ts:
     id: a70dd5926c13
     last_write_checksum: sha1:a8415950a071b4b8ef8b860540cf0506e64a64b7
     pristine_git_object: 70f0191fb7ad015ba6458b8eaf5703180734b867
   src/funcs/databasesCreateBranch.ts:
     id: 004ce216cc9e
-    last_write_checksum: sha1:f539475a1753eaae61025f1b4b13f85ff9bc1ede
-    pristine_git_object: 0fa127c458432d7ef90ab7e972cd0d12fcf7e107
+    last_write_checksum: sha1:3d328d0187fbea317eacfb8bb6c6189e715407cf
+    pristine_git_object: f2093ead1eaceabaa70ec9bd2d7c8870d56e7f9f
   src/funcs/databasesCreateDatabase.ts:
     id: 62818428d5f0
     last_write_checksum: sha1:316b28acbd652b3f24f9b3de9fc77f801f47f656
@@ -2338,12 +2398,12 @@ trackedFiles:
     pristine_git_object: b513f1be3244a5cd696d62b16eecebb650d27351
   src/funcs/databasesListBranches.ts:
     id: 138f5ef2bb65
-    last_write_checksum: sha1:669bccb242ea7a2b8c4a9126a50ca39a316ba242
-    pristine_git_object: 946799a3bef72589764771c8935625244b4980e5
+    last_write_checksum: sha1:f350ff4d81b8a9d5ee2a34704b68e46d445d9c04
+    pristine_git_object: 3fe7d9bd145b66810bc9f1ae06dec59b13312c93
   src/funcs/databasesListDatabases.ts:
     id: 571d041976e9
-    last_write_checksum: sha1:c371d9f650f91da00e9a819d8fef05b34ac704a7
-    pristine_git_object: 95e62b2264430768d5db5e2a0b2bf82c50d881eb
+    last_write_checksum: sha1:2f07a6f4dd7951d8a3374b299ea72ad0947432af
+    pristine_git_object: f01b4314c613706a12ae8b9064626e024ab99d78
   src/funcs/deploymentsAuthorizeDeployment.ts:
     id: c88750e4abb2
     last_write_checksum: sha1:17e2a9234188d108394d4d458ef0e756e0dcadd6
@@ -2390,8 +2450,8 @@ trackedFiles:
     pristine_git_object: 91477d6abc54c898a42f1b5b04582173177bc500
   src/funcs/domainsCreateDomain.ts:
     id: 9d1fc8840b43
-    last_write_checksum: sha1:59a471a91654e9200a694a57bc0b3d9e8b65a195
-    pristine_git_object: 19d74893bcf40261274e40eba6e1a0da8a39ffd5
+    last_write_checksum: sha1:63b390cae0eda6a6b1c84e196bbfda3610d3b52b
+    pristine_git_object: d7cd59b0cf526b16193ab42e85f7babb1b8d87a3
   src/funcs/domainsDeleteDomain.ts:
     id: 67750793117f
     last_write_checksum: sha1:2c2252c263eb2b5c8314bd1305a211c542d097a9
@@ -2430,8 +2490,8 @@ trackedFiles:
     pristine_git_object: d690361546f5b93d7f526780052d6b09bec2f735
   src/funcs/environmentsUpdateSettings.ts:
     id: 21b914403e4f
-    last_write_checksum: sha1:448a64a14deb5f1113b944f308a3ff547f8e075e
-    pristine_git_object: 93def6ec52bd66d9e27f964996d54f403bee53eb
+    last_write_checksum: sha1:4b2560ec4491f6c57bb362a42e987c6d16c2c533
+    pristine_git_object: 39c82272e9045a2f6a6fc48d506750f2cefd2a8b
   src/funcs/gatewayListPolicies.ts:
     id: f360dbd99373
     last_write_checksum: sha1:3e5a30d8c1585dbd938183d6c32c9d7a7ada82bd
@@ -2478,16 +2538,16 @@ trackedFiles:
     pristine_git_object: 3e3387e9b90bf67c50c85a053a5d0b866579c8b9
   src/funcs/integrationsPlanetscaleListClusterSizes.ts:
     id: 698d908fc071
-    last_write_checksum: sha1:ed21fceddc94ff0792d2d54fd257ebf7da561aa2
-    pristine_git_object: 7b7de02731b24533cd4a549063c87f6c0dce3e87
+    last_write_checksum: sha1:be55caf45dfb823ee5d5488933f17de30dcdc85b
+    pristine_git_object: 90b5f3d5e61100593051f6e42a50e5a7ef44a69e
   src/funcs/integrationsPlanetscaleListOrganizationDatabases.ts:
     id: 58389f195271
-    last_write_checksum: sha1:78f16f0bb8a80ed713584171ff66987f1f9697ec
-    pristine_git_object: 658227cfb160cf5dc76b410c4ccae2adcfcb13f9
+    last_write_checksum: sha1:4b0175a9653cf320bdf0abff989e2a5cdb832a88
+    pristine_git_object: e82d0e4b8c445d110794d2ef99b415d3258d5711
   src/funcs/integrationsPlanetscaleListOrganizations.ts:
     id: d95519f56000
-    last_write_checksum: sha1:23fe8cc4c2901b4d9156b6cf4bb9efbb2cbaba42
-    pristine_git_object: a94a0fa2d6f7127681c04941338198caad5ce959
+    last_write_checksum: sha1:253dc7555bb9801d81bfd2c2f4bc5cf9783fafa6
+    pristine_git_object: af5c6da0555f9e7a7564c7d20248b3c46b8b3d5e
   src/funcs/integrationsPlanetscaleListRegions.ts:
     id: 44ca1bc2dee8
     last_write_checksum: sha1:9db6e4f8b564f11c793b861b3b71e1500b90c006
@@ -2534,8 +2594,8 @@ trackedFiles:
     pristine_git_object: d243d7143d9adfedb43e9e4e959aafd848aed298
   src/funcs/keysRerollKey.ts:
     id: 1862e497465c
-    last_write_checksum: sha1:e86279893755eb35a2c46f87c90c16f86fd1e04a
-    pristine_git_object: 3a30cf6a3bc74c687fc8a9d681723bdf18efcdfe
+    last_write_checksum: sha1:7a8f930ed78afcceac59795a1a7874edd948a354
+    pristine_git_object: ea28715fe465a558f4777b2b175ea5e299951a15
   src/funcs/keysSetPermissions.ts:
     id: e21d0f33b392
     last_write_checksum: sha1:fa45bbf513316ea64351b424085dbf3c634f7a0f
@@ -2798,8 +2858,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:8e0f71a09a1544d67928ec40fac1ea2a64607fa9
-    pristine_git_object: 26626d88ec5d0d3e04e573fb64ab3dd82ab9bcd9
+    last_write_checksum: sha1:c1351f0e202db4a0033e0550060dbeb59144ac37
+    pristine_git_object: b35a97e4c509ee1c97c98bb8e38dd003efa86baf
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
@@ -2860,6 +2920,14 @@ trackedFiles:
     id: 0cbbaf5097fb
     last_write_checksum: sha1:ae0fe64da33c6553533fa07333d2604dc37eb52d
     pristine_git_object: ae2d7acfdf049b4b082a138f4954cb8834be9e13
+  src/models/components/appconnectionconfig.ts:
+    id: adae2ccc5e8f
+    last_write_checksum: sha1:fcc1400e9f20c952a4e344841dc191dc67c92b28
+    pristine_git_object: 20e56fa8aa04c62bfad621a5b5e73fb9c398c503
+  src/models/components/appconnectionenvvars.ts:
+    id: bd25c4b24e3e
+    last_write_checksum: sha1:6d415f2f44cbe007c3a58df250d57a200af7f224
+    pristine_git_object: 0a552aa39976e17eda6980c9dd7f6ae67c6164e0
   src/models/components/appgit.ts:
     id: 347d58ee1dfe
     last_write_checksum: sha1:f3470774160bdb82af05d8c1c10fe67359cf0898
@@ -2902,16 +2970,24 @@ trackedFiles:
     pristine_git_object: f67d2914fc18e0d3596911f734e2c2393888de4b
   src/models/components/connection.ts:
     id: 4af5d21716f2
-    last_write_checksum: sha1:fc040ee602a6cce9e4b94ebe44b40e1811ba0110
-    pristine_git_object: cf1268d55c1b14bc804a350035b9577600e8ae5d
-  src/models/components/connectionconfig.ts:
-    id: fd1371e7cb09
-    last_write_checksum: sha1:8a5dd22100ce41f21b0fbc5df3b305fb10f5f36b
-    pristine_git_object: a476e3844d29a49619f1889fcdc042fe2022c077
+    last_write_checksum: sha1:d7aa410d693109218ff3666ff30d03c8671388d8
+    pristine_git_object: e590398e24e529aa9f30dca79060ef560f061852
+  src/models/components/connectionconfigunion.ts:
+    id: 5e578bf3bee6
+    last_write_checksum: sha1:0f3a43ce7346d279483ddad1096e1bafebcc27a0
+    pristine_git_object: 121cfa05104cea803fd5a573bb33aedf35841fbd
   src/models/components/connectionresourcetype.ts:
     id: b43f89f964ca
-    last_write_checksum: sha1:036654203e14f9cc68b969b94585a584f2aab63c
-    pristine_git_object: d23be92978d964ac580c94e0cec653f5faf84a3a
+    last_write_checksum: sha1:fc68cc2c7dbce4c575c32defa5a3df22d59eba8a
+    pristine_git_object: a32eb52ce6debc58088ce07ba8d2426ca46abcbc
+  src/models/components/connectiontarget.ts:
+    id: 227ed4c6ae69
+    last_write_checksum: sha1:e6e0e6fd42ac849af65533b7e01241e963f2bf46
+    pristine_git_object: 42a59514c002550769cbb4e8bdf65e27291da9ec
+  src/models/components/connectiontargettype.ts:
+    id: 70e338c36056
+    last_write_checksum: sha1:f9efbc00e12c74102605d2e22777f9a4858a1ff4
+    pristine_git_object: 8b4ef9fa97427d2ffa11afd9a0960ddd1d9c0f53
   src/models/components/database.ts:
     id: e07a031c94d6
     last_write_checksum: sha1:f4a886daa2cbc2e904d417ac442c5a289a4e9b08
@@ -3030,8 +3106,8 @@ trackedFiles:
     pristine_git_object: d2798da97de4b68390021e85da891ca884f12254
   src/models/components/deploymentruntime.ts:
     id: 4aea7f45a1e1
-    last_write_checksum: sha1:3fc341ea4aa05f847727f472783a742f40a70fbb
-    pristine_git_object: 16f7388849a6eef67713632bb97b1ecf372f44be
+    last_write_checksum: sha1:d554890b5594ef8e5fe5b495d6c813405af09d4e
+    pristine_git_object: 628e0fad27e4a4fe1d8889a5614c2e468743c254
   src/models/components/deploymentsourcedeployment.ts:
     id: cd7c97cd4363
     last_write_checksum: sha1:1ebfb1dd2cb7e795e6f1fbe9c614226d6e9baff5
@@ -3092,6 +3168,10 @@ trackedFiles:
     id: 224c91370ca8
     last_write_checksum: sha1:cea8bb0c4da1aa95b20db6ab2398db13524ffcb9
     pristine_git_object: 601bd045f5ec2bb3b2e09eb3a0913be895912ae4
+  src/models/components/environmentingressmode.ts:
+    id: a5e38c880b71
+    last_write_checksum: sha1:1faac2f2d448d47885d3aa96591070d303aa881d
+    pristine_git_object: eb215678b7be1946a8d6fc6bba0003f5ca1bf33d
   src/models/components/environmentkind.ts:
     id: e2559ca55c5f
     last_write_checksum: sha1:bdd9440378124a342fb5660231e58125481006fe
@@ -3102,8 +3182,8 @@ trackedFiles:
     pristine_git_object: 81ba65a877cc6a7dc7be8a58623ca89d82df4e84
   src/models/components/environmentruntime.ts:
     id: cb410c6d61cd
-    last_write_checksum: sha1:8260fed691fb3a5a47ac89da93bc8ba5e032c35a
-    pristine_git_object: a982687de93c3d29bf701ada72505697da54b10a
+    last_write_checksum: sha1:4e9d509e81dde5e7f5803ed0273929b7e0eeb490
+    pristine_git_object: 05ddff0a03b0ba41e25ab19afb3c747814659880
   src/models/components/environmentshutdownsignal.ts:
     id: d9ba96df7eb8
     last_write_checksum: sha1:8f915f487431f3a3cbf273aea53a292fe95216bf
@@ -3154,8 +3234,8 @@ trackedFiles:
     pristine_git_object: 6ab14d150800b0d6453d18b04bcbbb5ea9f82cf3
   src/models/components/index.ts:
     id: 0aa842dce54d
-    last_write_checksum: sha1:2b01e79f3ce08f421f2198941342fd0606a2fb5a
-    pristine_git_object: 170c6882febe58b581cbe0c083fd0dc9c764c847
+    last_write_checksum: sha1:7daaa3b9f1e8729e28e940bcaeb3e42f1029cbff
+    pristine_git_object: ece0d3ce752e9eee9dd279cad9fb503b88e801cc
   src/models/components/intfilter.ts:
     id: 1711450beed8
     last_write_checksum: sha1:c0aaac4573a6e73759942d1aff697bc76994300a
@@ -3454,8 +3534,8 @@ trackedFiles:
     pristine_git_object: ae8e7299f7570aecc1f2705d79f4c0ffbf1d8683
   src/models/components/v2connectionscreateconnectionrequestbody.ts:
     id: 391483dedd27
-    last_write_checksum: sha1:cc198b7876d95b5a8552aaf2ce7f2527a09da146
-    pristine_git_object: 17ac234ea88847f73a236d90caca2e6556ebd692
+    last_write_checksum: sha1:e68c47b73ccb633434c771ecaeefaf94c60ce6f6
+    pristine_git_object: 5a535d411b779a62448128db6d386a2db0601ba8
   src/models/components/v2connectionscreateconnectionresponsebody.ts:
     id: 3ccf32760a0c
     last_write_checksum: sha1:79102e1ef826733290b9cc58840e10d1ab887799
@@ -3474,16 +3554,16 @@ trackedFiles:
     pristine_git_object: 2e94ebbb8ab045de1ba3275e32f0e604ce74870c
   src/models/components/v2connectionslistconnectionsrequestbody.ts:
     id: "928286540e64"
-    last_write_checksum: sha1:7a32875be3c919356a23253f3fa480519e28b0f6
-    pristine_git_object: 693da2548d420292a552fe5a6ef92bb5754e0e84
+    last_write_checksum: sha1:2a880962a0a958cc629b4ad48661b5ff176d188f
+    pristine_git_object: 39d13a410f5c2684aa210515134316e37367cf01
   src/models/components/v2connectionslistconnectionsresponsebody.ts:
     id: 2d0bb20b9dac
     last_write_checksum: sha1:96b210d082f077050ed7a2434d1d39136c4cb541
     pristine_git_object: 58b56b36fed6b930d49b7f34cd67563c53caadf0
   src/models/components/v2connectionsupdateconnectionrequestbody.ts:
     id: b9fc19e27bbb
-    last_write_checksum: sha1:0dea1114970bd3cc0a423bfeb503bb3e9783299d
-    pristine_git_object: 58e0ad16bfd6370acf9ae2cdd9185d98c21e321f
+    last_write_checksum: sha1:0c42f1040c8630291b36f4960c6fc2433ce59167
+    pristine_git_object: a7aaafeb603eca72b8f81ad6e552149d8f42d137
   src/models/components/v2connectionsupdateconnectionresponsebody.ts:
     id: 23e16fb328d5
     last_write_checksum: sha1:16297216f410f1c3557b41dd5477953dcac4c1d6
@@ -3770,8 +3850,8 @@ trackedFiles:
     pristine_git_object: fd97fd63de52ad266865b3388b1db14e3efd56e6
   src/models/components/v2environmentsupdatesettingsrequestbody.ts:
     id: dc101cc556c8
-    last_write_checksum: sha1:acc1d1cc4f3a8394e968be7f4824d879b6bc6d71
-    pristine_git_object: 55a8b7a330236f931c4afe006da70ecbe0afc347
+    last_write_checksum: sha1:2d3de8d28f297c2c06af9e80b8f8a0c02d011fcf
+    pristine_git_object: 3535e5c42ad2721f7119ee0381f1840dcacc6ae0
   src/models/components/v2environmentsupdatesettingsresponsebody.ts:
     id: 3e41eb575ef9
     last_write_checksum: sha1:7ea87e27064f4ff16d90f5c6c485119a812beb35
@@ -4644,10 +4724,22 @@ trackedFiles:
     id: 37a07780621e
     last_write_checksum: sha1:14b0a9c042be13dcd3419e057dc31bd153f0c030
     pristine_git_object: aec1cd60872faf5a5c47a8b888e7b6efc88774b1
+  src/models/components/v3keysrerollkeyrequestbody.ts:
+    id: aeed45ec2ea5
+    last_write_checksum: sha1:d8dda31b01fb828bb1d2d5176ee01ce9fc516464
+    pristine_git_object: f9f7d6795e8f78f3ebe0bad0b5f5d9d394077428
+  src/models/components/v3keysrerollkeyresponsebody.ts:
+    id: fef4df1fcbe9
+    last_write_checksum: sha1:b191c8ee989299ad2d5523ab7f29b8481c4ea6b2
+    pristine_git_object: 482d2810453994d345570b49a24c14c88c00d069
+  src/models/components/v3keysrerollkeyresponsedata.ts:
+    id: 4e14a9f5dceb
+    last_write_checksum: sha1:af5da40daa797debf9da1be6d5a0a962a90bddde
+    pristine_git_object: 99b67e475efff54aecc550285038cd258af9b75e
   src/models/components/v3ratelimitlimitrequestbody.ts:
     id: 4ed31f593a7a
-    last_write_checksum: sha1:c26841ede06bb02828e4cb2fa6cb7e637c58be13
-    pristine_git_object: efcd8342b4cbbc3c999774a27142aacc5db5c613
+    last_write_checksum: sha1:04a93b0fceeb7c1ad61ee5228e35b662f18c00e6
+    pristine_git_object: 23445b4ec80aef3425885e9fdbe953078a89c59a
   src/models/components/v3ratelimitlimitresponsebody.ts:
     id: 7727a2306206
     last_write_checksum: sha1:2d9e14377f939f0c4a3593f13e62dc0a6d8eac82
@@ -4752,6 +4844,18 @@ trackedFiles:
     id: 43757ba33324
     last_write_checksum: sha1:9cfebfe228b89dd8fc1a5fffcd35f6f2503fb5b9
     pristine_git_object: e5438a3c7c1da9b1096ac2ef951eccac2f11d805
+  src/models/operations/connectionslistconnections.ts:
+    id: 53880b9d7daf
+    last_write_checksum: sha1:ec66f0ecaff252b4d9b28a5134a7f597a2c99ac3
+    pristine_git_object: a7ad6d8378fa1b0f5171b81929c533ef94704a8c
+  src/models/operations/databaseslistbranches.ts:
+    id: 8559efaaebae
+    last_write_checksum: sha1:03e51bc47135aeecad5ed791dada47960a91bbe3
+    pristine_git_object: 83aff559f37d66efcd63e256e95ea27b8ea2e2a4
+  src/models/operations/databaseslistdatabases.ts:
+    id: c713667fc179
+    last_write_checksum: sha1:92a1e85d63daaa543b6ae94ac606526c681d4932
+    pristine_git_object: 4ab697d1d71c4e75b93acc31d10e5d6be560ad38
   src/models/operations/deploymentslistbuildlogs.ts:
     id: d00aeb787507
     last_write_checksum: sha1:8b370e39b1de869f31e0706d009abf3c0409503d
@@ -4774,8 +4878,16 @@ trackedFiles:
     pristine_git_object: f24e4e19a2d9cfa912bf219e3cc0f6baabbf984f
   src/models/operations/index.ts:
     id: 0d9ffaf774d2
-    last_write_checksum: sha1:6994ca0fcd717c17433a23bf532133c7394ca77c
-    pristine_git_object: 2de037f463f60036dfab2d589637f4024400422b
+    last_write_checksum: sha1:cf3b618349d5e09ed69059b586627a04ba0f18d7
+    pristine_git_object: 51b1486fe0ccd31a7ef1fef803a4807279907af1
+  src/models/operations/integrationsplanetscalelistorganizationdatabases.ts:
+    id: 85fcae1447d6
+    last_write_checksum: sha1:a718674f02ce5c5919187abb6fe5ff7d1440820a
+    pristine_git_object: ed9197c2bb66a9fa8432b5a0b7bad2f7ffee2ff5
+  src/models/operations/integrationsplanetscalelistorganizations.ts:
+    id: 6ccaef4e65a4
+    last_write_checksum: sha1:d924c16fcf95aefa6715286ae6a46b2517bda3dd
+    pristine_git_object: 8f0c0d477b28eb25ee8b6caeba54c5ded5bc2d91
   src/models/operations/logslistapirequests.ts:
     id: ac6db396234a
     last_write_checksum: sha1:21053d486e6369e1fa3f0759deec0bb84545da21
@@ -4862,20 +4974,20 @@ trackedFiles:
     pristine_git_object: 6d217ca9c07e6bbc6f70649b306aeb7a748876a2
   src/sdk/connections.lazy.ts:
     id: dac7a9136171
-    last_write_checksum: sha1:d878afc0cb47a02332a4bf06854bec013f43bb7a
-    pristine_git_object: 0b743c18ecdcba5e4a72a4ab5bca8e8de5847d67
+    last_write_checksum: sha1:8aa14b02e4f9bc362ebd23a81ee4220a854e0e2e
+    pristine_git_object: c0b9bb0fb33a0a817ff67d1678ecd814e7a31ba2
   src/sdk/connections.ts:
     id: 5992fff3b5cd
-    last_write_checksum: sha1:a182a1ee206fe75545d9856bf0b4ba567d9f04ea
-    pristine_git_object: 2ed878161f492c6ed44f9520244f9842b8e93175
+    last_write_checksum: sha1:723c4ad33350837fe81ae1c992a87dc169c20bb5
+    pristine_git_object: c7f7c3c6db921896cf991e9cd3e24250be5e85a6
   src/sdk/databases.lazy.ts:
     id: f6cea9dc0d6a
-    last_write_checksum: sha1:86a7f11f3b27392381bb546e2c68f1ad78ef88fb
-    pristine_git_object: a35848590968c48180fddd95c5dd41cb56d6a833
+    last_write_checksum: sha1:a8acca68d0f2747a95d05c5706b06bde03d0d2a6
+    pristine_git_object: b36dc6b74d96d2d61326eb281f267ea1fbff2775
   src/sdk/databases.ts:
     id: b929ea099395
-    last_write_checksum: sha1:54d68aee435863074b31322c947fc28209a0c63c
-    pristine_git_object: c2712919ba353e432d18a8cc7abad81d9e90e444
+    last_write_checksum: sha1:05cd7a68386cfe143100ebb99fee258aa405860d
+    pristine_git_object: 0b8ecd635282743702a93f9e6d49a76a77b93101
   src/sdk/deployments.lazy.ts:
     id: f35b7fbe543e
     last_write_checksum: sha1:61fe5a7ea78a208301df17bab09565ba7e99fc9c
@@ -4946,12 +5058,12 @@ trackedFiles:
     pristine_git_object: 79bb156d51923e2154e792edf90b4a0eebdbe92e
   src/sdk/keys.lazy.ts:
     id: c7b0bc3e5eca
-    last_write_checksum: sha1:8513ccb4a84799c366043e9faa5d0f04f3ed6d4a
-    pristine_git_object: 864acfd1893e423617421b26f4be1dfa1e36fd55
+    last_write_checksum: sha1:2de91e8b58077c7eccf05c03e538cf4f23a0addf
+    pristine_git_object: d870fa562602526e02ffa8c177fd41d1856e9025
   src/sdk/keys.ts:
     id: 474a4602e64e
-    last_write_checksum: sha1:5afb3073eb4b3c9d72b8d941ba049b2ae8b3f05b
-    pristine_git_object: 15fdf31d29dfda5c659490e8a697f979c37083ac
+    last_write_checksum: sha1:4a712dacdbd466a27b4e1bb2c8f5304dd005f5c4
+    pristine_git_object: 87744065bd405177476f25e6137e754c6589f161
   src/sdk/logs.lazy.ts:
     id: abdb0b289f10
     last_write_checksum: sha1:6a4cc9621ca29de5c45c09b2f17efc3d4232fe75
@@ -4970,12 +5082,12 @@ trackedFiles:
     pristine_git_object: cdc005cce1e05d6e3056cbafcdd12f2b54977e97
   src/sdk/planetscale.lazy.ts:
     id: 0a1bb8855c24
-    last_write_checksum: sha1:993491e777f8c455f5888c027336cc6fadd33fc3
-    pristine_git_object: 12fa601925f3951a2f2fe0241d4d25e3f3217bc8
+    last_write_checksum: sha1:b2a2cd93fc58817182b5fed615d05c8f097e8b22
+    pristine_git_object: c42022ffe5b12b095f59a6d7bde6ac4a3ffcb32a
   src/sdk/planetscale.ts:
     id: 007e34093b21
-    last_write_checksum: sha1:ebfaf3a4145ec4eca411c5a33bc2f91761db14fb
-    pristine_git_object: 3ef38c7830366e6d5644e17e0c1c4de4833fb55a
+    last_write_checksum: sha1:239a685eb8977061abeab286a7aba95b3bc3a4ac
+    pristine_git_object: 6cd03d8549bc8877b2429d5e17eaeedfd935fe21
   src/sdk/portal.lazy.ts:
     id: 5d8a0fa7b2d8
     last_write_checksum: sha1:42cc41fd7708b5e4d636cdc2906508e6fe2c4e69
@@ -6620,6 +6732,8 @@ examples:
           application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
         "429":
           application/problem+json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "412":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
   keys.setPermissions:
     speakeasy-default-keys-set-permissions:
       requestBody:
@@ -7308,7 +7422,7 @@ examples:
         application/json: {"deploymentId": "d_1234abcd"}
       responses:
         "200":
-          application/json: {"meta": {"requestId": "req_123"}, "data": {"id": "d_1234abcd", "status": "ready", "isCurrent": true, "environment": "production", "app": "payments-api", "project": "acme", "git": {"commitSha": "9f2c1a7d3b", "branch": "main", "commitMessage": "fix: retry on 429", "commitTimestamp": 1704067100000, "author": {"handle": "octocat", "avatarUrl": "https://avatars.githubusercontent.com/u/583231"}, "prNumber": 412, "forkRepository": "octocat/payments-api"}, "docker": {"image": "ghcr.io/acme/api:v1.2.3", "resolvedImage": "ghcr.io/acme/api@sha256:3f1d9c0b7e2a4c8f5b6d1e0a9c8b7f6e5d4c3b2a1f0e9d8c7b6a5f4e3d2c1b0a"}, "trigger": {"via": "github", "actor": {"type": "github", "id": "octocat"}}, "availableActions": ["stop"], "regions": ["us-east-1", "eu-west-1"], "error": {"code": "no_schedulable_regions", "step": "deploying", "message": "No schedulable regions configured. Please configure at least one schedulable region before deploying."}, "issues": [], "finishedAt": 1704067260000, "domains": ["kebap-app.unkey.app"], "runtime": {"vCpus": 0.25, "memoryMib": 256, "storageMib": 0, "port": 8080, "command": ["node", "server.js"], "shutdownSignal": "SIGTERM", "upstreamProtocol": "http1", "healthcheck": {"method": "GET", "path": "/healthz", "intervalSeconds": 10, "timeoutSeconds": 2, "failureThreshold": 3, "initialDelaySeconds": 5}}, "createdAt": 1704067200000, "updatedAt": 1704153600000}}
+          application/json: {"meta": {"requestId": "req_123"}, "data": {"id": "d_1234abcd", "status": "ready", "isCurrent": true, "environment": "production", "app": "payments-api", "project": "acme", "git": {"commitSha": "9f2c1a7d3b", "branch": "main", "commitMessage": "fix: retry on 429", "commitTimestamp": 1704067100000, "author": {"handle": "octocat", "avatarUrl": "https://avatars.githubusercontent.com/u/583231"}, "prNumber": 412, "forkRepository": "octocat/payments-api"}, "docker": {"image": "ghcr.io/acme/api:v1.2.3", "resolvedImage": "ghcr.io/acme/api@sha256:3f1d9c0b7e2a4c8f5b6d1e0a9c8b7f6e5d4c3b2a1f0e9d8c7b6a5f4e3d2c1b0a"}, "trigger": {"via": "github", "actor": {"type": "github", "id": "octocat"}}, "availableActions": ["stop"], "regions": ["us-east-1", "eu-west-1"], "error": {"code": "no_schedulable_regions", "step": "deploying", "message": "No schedulable regions configured. Please configure at least one schedulable region before deploying."}, "issues": [], "finishedAt": 1704067260000, "domains": ["kebap-app.unkey.app"], "runtime": {"vCpus": 0.25, "memoryMib": 256, "storageMib": 0, "port": 8080, "command": ["node", "server.js"], "shutdownSignal": "SIGTERM", "upstreamProtocol": "http1", "ingressMode": "public", "healthcheck": {"method": "GET", "path": "/healthz", "intervalSeconds": 10, "timeoutSeconds": 2, "failureThreshold": 3, "initialDelaySeconds": 5}}, "createdAt": 1704067200000, "updatedAt": 1704153600000}}
         "400":
           application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found", "errors": []}}
         "401":
@@ -7524,7 +7638,7 @@ examples:
         application/json: {"project": "payments", "app": "payments-api", "environment": "env_1234abcd"}
       responses:
         "200":
-          application/json: {"meta": {"requestId": "req_123"}, "data": {"id": "env_1234abcd", "slug": "production", "description": "Production environment", "kind": "production", "currentDeploymentId": "d_1234abcd", "isRolledBack": false, "deleteProtection": false, "createdAt": 1704067200000, "updatedAt": 1704153600000, "runtime": {"port": 8080, "vCpus": 0.25, "memoryMib": 256, "storageMib": 0, "command": ["node", "server.js"], "healthcheck": {"method": "GET", "path": "/healthz", "intervalSeconds": 10, "timeoutSeconds": 2, "failureThreshold": 3, "initialDelaySeconds": 5}, "shutdownSignal": "SIGTERM", "upstreamProtocol": "http1", "openapiSpecPath": "/openapi.yaml"}, "build": {"dockerfile": "Dockerfile", "rootDirectory": ".", "buildCommand": "pnpm --filter api build", "watchPaths": ["src/**"], "autoDeploy": true}, "regions": [{"name": "us-east-1", "replicas": {"min": 1, "max": 3}}]}}
+          application/json: {"meta": {"requestId": "req_123"}, "data": {"id": "env_1234abcd", "slug": "production", "description": "Production environment", "kind": "production", "currentDeploymentId": "d_1234abcd", "isRolledBack": false, "deleteProtection": false, "createdAt": 1704067200000, "updatedAt": 1704153600000, "runtime": {"port": 8080, "vCpus": 0.25, "memoryMib": 256, "storageMib": 0, "command": ["node", "server.js"], "healthcheck": {"method": "GET", "path": "/healthz", "intervalSeconds": 10, "timeoutSeconds": 2, "failureThreshold": 3, "initialDelaySeconds": 5}, "shutdownSignal": "SIGTERM", "upstreamProtocol": "http1", "ingressMode": "public", "openapiSpecPath": "/openapi.yaml"}, "build": {"dockerfile": "Dockerfile", "rootDirectory": ".", "buildCommand": "pnpm --filter api build", "watchPaths": ["src/**"], "autoDeploy": true}, "regions": [{"name": "us-east-1", "replicas": {"min": 1, "max": 3}}]}}
         "400":
           application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found", "errors": []}}
         "401":
@@ -7542,7 +7656,7 @@ examples:
         application/json: {"project": "payments", "app": "payments-api", "environment": "production"}
       responses:
         "200":
-          application/json: {"meta": {"requestId": "req_123"}, "data": {"id": "env_1234abcd", "slug": "production", "description": "Production environment", "kind": "production", "currentDeploymentId": "d_1234abcd", "isRolledBack": false, "deleteProtection": false, "createdAt": 1704067200000, "updatedAt": 1704153600000, "runtime": {"port": 8080, "vCpus": 0.25, "memoryMib": 256, "storageMib": 0, "command": ["node", "server.js"], "healthcheck": {"method": "GET", "path": "/healthz", "intervalSeconds": 10, "timeoutSeconds": 2, "failureThreshold": 3, "initialDelaySeconds": 5}, "shutdownSignal": "SIGTERM", "upstreamProtocol": "http1", "openapiSpecPath": "/openapi.yaml"}, "build": {"dockerfile": "Dockerfile", "rootDirectory": ".", "buildCommand": "pnpm --filter api build", "watchPaths": ["src/**"], "autoDeploy": true}, "regions": [{"name": "us-east-1", "replicas": {"min": 1, "max": 3}}]}}
+          application/json: {"meta": {"requestId": "req_123"}, "data": {"id": "env_1234abcd", "slug": "production", "description": "Production environment", "kind": "production", "currentDeploymentId": "d_1234abcd", "isRolledBack": false, "deleteProtection": false, "createdAt": 1704067200000, "updatedAt": 1704153600000, "runtime": {"port": 8080, "vCpus": 0.25, "memoryMib": 256, "storageMib": 0, "command": ["node", "server.js"], "healthcheck": {"method": "GET", "path": "/healthz", "intervalSeconds": 10, "timeoutSeconds": 2, "failureThreshold": 3, "initialDelaySeconds": 5}, "shutdownSignal": "SIGTERM", "upstreamProtocol": "http1", "ingressMode": "public", "openapiSpecPath": "/openapi.yaml"}, "build": {"dockerfile": "Dockerfile", "rootDirectory": ".", "buildCommand": "pnpm --filter api build", "watchPaths": ["src/**"], "autoDeploy": true}, "regions": [{"name": "us-east-1", "replicas": {"min": 1, "max": 3}}]}}
         "400":
           application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found", "errors": []}}
         "401":
@@ -7782,6 +7896,8 @@ examples:
           application/problem+json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
         "500":
           application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "412":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
     setRuntime:
       requestBody:
         application/json: {"project": "payments", "app": "payments-api", "environment": "production", "vCpus": 2, "memoryMib": 1024}
@@ -7800,24 +7916,32 @@ examples:
           application/problem+json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
         "500":
           application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "412":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
     success:
       requestBody:
-        application/json: {"project": "proj_1234abcd", "app": "proj_1234abcd", "environment": "proj_1234abcd", "dockerfile": "./Dockerfile", "rootDirectory": ".", "buildCommand": "pnpm --filter api build", "autoDeploy": true, "port": 8080, "vCpus": 1, "memoryMib": 512, "storageMib": 1024, "healthcheck": {"method": "GET", "path": "/healthz", "intervalSeconds": 10, "timeoutSeconds": 2, "failureThreshold": 3, "initialDelaySeconds": 5}, "shutdownSignal": "SIGTERM", "upstreamProtocol": "http1", "openapiSpecPath": "/openapi.yaml", "regions": [{"name": "us-east-1", "replicas": {"min": 1, "max": 3}}]}
+        application/json: {"project": "proj_1234abcd", "app": "proj_1234abcd", "environment": "proj_1234abcd", "dockerfile": "./Dockerfile", "rootDirectory": ".", "buildCommand": "pnpm --filter api build", "autoDeploy": true, "port": 8080, "vCpus": 1, "memoryMib": 512, "storageMib": 1024, "healthcheck": {"method": "GET", "path": "/healthz", "intervalSeconds": 10, "timeoutSeconds": 2, "failureThreshold": 3, "initialDelaySeconds": 5}, "shutdownSignal": "SIGTERM", "upstreamProtocol": "http1", "ingressMode": "public", "openapiSpecPath": "/openapi.yaml", "regions": [{"name": "us-east-1", "replicas": {"min": 1, "max": 3}}]}
       responses:
         "200":
           application/json: {"meta": {"requestId": "req_1234abcd"}, "data": {}}
     missingPermission:
       requestBody:
-        application/json: {"project": "proj_1234abcd", "app": "proj_1234abcd", "environment": "proj_1234abcd", "dockerfile": "./Dockerfile", "rootDirectory": ".", "buildCommand": "pnpm --filter api build", "autoDeploy": true, "port": 8080, "vCpus": 1, "memoryMib": 512, "storageMib": 1024, "healthcheck": {"method": "GET", "path": "/healthz", "intervalSeconds": 10, "timeoutSeconds": 2, "failureThreshold": 3, "initialDelaySeconds": 5}, "shutdownSignal": "SIGTERM", "upstreamProtocol": "http1", "openapiSpecPath": "/openapi.yaml", "regions": [{"name": "us-east-1", "replicas": {"min": 1, "max": 3}}]}
+        application/json: {"project": "proj_1234abcd", "app": "proj_1234abcd", "environment": "proj_1234abcd", "dockerfile": "./Dockerfile", "rootDirectory": ".", "buildCommand": "pnpm --filter api build", "autoDeploy": true, "port": 8080, "vCpus": 1, "memoryMib": 512, "storageMib": 1024, "healthcheck": {"method": "GET", "path": "/healthz", "intervalSeconds": 10, "timeoutSeconds": 2, "failureThreshold": 3, "initialDelaySeconds": 5}, "shutdownSignal": "SIGTERM", "upstreamProtocol": "http1", "ingressMode": "public", "openapiSpecPath": "/openapi.yaml", "regions": [{"name": "us-east-1", "replicas": {"min": 1, "max": 3}}]}
       responses:
         "403":
           application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "Missing permission: 'unkey:v1:<workspace_id>:projects/{proj}/apps/{app}/environments/{env}#write'. Add the missing permission to this root key, or use a root key that has it.", "status": 403, "title": "Insufficient Permissions", "type": "https://unkey.com/docs/errors/unkey/authorization/insufficient_permissions"}}
     environmentNotFound:
       requestBody:
-        application/json: {"project": "proj_1234abcd", "app": "proj_1234abcd", "environment": "proj_1234abcd", "dockerfile": "./Dockerfile", "rootDirectory": ".", "buildCommand": "pnpm --filter api build", "autoDeploy": true, "port": 8080, "vCpus": 1, "memoryMib": 512, "storageMib": 1024, "healthcheck": {"method": "GET", "path": "/healthz", "intervalSeconds": 10, "timeoutSeconds": 2, "failureThreshold": 3, "initialDelaySeconds": 5}, "shutdownSignal": "SIGTERM", "upstreamProtocol": "http1", "openapiSpecPath": "/openapi.yaml", "regions": [{"name": "us-east-1", "replicas": {"min": 1, "max": 3}}]}
+        application/json: {"project": "proj_1234abcd", "app": "proj_1234abcd", "environment": "proj_1234abcd", "dockerfile": "./Dockerfile", "rootDirectory": ".", "buildCommand": "pnpm --filter api build", "autoDeploy": true, "port": 8080, "vCpus": 1, "memoryMib": 512, "storageMib": 1024, "healthcheck": {"method": "GET", "path": "/healthz", "intervalSeconds": 10, "timeoutSeconds": 2, "failureThreshold": 3, "initialDelaySeconds": 5}, "shutdownSignal": "SIGTERM", "upstreamProtocol": "http1", "ingressMode": "public", "openapiSpecPath": "/openapi.yaml", "regions": [{"name": "us-east-1", "replicas": {"min": 1, "max": 3}}]}
       responses:
         "404":
           application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "The requested environment does not exist.", "status": 404, "title": "Not Found", "type": "not-found"}}
+    privateIngress:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "app": "proj_1234abcd", "environment": "proj_1234abcd", "dockerfile": "./Dockerfile", "rootDirectory": ".", "buildCommand": "pnpm --filter api build", "autoDeploy": true, "port": 8080, "vCpus": 1, "memoryMib": 512, "storageMib": 1024, "healthcheck": {"method": "GET", "path": "/healthz", "intervalSeconds": 10, "timeoutSeconds": 2, "failureThreshold": 3, "initialDelaySeconds": 5}, "shutdownSignal": "SIGTERM", "upstreamProtocol": "http1", "ingressMode": "public", "openapiSpecPath": "/openapi.yaml", "regions": [{"name": "us-east-1", "replicas": {"min": 1, "max": 3}}]}
+      responses:
+        "412":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "Remove the custom domains of this environment before you make it private.", "status": 412, "title": "Precondition Failed", "type": "https://unkey.com/docs/errors/unkey/application/precondition_failed"}}
   gateway.listPolicies:
     list:
       requestBody:
@@ -8431,6 +8555,8 @@ examples:
           application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
         "500":
           application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "412":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
     bySlug:
       requestBody:
         application/json: {"project": "payments", "app": "payments-api", "environment": "production", "domain": "api.acme.com"}
@@ -8450,6 +8576,8 @@ examples:
         "429":
           application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
         "500":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "412":
           application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
     domainConnect:
       requestBody:
@@ -8517,6 +8645,12 @@ examples:
       responses:
         "500":
           application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "An unexpected error occurred. Contact support@unkey.com with the requestId.", "status": 500, "title": "Internal Server Error", "type": "internal-server-error"}}
+    privateIngress:
+      requestBody:
+        application/json: {"project": "proj_1234abcd", "app": "proj_1234abcd", "environment": "proj_1234abcd", "domain": "api.acme.com"}
+      responses:
+        "412":
+          application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "This environment is private. Make it public before you add a custom domain.", "status": 412, "title": "Precondition Failed", "type": "https://unkey.com/docs/errors/unkey/application/precondition_failed"}}
   domains.deleteDomain:
     byId:
       requestBody:
@@ -10374,6 +10508,24 @@ examples:
       responses:
         "404":
           application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "The requested environment does not exist.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/data/environment_not_found"}}
+    byApp:
+      requestBody:
+        application/json: {"project": "payments-service", "app": "payments-api", "limit": 100}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_123"}, "data": [], "pagination": {"cursor": "eyJrZXkiOiJrZXlfMTIzNCIsInRzIjoxNjk5Mzc4ODAwfQ==", "hasMore": true}}
+        "400":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found", "errors": []}}
+        "401":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "403":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "404":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "429":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "500":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
   connections.updateConnection:
     keyTaken:
       requestBody:
@@ -11131,24 +11283,7 @@ examples:
           application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "PlanetScale answered with a server error. Try again in a few seconds.", "status": 503, "title": "Service Unavailable", "type": "https://unkey.com/docs/errors/planetscale/upstream/server_error"}}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: |
-  ## Typescript SDK Changes:
-  * `unkey.connections.createConnection()`: **Added**
-  * `unkey.connections.deleteConnection()`: **Added**
-  * `unkey.connections.listConnections()`: **Added**
-  * `unkey.connections.updateConnection()`: **Added**
-  * `unkey.databases.connectDatabase()`: **Added**
-  * `unkey.databases.createBranch()`: **Added**
-  * `unkey.databases.createDatabase()`: **Added**
-  * `unkey.databases.disconnectDatabase()`: **Added**
-  * `unkey.databases.listBranches()`: **Added**
-  * `unkey.databases.listDatabases()`: **Added**
-  * `unkey.integrations.planetscale.connectAccount()`: **Added**
-  * `unkey.integrations.planetscale.disconnectAccount()`: **Added**
-  * `unkey.integrations.planetscale.listClusterSizes()`: **Added**
-  * `unkey.integrations.planetscale.listOrganizationDatabases()`: **Added**
-  * `unkey.integrations.planetscale.listOrganizations()`: **Added**
-  * `unkey.integrations.planetscale.listRegions()`: **Added**
+releaseNotes: "## Typescript SDK Changes:\n* `unkey.connections.createConnection()`:  `request` **Changed** (Breaking ⚠️)\n* `unkey.connections.listConnections()`: \n  *  `request.resourceType` **Changed**\n  *  `response.data[]` **Changed** (Breaking ⚠️)\n* `unkey.connections.updateConnection()`: \n  *  `request.config` **Changed** (Breaking ⚠️)\n* `unkey.deployments.getDeployment()`:  `response.data.runtime.ingressMode` **Added**\n* `unkey.deployments.listDeployments()`:  `response.data[].runtime.ingressMode` **Added**\n* `unkey.domains.createDomain()`:  `error.status[412]` **Added**\n* `unkey.environments.getEnvironment()`:  `response.data.runtime.ingressMode` **Added**\n* `unkey.environments.listEnvironments()`:  `response.data[].runtime.ingressMode` **Added**\n* `unkey.environments.updateSettings()`: \n  *  `request.ingressMode` **Added**\n  *  `error.status[412]` **Added**\n* `unkey.keys.rerollKey()`:  `error.status[412]` **Added**\n"
 generatedFiles:
   - .gitattributes
   - .npmignore

@@ -1,0 +1,19 @@
+# V3KeysRerollKeyResponseData
+
+## Example Usage
+
+```typescript
+import { V3KeysRerollKeyResponseData } from "@unkey/api/models/components";
+
+let value: V3KeysRerollKeyResponseData = {
+  keyId: "key_2cGKbMxRyIzhCxo1Idjz8q",
+  key: "prod_YE7v2brAunkeyv1cku15QLLCCLCmFt3FZnvJsaTXmpbcLJkoySS1GTSGh",
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                                        | Type                                                                                                                                                                         | Required                                                                                                                                                                     | Description                                                                                                                                                                  | Example                                                                                                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `keyId`                                                                                                                                                                      | *string*                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                           | The new key's ID. The original key keeps its own ID.                                                                                                                         | key_2cGKbMxRyIzhCxo1Idjz8q                                                                                                                                                   |
+| `key`                                                                                                                                                                        | *string*                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                           | The new plaintext key. Give it to your user over a secure channel, and do not log it.<br/>This response is the only place you can get it, unless the keyspace enables recovery.<br/> | prod_YE7v2brAunkeyv1cku15QLLCCLCmFt3FZnvJsaTXmpbcLJkoySS1GTSGh                                                                                                               |

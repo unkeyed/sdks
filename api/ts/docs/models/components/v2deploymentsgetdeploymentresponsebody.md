@@ -69,6 +69,7 @@ let value: V2DeploymentsGetDeploymentResponseBody = {
       ],
       shutdownSignal: "SIGTERM",
       upstreamProtocol: "http1",
+      ingressMode: "public",
       healthcheck: {
         method: "GET",
         path: "/healthz",

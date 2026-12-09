@@ -10,7 +10,9 @@ import { databasesListBranches } from "../funcs/databasesListBranches.js";
 import { databasesListDatabases } from "../funcs/databasesListDatabases.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as components from "../models/components/index.js";
+import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
+import { PageIterator, unwrapResultIterator } from "../types/operations.js";
 
 export class Databases extends ClientSDK {
   /**
@@ -190,8 +192,10 @@ export class Databases extends ClientSDK {
   async listBranches(
     request: components.V2DatabasesListBranchesRequestBody,
     options?: RequestOptions,
-  ): Promise<components.V2DatabasesListBranchesResponseBody> {
-    return unwrapAsync(databasesListBranches(
+  ): Promise<
+    PageIterator<operations.DatabasesListBranchesResponse, { cursor: string }>
+  > {
+    return unwrapResultIterator(databasesListBranches(
       this,
       request,
       options,
@@ -226,8 +230,10 @@ export class Databases extends ClientSDK {
   async listDatabases(
     request: components.V2DatabasesListDatabasesRequestBody,
     options?: RequestOptions,
-  ): Promise<components.V2DatabasesListDatabasesResponseBody> {
-    return unwrapAsync(databasesListDatabases(
+  ): Promise<
+    PageIterator<operations.DatabasesListDatabasesResponse, { cursor: string }>
+  > {
+    return unwrapResultIterator(databasesListDatabases(
       this,
       request,
       options,

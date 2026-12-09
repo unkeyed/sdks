@@ -27,53 +27,36 @@ import { APICall, APIPromise } from "../types/async.js";
 import { Result } from "../types/fp.js";
 
 /**
- * Reroll Key
+ * Reroll API key
  *
  * @remarks
- * Generate a new API key while preserving the configuration from an existing key.
+ * Create a new key that copies an existing key's name, metadata, identity, credits, rate limits, roles, permissions, expiration, and enabled state.
  *
- * This operation creates a fresh key with a new token while maintaining all settings from the original key:
- * - Permissions and roles
- * - Custom metadata
- * - Rate limit configurations
- * - Identity associations
- * - Remaining credits
- * - Recovery settings
- *
- * **Key Generation:**
- * - The system attempts to extract the prefix from the original key
- * - If prefix extraction fails, the default API prefix is used
- * - Key length follows the API's default byte configuration (or 16 bytes if not specified)
- *
- * **Original Key Handling:**
- * - The original key will be revoked after the duration specified in `expiration`
- * - Set `expiration` to 0 to revoke immediately
- * - This allows for graceful key rotation with an overlap period
- *
- * Common use cases include:
- * - Rotating keys for security compliance
- * - Issuing replacement keys for compromised credentials
- * - Creating backup keys with identical permissions
- *
- * **Important:** Analytics and usage metrics are tracked at both the key level AND identity level. If the original key has an identity, the new key will inherit it, allowing you to track usage across both individual keys and the overall identity.
+ * The keyspace sets how the new key is generated and stored:
+ * - The new key uses the original key's prefix. If the original key has none, it uses the keyspace's default prefix, if any.
+ * - The random part of every key has a fixed length and about 256 bits of entropy.
+ * - Unkey always stores a hash of the key. If the keyspace enables recovery, Unkey also stores an encrypted value that allows recovering the key later.
  *
  * **Required Permissions**
  *
- * Your credential must grant `write` on the original key:
- * `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/<key_id>#write`.
- * A matching wildcard grant also satisfies this requirement. The same permission applies to recoverable keys.
+ * Your credential needs `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/<key_id>#write`.
+ *
+ * Without write permission, this endpoint returns 404 so the caller cannot tell whether the key exists. If your credential can read the key, it returns 403 and names the missing permission.
+ *
+ * If set, this operation will use {@link Security.rootKey} from the global security.
  */
 export function keysRerollKey(
   client: UnkeyCore,
-  request: components.V2KeysRerollKeyRequestBody,
+  request: components.V3KeysRerollKeyRequestBody,
   options?: RequestOptions,
 ): APIPromise<
   Result<
-    components.V2KeysRerollKeyResponseBody,
+    components.V3KeysRerollKeyResponseBody,
     | errors.BadRequestErrorResponse
     | errors.UnauthorizedErrorResponse
     | errors.ForbiddenErrorResponse
     | errors.NotFoundErrorResponse
+    | errors.PreconditionFailedErrorResponse
     | errors.TooManyRequestsErrorResponse
     | errors.InternalServerErrorResponse
     | UnkeyError
@@ -95,16 +78,17 @@ export function keysRerollKey(
 
 async function $do(
   client: UnkeyCore,
-  request: components.V2KeysRerollKeyRequestBody,
+  request: components.V3KeysRerollKeyRequestBody,
   options?: RequestOptions,
 ): Promise<
   [
     Result<
-      components.V2KeysRerollKeyResponseBody,
+      components.V3KeysRerollKeyResponseBody,
       | errors.BadRequestErrorResponse
       | errors.UnauthorizedErrorResponse
       | errors.ForbiddenErrorResponse
       | errors.NotFoundErrorResponse
+      | errors.PreconditionFailedErrorResponse
       | errors.TooManyRequestsErrorResponse
       | errors.InternalServerErrorResponse
       | UnkeyError
@@ -122,7 +106,7 @@ async function $do(
   const parsed = safeParse(
     request,
     (value) =>
-      components.V2KeysRerollKeyRequestBody$outboundSchema.parse(value),
+      components.V3KeysRerollKeyRequestBody$outboundSchema.parse(value),
     "Input validation failed",
   );
   if (!parsed.ok) {
@@ -131,7 +115,7 @@ async function $do(
   const payload = parsed.value;
   const body = encodeJSON("body", payload, { explode: true });
 
-  const path = pathToFunc("/v2/keys.rerollKey")();
+  const path = pathToFunc("/v3/keys.rerollKey")();
 
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
@@ -140,7 +124,7 @@ async function $do(
 
   const secConfig = await extractSecurity(client._options.rootKey);
   const securityInput = secConfig == null ? {} : { rootKey: secConfig };
-  const requestSecurity = resolveGlobalSecurity(securityInput);
+  const requestSecurity = resolveGlobalSecurity(securityInput, [0]);
 
   const context = {
     options: client._options,
@@ -199,11 +183,12 @@ async function $do(
   };
 
   const [result] = await M.match<
-    components.V2KeysRerollKeyResponseBody,
+    components.V3KeysRerollKeyResponseBody,
     | errors.BadRequestErrorResponse
     | errors.UnauthorizedErrorResponse
     | errors.ForbiddenErrorResponse
     | errors.NotFoundErrorResponse
+    | errors.PreconditionFailedErrorResponse
     | errors.TooManyRequestsErrorResponse
     | errors.InternalServerErrorResponse
     | UnkeyError
@@ -215,11 +200,12 @@ async function $do(
     | UnexpectedClientError
     | SDKValidationError
   >(
-    M.json(200, components.V2KeysRerollKeyResponseBody$inboundSchema),
+    M.json(200, components.V3KeysRerollKeyResponseBody$inboundSchema),
     M.jsonErr(400, errors.BadRequestErrorResponse$inboundSchema),
     M.jsonErr(401, errors.UnauthorizedErrorResponse$inboundSchema),
     M.jsonErr(403, errors.ForbiddenErrorResponse$inboundSchema),
     M.jsonErr(404, errors.NotFoundErrorResponse$inboundSchema),
+    M.jsonErr(412, errors.PreconditionFailedErrorResponse$inboundSchema),
     M.jsonErr(429, errors.TooManyRequestsErrorResponse$inboundSchema, {
       ctype: "application/problem+json",
     }),

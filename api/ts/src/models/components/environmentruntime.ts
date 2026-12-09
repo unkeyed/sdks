@@ -11,6 +11,10 @@ import {
   EnvironmentHealthcheck$inboundSchema,
 } from "./environmenthealthcheck.js";
 import {
+  EnvironmentIngressMode,
+  EnvironmentIngressMode$inboundSchema,
+} from "./environmentingressmode.js";
+import {
   EnvironmentShutdownSignal,
   EnvironmentShutdownSignal$inboundSchema,
 } from "./environmentshutdownsignal.js";
@@ -70,6 +74,12 @@ export type EnvironmentRuntime = {
    */
   upstreamProtocol: EnvironmentUpstreamProtocol;
   /**
+   * Who can reach the app's deployments. `public` gives each deployment generated domains and allows custom domains. `private` gives no public domains. A change applies to the next deployment.
+   *
+   * @remarks
+   */
+  ingressMode?: EnvironmentIngressMode | undefined;
+  /**
    * Path to the OpenAPI spec served by the container, if any.
    *
    * @remarks
@@ -92,6 +102,7 @@ export const EnvironmentRuntime$inboundSchema: z.ZodType<
     healthcheck: EnvironmentHealthcheck$inboundSchema.optional(),
     shutdownSignal: EnvironmentShutdownSignal$inboundSchema,
     upstreamProtocol: EnvironmentUpstreamProtocol$inboundSchema,
+    ingressMode: EnvironmentIngressMode$inboundSchema.optional(),
     openapiSpecPath: z.string().optional(),
   })
 );

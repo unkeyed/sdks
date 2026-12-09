@@ -4,11 +4,16 @@
 
 export * from "./apislistkeys.js";
 export * from "./appslistapps.js";
+export * from "./connectionslistconnections.js";
+export * from "./databaseslistbranches.js";
+export * from "./databaseslistdatabases.js";
 export * from "./deploymentslistbuildlogs.js";
 export * from "./deploymentslistdeployments.js";
 export * from "./domainslistdomains.js";
 export * from "./environmentslistenvironmentvariables.js";
 export * from "./identitieslistidentities.js";
+export * from "./integrationsplanetscalelistorganizationdatabases.js";
+export * from "./integrationsplanetscalelistorganizations.js";
 export * from "./logslistapirequests.js";
 export * from "./permissionslistpermissions.js";
 export * from "./permissionslistroles.js";

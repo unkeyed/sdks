@@ -156,12 +156,12 @@ async function $do(
           initialInterval: 50,
           maxInterval: 1000,
           exponent: 1.5,
-          maxElapsedTime: 10000,
+          maxElapsedTime: -1,
         },
-        retryConnectionErrors: true,
+        retryConnectionErrors: false,
       }
       || { strategy: "none" },
-    retryCodes: options?.retryCodes || ["5XX"],
+    retryCodes: options?.retryCodes || ["429"],
   };
 
   const requestRes = client._createRequest(context, {

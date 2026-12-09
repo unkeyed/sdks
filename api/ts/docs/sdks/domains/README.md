@@ -640,6 +640,61 @@ async function run() {
 
 run();
 ```
+### Example Usage: privateIngress
+
+<!-- UsageSnippet language="typescript" operationID="domains.createDomain" method="post" path="/v2/domains.createDomain" example="privateIngress" -->
+```typescript
+import { Unkey } from "@unkey/api";
+
+const unkey = new Unkey({
+  rootKey: process.env["UNKEY_ROOT_KEY"] ?? "",
+});
+
+async function run() {
+  const result = await unkey.domains.createDomain({
+    project: "proj_1234abcd",
+    app: "proj_1234abcd",
+    environment: "proj_1234abcd",
+    domain: "api.acme.com",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnkeyCore } from "@unkey/api/core.js";
+import { domainsCreateDomain } from "@unkey/api/funcs/domainsCreateDomain.js";
+
+// Use `UnkeyCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unkey = new UnkeyCore({
+  rootKey: process.env["UNKEY_ROOT_KEY"] ?? "",
+});
+
+async function run() {
+  const res = await domainsCreateDomain(unkey, {
+    project: "proj_1234abcd",
+    app: "proj_1234abcd",
+    environment: "proj_1234abcd",
+    domain: "api.acme.com",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("domainsCreateDomain failed:", res.error);
+  }
+}
+
+run();
+```
 ### Example Usage: publicSuffix
 
 <!-- UsageSnippet language="typescript" operationID="domains.createDomain" method="post" path="/v2/domains.createDomain" example="publicSuffix" -->
@@ -821,16 +876,17 @@ run();
 
 ### Errors
 
-| Error Type                          | Status Code                         | Content Type                        |
-| ----------------------------------- | ----------------------------------- | ----------------------------------- |
-| errors.BadRequestErrorResponse      | 400                                 | application/json                    |
-| errors.UnauthorizedErrorResponse    | 401                                 | application/json                    |
-| errors.ForbiddenErrorResponse       | 403                                 | application/json                    |
-| errors.NotFoundErrorResponse        | 404                                 | application/json                    |
-| errors.ConflictErrorResponse        | 409                                 | application/json                    |
-| errors.TooManyRequestsErrorResponse | 429                                 | application/json                    |
-| errors.InternalServerErrorResponse  | 500                                 | application/json                    |
-| errors.APIError                     | 4XX, 5XX                            | \*/\*                               |
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| errors.BadRequestErrorResponse         | 400                                    | application/json                       |
+| errors.UnauthorizedErrorResponse       | 401                                    | application/json                       |
+| errors.ForbiddenErrorResponse          | 403                                    | application/json                       |
+| errors.NotFoundErrorResponse           | 404                                    | application/json                       |
+| errors.ConflictErrorResponse           | 409                                    | application/json                       |
+| errors.PreconditionFailedErrorResponse | 412                                    | application/json                       |
+| errors.TooManyRequestsErrorResponse    | 429                                    | application/json                       |
+| errors.InternalServerErrorResponse     | 500                                    | application/json                       |
+| errors.APIError                        | 4XX, 5XX                               | \*/\*                                  |
 
 ## deleteDomain
 

@@ -83,6 +83,7 @@ let value: DeploymentsListDeploymentsResponse = {
           ],
           shutdownSignal: "SIGTERM",
           upstreamProtocol: "http1",
+          ingressMode: "public",
           healthcheck: {
             method: "GET",
             path: "/healthz",

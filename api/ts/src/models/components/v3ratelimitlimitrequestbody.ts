@@ -12,7 +12,7 @@ import { ClosedEnum } from "../../types/enums.js";
  * @remarks
  * - `IF_ALLOWED`: counts the cost only if it fits.
  * - `ALWAYS`: counts the cost even if it does not fit, such as for usage that already happened.
- * - `NEVER`: counts nothing and only reports whether the cost fits. This is the same behavior as setting a cost of 0.
+ * - `NEVER`: counts nothing and only reports whether the cost fits.
  */
 export const RecordT = {
   IfAllowed: "IF_ALLOWED",
@@ -25,7 +25,7 @@ export const RecordT = {
  * @remarks
  * - `IF_ALLOWED`: counts the cost only if it fits.
  * - `ALWAYS`: counts the cost even if it does not fit, such as for usage that already happened.
- * - `NEVER`: counts nothing and only reports whether the cost fits. This is the same behavior as setting a cost of 0.
+ * - `NEVER`: counts nothing and only reports whether the cost fits.
  */
 export type RecordT = ClosedEnum<typeof RecordT>;
 
@@ -64,7 +64,7 @@ export type V3RatelimitLimitRequestBody = {
    * @remarks
    * - `IF_ALLOWED`: counts the cost only if it fits.
    * - `ALWAYS`: counts the cost even if it does not fit, such as for usage that already happened.
-   * - `NEVER`: counts nothing and only reports whether the cost fits. This is the same behavior as setting a cost of 0.
+   * - `NEVER`: counts nothing and only reports whether the cost fits.
    */
   record?: RecordT | undefined;
   /**

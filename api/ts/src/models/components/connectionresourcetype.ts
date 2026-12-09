@@ -7,13 +7,14 @@ import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 /**
- * The type of the resource that an environment connects to.
+ * The type of the resource that an environment connects to. `app` is another app in the same project, reached over private networking.
  */
 export const ConnectionResourceType = {
   PlanetscaleDatabase: "planetscale_database",
+  App: "app",
 } as const;
 /**
- * The type of the resource that an environment connects to.
+ * The type of the resource that an environment connects to. `app` is another app in the same project, reached over private networking.
  */
 export type ConnectionResourceType = ClosedEnum<typeof ConnectionResourceType>;
 

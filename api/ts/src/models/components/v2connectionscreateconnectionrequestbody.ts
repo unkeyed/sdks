@@ -5,10 +5,10 @@
 import * as z from "zod/v3";
 import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import {
-  ConnectionConfig,
-  ConnectionConfig$Outbound,
-  ConnectionConfig$outboundSchema,
-} from "./connectionconfig.js";
+  ConnectionConfigUnion,
+  ConnectionConfigUnion$Outbound,
+  ConnectionConfigUnion$outboundSchema,
+} from "./connectionconfigunion.js";
 import {
   ConnectionResourceType,
   ConnectionResourceType$outboundSchema,
@@ -30,7 +30,7 @@ export type V2ConnectionsCreateConnectionRequestBody = {
    */
   resourceId: string;
   /**
-   * The type of the resource that an environment connects to.
+   * The type of the resource that an environment connects to. `app` is another app in the same project, reached over private networking.
    */
   resourceType: ConnectionResourceType;
   /**
@@ -48,9 +48,9 @@ export type V2ConnectionsCreateConnectionRequestBody = {
    */
   environment: string;
   /**
-   * The config of a connection. It has one member, named after the type of the resource.
+   * The config of a connection. It has exactly one member, named after the type of the resource.
    */
-  config: ConnectionConfig;
+  config: ConnectionConfigUnion;
 };
 
 /** @internal */
@@ -60,7 +60,7 @@ export type V2ConnectionsCreateConnectionRequestBody$Outbound = {
   resourceType: string;
   app: string;
   environment: string;
-  config: ConnectionConfig$Outbound;
+  config: ConnectionConfigUnion$Outbound;
 };
 
 /** @internal */
@@ -75,7 +75,7 @@ export const V2ConnectionsCreateConnectionRequestBody$outboundSchema: z.ZodType<
     resourceType: ConnectionResourceType$outboundSchema,
     app: z.string(),
     environment: z.string(),
-    config: ConnectionConfig$outboundSchema,
+    config: ConnectionConfigUnion$outboundSchema,
   })
 );
 

@@ -5,10 +5,10 @@
 import * as z from "zod/v3";
 import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import {
-  ConnectionConfig,
-  ConnectionConfig$Outbound,
-  ConnectionConfig$outboundSchema,
-} from "./connectionconfig.js";
+  ConnectionConfigUnion,
+  ConnectionConfigUnion$Outbound,
+  ConnectionConfigUnion$outboundSchema,
+} from "./connectionconfigunion.js";
 
 export type V2ConnectionsUpdateConnectionRequestBody = {
   /**
@@ -16,15 +16,15 @@ export type V2ConnectionsUpdateConnectionRequestBody = {
    */
   connectionId: string;
   /**
-   * The config of a connection. It has one member, named after the type of the resource.
+   * The config of a connection. It has exactly one member, named after the type of the resource.
    */
-  config: ConnectionConfig;
+  config: ConnectionConfigUnion;
 };
 
 /** @internal */
 export type V2ConnectionsUpdateConnectionRequestBody$Outbound = {
   connectionId: string;
-  config: ConnectionConfig$Outbound;
+  config: ConnectionConfigUnion$Outbound;
 };
 
 /** @internal */
@@ -35,7 +35,7 @@ export const V2ConnectionsUpdateConnectionRequestBody$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     connectionId: z.string(),
-    config: ConnectionConfig$outboundSchema,
+    config: ConnectionConfigUnion$outboundSchema,
   })
 );
 

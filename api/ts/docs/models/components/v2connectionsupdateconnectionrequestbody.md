@@ -16,6 +16,15 @@ let value: V2ConnectionsUpdateConnectionRequestBody = {
         replicaUrl: "PAYMENTS_REPLICA_URL",
       },
     },
+    app: {
+      envVars: {
+        host: "PAYMENTS_HOST",
+      },
+      target: {
+        type: "automatic",
+        environmentId: "env_1234abcd",
+      },
+    },
   },
 };
 ```
@@ -25,4 +34,4 @@ let value: V2ConnectionsUpdateConnectionRequestBody = {
 | Field                                                                                           | Type                                                                                            | Required                                                                                        | Description                                                                                     | Example                                                                                         |
 | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | `connectionId`                                                                                  | *string*                                                                                        | :heavy_check_mark:                                                                              | The id of the connection, from `connections.listConnections` or `connections.createConnection`. | conn_1234abcd                                                                                   |
-| `config`                                                                                        | [components.ConnectionConfig](../../models/components/connectionconfig.md)                      | :heavy_check_mark:                                                                              | The config of a connection. It has one member, named after the type of the resource.            |                                                                                                 |
+| `config`                                                                                        | *components.ConnectionConfigUnion*                                                              | :heavy_check_mark:                                                                              | The config of a connection. It has exactly one member, named after the type of the resource.    |                                                                                                 |
