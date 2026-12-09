@@ -28,7 +28,10 @@ type DeploymentRuntime struct {
 	// Protocol used to reach the container.
 	//
 	UpstreamProtocol EnvironmentUpstreamProtocol `json:"upstreamProtocol"`
-	Healthcheck      *EnvironmentHealthcheck     `json:"healthcheck,omitzero"`
+	// Who can reach the app's deployments. `public` gives each deployment generated domains and allows custom domains. `private` gives no public domains. A change applies to the next deployment.
+	//
+	IngressMode *EnvironmentIngressMode `json:"ingressMode,omitzero"`
+	Healthcheck *EnvironmentHealthcheck `json:"healthcheck,omitzero"`
 }
 
 func (d DeploymentRuntime) MarshalJSON() ([]byte, error) {
@@ -89,6 +92,13 @@ func (d *DeploymentRuntime) GetUpstreamProtocol() EnvironmentUpstreamProtocol {
 		return EnvironmentUpstreamProtocol("")
 	}
 	return d.UpstreamProtocol
+}
+
+func (d *DeploymentRuntime) GetIngressMode() *EnvironmentIngressMode {
+	if d == nil {
+		return nil
+	}
+	return d.IngressMode
 }
 
 func (d *DeploymentRuntime) GetHealthcheck() *EnvironmentHealthcheck {

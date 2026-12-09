@@ -10,7 +10,7 @@ import (
 type KeysRerollKeyResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
 	// Key rerolled successfully.
-	V2KeysRerollKeyResponseBody *components.V2KeysRerollKeyResponseBody
+	V3KeysRerollKeyResponseBody *components.V3KeysRerollKeyResponseBody
 }
 
 func (k KeysRerollKeyResponse) MarshalJSON() ([]byte, error) {
@@ -31,9 +31,9 @@ func (k *KeysRerollKeyResponse) GetHTTPMeta() components.HTTPMetadata {
 	return k.HTTPMeta
 }
 
-func (k *KeysRerollKeyResponse) GetV2KeysRerollKeyResponseBody() *components.V2KeysRerollKeyResponseBody {
+func (k *KeysRerollKeyResponse) GetV3KeysRerollKeyResponseBody() *components.V3KeysRerollKeyResponseBody {
 	if k == nil {
 		return nil
 	}
-	return k.V2KeysRerollKeyResponseBody
+	return k.V3KeysRerollKeyResponseBody
 }

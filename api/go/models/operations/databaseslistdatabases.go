@@ -12,6 +12,8 @@ type DatabasesListDatabasesResponse struct {
 	// The databases of the project.
 	//
 	V2DatabasesListDatabasesResponseBody *components.V2DatabasesListDatabasesResponseBody
+
+	Next func() (*DatabasesListDatabasesResponse, error)
 }
 
 func (d DatabasesListDatabasesResponse) MarshalJSON() ([]byte, error) {

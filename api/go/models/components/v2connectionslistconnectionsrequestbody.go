@@ -15,8 +15,8 @@ type V2ConnectionsListConnectionsRequestBody struct {
 	// Accepts a prefixed ID (such as 'proj_' or 'app_') or a slug.
 	//
 	ResourceID *string `json:"resourceId,omitzero"`
-	// The type of the resource that an environment connects to.
-	ResourceType ConnectionResourceType `json:"resourceType"`
+	// The type of the resource that an environment connects to. `app` is another app in the same project, reached over private networking.
+	ResourceType *ConnectionResourceType `json:"resourceType,omitzero"`
 	// Identifies a resource by either its unique ID or its slug.
 	// Accepts a prefixed ID (such as 'proj_' or 'app_') or a slug.
 	//
@@ -60,9 +60,9 @@ func (v *V2ConnectionsListConnectionsRequestBody) GetResourceID() *string {
 	return v.ResourceID
 }
 
-func (v *V2ConnectionsListConnectionsRequestBody) GetResourceType() ConnectionResourceType {
+func (v *V2ConnectionsListConnectionsRequestBody) GetResourceType() *ConnectionResourceType {
 	if v == nil {
-		return ConnectionResourceType("")
+		return nil
 	}
 	return v.ResourceType
 }

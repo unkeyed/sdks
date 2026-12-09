@@ -12,6 +12,8 @@ type ConnectionsListConnectionsResponse struct {
 	// The connections that the key can read.
 	//
 	V2ConnectionsListConnectionsResponseBody *components.V2ConnectionsListConnectionsResponseBody
+
+	Next func() (*ConnectionsListConnectionsResponse, error)
 }
 
 func (c ConnectionsListConnectionsResponse) MarshalJSON() ([]byte, error) {

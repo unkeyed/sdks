@@ -7,11 +7,12 @@ import (
 	"fmt"
 )
 
-// ConnectionResourceType - The type of the resource that an environment connects to.
+// ConnectionResourceType - The type of the resource that an environment connects to. `app` is another app in the same project, reached over private networking.
 type ConnectionResourceType string
 
 const (
 	ConnectionResourceTypePlanetscaleDatabase ConnectionResourceType = "planetscale_database"
+	ConnectionResourceTypeApp                 ConnectionResourceType = "app"
 )
 
 func (e ConnectionResourceType) ToPointer() *ConnectionResourceType {
@@ -22,6 +23,7 @@ func (e ConnectionResourceType) ToPointer() *ConnectionResourceType {
 func ConnectionResourceTypeValues() []ConnectionResourceType {
 	return []ConnectionResourceType{
 		ConnectionResourceTypePlanetscaleDatabase,
+		ConnectionResourceTypeApp,
 	}
 }
 func (e *ConnectionResourceType) UnmarshalJSON(data []byte) error {
@@ -31,6 +33,8 @@ func (e *ConnectionResourceType) UnmarshalJSON(data []byte) error {
 	}
 	switch v {
 	case "planetscale_database":
+		fallthrough
+	case "app":
 		*e = ConnectionResourceType(v)
 		return nil
 	default:

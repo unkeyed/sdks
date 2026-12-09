@@ -420,6 +420,41 @@ func main() {
     }
 }
 ```
+### Example Usage: privateIngress
+
+<!-- UsageSnippet language="go" operationID="domains.createDomain" method="post" path="/v2/domains.createDomain" example="privateIngress" -->
+```go
+package main
+
+import(
+	"context"
+	"os"
+	unkey "github.com/unkeyed/sdks/api/go/v4"
+	"github.com/unkeyed/sdks/api/go/v4/models/components"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unkey.New(
+        unkey.WithSecurity(os.Getenv("UNKEY_ROOT_KEY")),
+    )
+
+    res, err := s.Domains.CreateDomain(ctx, components.V2DomainsCreateDomainRequestBody{
+        Project: "proj_1234abcd",
+        App: "proj_1234abcd",
+        Environment: "proj_1234abcd",
+        Domain: "api.acme.com",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.V2DomainsCreateDomainResponseBody != nil {
+        // handle response
+    }
+}
+```
 ### Example Usage: publicSuffix
 
 <!-- UsageSnippet language="go" operationID="domains.createDomain" method="post" path="/v2/domains.createDomain" example="publicSuffix" -->
@@ -540,16 +575,17 @@ func main() {
 
 ### Errors
 
-| Error Type                             | Status Code                            | Content Type                           |
-| -------------------------------------- | -------------------------------------- | -------------------------------------- |
-| apierrors.BadRequestErrorResponse      | 400                                    | application/json                       |
-| apierrors.UnauthorizedErrorResponse    | 401                                    | application/json                       |
-| apierrors.ForbiddenErrorResponse       | 403                                    | application/json                       |
-| apierrors.NotFoundErrorResponse        | 404                                    | application/json                       |
-| apierrors.ConflictErrorResponse        | 409                                    | application/json                       |
-| apierrors.TooManyRequestsErrorResponse | 429                                    | application/json                       |
-| apierrors.InternalServerErrorResponse  | 500                                    | application/json                       |
-| apierrors.APIError                     | 4XX, 5XX                               | \*/\*                                  |
+| Error Type                                | Status Code                               | Content Type                              |
+| ----------------------------------------- | ----------------------------------------- | ----------------------------------------- |
+| apierrors.BadRequestErrorResponse         | 400                                       | application/json                          |
+| apierrors.UnauthorizedErrorResponse       | 401                                       | application/json                          |
+| apierrors.ForbiddenErrorResponse          | 403                                       | application/json                          |
+| apierrors.NotFoundErrorResponse           | 404                                       | application/json                          |
+| apierrors.ConflictErrorResponse           | 409                                       | application/json                          |
+| apierrors.PreconditionFailedErrorResponse | 412                                       | application/json                          |
+| apierrors.TooManyRequestsErrorResponse    | 429                                       | application/json                          |
+| apierrors.InternalServerErrorResponse     | 500                                       | application/json                          |
+| apierrors.APIError                        | 4XX, 5XX                                  | \*/\*                                     |
 
 ## DeleteDomain
 

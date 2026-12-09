@@ -6,7 +6,7 @@ package components
 type Connection struct {
 	// The id of the connection.
 	ID string `json:"id"`
-	// The type of the resource that an environment connects to.
+	// The type of the resource that an environment connects to. `app` is another app in the same project, reached over private networking.
 	ResourceType ConnectionResourceType `json:"resourceType"`
 	// The id of the resource that the environment is connected to.
 	ResourceID string `json:"resourceId"`
@@ -16,8 +16,8 @@ type Connection struct {
 	EnvironmentID string `json:"environmentId"`
 	// Unix timestamp in milliseconds when the connection was created.
 	CreatedAt int64 `json:"createdAt"`
-	// The config of a connection. It has one member, named after the type of the resource.
-	Config ConnectionConfig `json:"config"`
+	// The config of a connection. It has exactly one member, named after the type of the resource.
+	Config ConnectionConfigUnion `json:"config"`
 }
 
 func (c *Connection) GetID() string {
@@ -62,9 +62,9 @@ func (c *Connection) GetCreatedAt() int64 {
 	return c.CreatedAt
 }
 
-func (c *Connection) GetConfig() ConnectionConfig {
+func (c *Connection) GetConfig() ConnectionConfigUnion {
 	if c == nil {
-		return ConnectionConfig{}
+		return ConnectionConfigUnion{}
 	}
 	return c.Config
 }

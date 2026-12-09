@@ -12,6 +12,8 @@ type IntegrationsPlanetscaleListOrganizationDatabasesResponse struct {
 	// One page of the databases of the organization.
 	//
 	V2IntegrationsPlanetscaleListOrganizationDatabasesResponseBody *components.V2IntegrationsPlanetscaleListOrganizationDatabasesResponseBody
+
+	Next func() (*IntegrationsPlanetscaleListOrganizationDatabasesResponse, error)
 }
 
 func (i IntegrationsPlanetscaleListOrganizationDatabasesResponse) MarshalJSON() ([]byte, error) {

@@ -31,6 +31,9 @@ type EnvironmentRuntime struct {
 	// Protocol used to reach the container.
 	//
 	UpstreamProtocol EnvironmentUpstreamProtocol `json:"upstreamProtocol"`
+	// Who can reach the app's deployments. `public` gives each deployment generated domains and allows custom domains. `private` gives no public domains. A change applies to the next deployment.
+	//
+	IngressMode *EnvironmentIngressMode `json:"ingressMode,omitzero"`
 	// Path to the OpenAPI spec served by the container, if any.
 	//
 	OpenapiSpecPath *string `json:"openapiSpecPath,omitzero"`
@@ -101,6 +104,13 @@ func (e *EnvironmentRuntime) GetUpstreamProtocol() EnvironmentUpstreamProtocol {
 		return EnvironmentUpstreamProtocol("")
 	}
 	return e.UpstreamProtocol
+}
+
+func (e *EnvironmentRuntime) GetIngressMode() *EnvironmentIngressMode {
+	if e == nil {
+		return nil
+	}
+	return e.IngressMode
 }
 
 func (e *EnvironmentRuntime) GetOpenapiSpecPath() *string {

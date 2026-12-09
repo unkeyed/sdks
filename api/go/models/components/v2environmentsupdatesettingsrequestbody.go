@@ -77,6 +77,9 @@ type V2EnvironmentsUpdateSettingsRequestBody struct {
 	// Protocol used to reach the container.
 	//
 	UpstreamProtocol *EnvironmentUpstreamProtocol `json:"upstreamProtocol,omitzero"`
+	// Who can reach the app's deployments. `public` gives each deployment generated domains and allows custom domains. `private` gives no public domains. A change applies to the next deployment.
+	//
+	IngressMode *EnvironmentIngressMode `json:"ingressMode,omitzero"`
 	// Path to the OpenAPI spec file within the build. Must start with a slash.
 	// Omit to leave unchanged; set null to clear.
 	//
@@ -210,6 +213,13 @@ func (v *V2EnvironmentsUpdateSettingsRequestBody) GetUpstreamProtocol() *Environ
 		return nil
 	}
 	return v.UpstreamProtocol
+}
+
+func (v *V2EnvironmentsUpdateSettingsRequestBody) GetIngressMode() *EnvironmentIngressMode {
+	if v == nil {
+		return nil
+	}
+	return v.IngressMode
 }
 
 func (v *V2EnvironmentsUpdateSettingsRequestBody) GetOpenapiSpecPath() optionalnullable.OptionalNullable[string] {

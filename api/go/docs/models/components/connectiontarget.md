@@ -1,0 +1,11 @@
+# ConnectionTarget
+
+Which deployment of the target app the connection reaches.
+
+
+## Fields
+
+| Field                                                                                                     | Type                                                                                                      | Required                                                                                                  | Description                                                                                               | Example                                                                                                   |
+| --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `Type`                                                                                                    | [components.ConnectionTargetType](../../models/components/connectiontargettype.md)                        | :heavy_check_mark:                                                                                        | Automatic environment selection or an explicit target environment.                                        |                                                                                                           |
+| `EnvironmentID`                                                                                           | `*string`                                                                                                 | :heavy_minus_sign:                                                                                        | The environment of the target app that the connection reaches. Present only when `type` is `environment`. | env_1234abcd                                                                                              |
