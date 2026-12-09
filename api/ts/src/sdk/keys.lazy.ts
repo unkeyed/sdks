@@ -144,24 +144,6 @@ const keysRemoveRoles =
       )).then((module) => module.keysRemoveRoles(...args).$inspect()),
     )) as typeof import("../funcs/keysRemoveRoles.js").keysRemoveRoles;
 
-let keysRerollKey$module:
-  | Promise<typeof import("../funcs/keysRerollKey.js")>
-  | undefined;
-const keysRerollKey =
-  ((
-    ...args: Parameters<
-      typeof import("../funcs/keysRerollKey.js").keysRerollKey
-    >
-  ) =>
-    new APIPromise(
-      (keysRerollKey$module ??= import("../funcs/keysRerollKey.js").catch(
-        (error: unknown) => {
-          keysRerollKey$module = undefined;
-          throw error;
-        },
-      )).then((module) => module.keysRerollKey(...args).$inspect()),
-    )) as typeof import("../funcs/keysRerollKey.js").keysRerollKey;
-
 let keysSetPermissions$module:
   | Promise<typeof import("../funcs/keysSetPermissions.js")>
   | undefined;
@@ -261,6 +243,24 @@ const keysWhoami =
         },
       )).then((module) => module.keysWhoami(...args).$inspect()),
     )) as typeof import("../funcs/keysWhoami.js").keysWhoami;
+
+let keysRerollKey$module:
+  | Promise<typeof import("../funcs/keysRerollKey.js")>
+  | undefined;
+const keysRerollKey =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/keysRerollKey.js").keysRerollKey
+    >
+  ) =>
+    new APIPromise(
+      (keysRerollKey$module ??= import("../funcs/keysRerollKey.js").catch(
+        (error: unknown) => {
+          keysRerollKey$module = undefined;
+          throw error;
+        },
+      )).then((module) => module.keysRerollKey(...args).$inspect()),
+    )) as typeof import("../funcs/keysRerollKey.js").keysRerollKey;
 
 export class Keys extends ClientSDK {
   /**
@@ -503,54 +503,6 @@ export class Keys extends ClientSDK {
   }
 
   /**
-   * Reroll Key
-   *
-   * @remarks
-   * Generate a new API key while preserving the configuration from an existing key.
-   *
-   * This operation creates a fresh key with a new token while maintaining all settings from the original key:
-   * - Permissions and roles
-   * - Custom metadata
-   * - Rate limit configurations
-   * - Identity associations
-   * - Remaining credits
-   * - Recovery settings
-   *
-   * **Key Generation:**
-   * - The system attempts to extract the prefix from the original key
-   * - If prefix extraction fails, the default API prefix is used
-   * - Key length follows the API's default byte configuration (or 16 bytes if not specified)
-   *
-   * **Original Key Handling:**
-   * - The original key will be revoked after the duration specified in `expiration`
-   * - Set `expiration` to 0 to revoke immediately
-   * - This allows for graceful key rotation with an overlap period
-   *
-   * Common use cases include:
-   * - Rotating keys for security compliance
-   * - Issuing replacement keys for compromised credentials
-   * - Creating backup keys with identical permissions
-   *
-   * **Important:** Analytics and usage metrics are tracked at both the key level AND identity level. If the original key has an identity, the new key will inherit it, allowing you to track usage across both individual keys and the overall identity.
-   *
-   * **Required Permissions**
-   *
-   * Your credential must grant `write` on the original key:
-   * `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/<key_id>#write`.
-   * A matching wildcard grant also satisfies this requirement. The same permission applies to recoverable keys.
-   */
-  async rerollKey(
-    request: components.V2KeysRerollKeyRequestBody,
-    options?: RequestOptions,
-  ): Promise<components.V2KeysRerollKeyResponseBody> {
-    return unwrapAsync(keysRerollKey(
-      this,
-      request,
-      options,
-    ));
-  }
-
-  /**
    * Set key permissions
    *
    * @remarks
@@ -737,6 +689,34 @@ export class Keys extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.V2KeysWhoamiResponseBody> {
     return unwrapAsync(keysWhoami(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Reroll API key
+   *
+   * @remarks
+   * Create a new key that copies an existing key's name, metadata, identity, credits, rate limits, roles, permissions, expiration, and enabled state.
+   *
+   * The keyspace sets how the new key is generated and stored:
+   * - The new key uses the original key's prefix. If the original key has none, it uses the keyspace's default prefix, if any.
+   * - The random part of every key has a fixed length and about 256 bits of entropy.
+   * - Unkey always stores a hash of the key. If the keyspace enables recovery, Unkey also stores an encrypted value that allows recovering the key later.
+   *
+   * **Required Permissions**
+   *
+   * Your credential needs `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/<key_id>#write`.
+   *
+   * Without write permission, this endpoint returns 404 so the caller cannot tell whether the key exists. If your credential can read the key, it returns 403 and names the missing permission.
+   */
+  async rerollKey(
+    request: components.V3KeysRerollKeyRequestBody,
+    options?: RequestOptions,
+  ): Promise<components.V3KeysRerollKeyResponseBody> {
+    return unwrapAsync(keysRerollKey(
       this,
       request,
       options,

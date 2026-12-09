@@ -11,6 +11,10 @@ import {
   EnvironmentHealthcheck$inboundSchema,
 } from "./environmenthealthcheck.js";
 import {
+  EnvironmentIngressMode,
+  EnvironmentIngressMode$inboundSchema,
+} from "./environmentingressmode.js";
+import {
   EnvironmentShutdownSignal,
   EnvironmentShutdownSignal$inboundSchema,
 } from "./environmentshutdownsignal.js";
@@ -62,6 +66,12 @@ export type DeploymentRuntime = {
    * @remarks
    */
   upstreamProtocol: EnvironmentUpstreamProtocol;
+  /**
+   * Who can reach the app's deployments. `public` gives each deployment generated domains and allows custom domains. `private` gives no public domains. A change applies to the next deployment.
+   *
+   * @remarks
+   */
+  ingressMode?: EnvironmentIngressMode | undefined;
   healthcheck?: EnvironmentHealthcheck | undefined;
 };
 
@@ -79,6 +89,7 @@ export const DeploymentRuntime$inboundSchema: z.ZodType<
     command: z.array(z.string()),
     shutdownSignal: EnvironmentShutdownSignal$inboundSchema,
     upstreamProtocol: EnvironmentUpstreamProtocol$inboundSchema,
+    ingressMode: EnvironmentIngressMode$inboundSchema.optional(),
     healthcheck: EnvironmentHealthcheck$inboundSchema.optional(),
   })
 );

@@ -1128,6 +1128,7 @@ async function run() {
     },
     shutdownSignal: "SIGTERM",
     upstreamProtocol: "http1",
+    ingressMode: "public",
     openapiSpecPath: "/openapi.yaml",
     regions: [
       {
@@ -1183,6 +1184,7 @@ async function run() {
     },
     shutdownSignal: "SIGTERM",
     upstreamProtocol: "http1",
+    ingressMode: "public",
     openapiSpecPath: "/openapi.yaml",
     regions: [
       {
@@ -1237,6 +1239,7 @@ async function run() {
     },
     shutdownSignal: "SIGTERM",
     upstreamProtocol: "http1",
+    ingressMode: "public",
     openapiSpecPath: "/openapi.yaml",
     regions: [
       {
@@ -1292,6 +1295,118 @@ async function run() {
     },
     shutdownSignal: "SIGTERM",
     upstreamProtocol: "http1",
+    ingressMode: "public",
+    openapiSpecPath: "/openapi.yaml",
+    regions: [
+      {
+        name: "us-east-1",
+        replicas: {
+          min: 1,
+          max: 3,
+        },
+      },
+    ],
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("environmentsUpdateSettings failed:", res.error);
+  }
+}
+
+run();
+```
+### Example Usage: privateIngress
+
+<!-- UsageSnippet language="typescript" operationID="environments.updateSettings" method="post" path="/v2/environments.updateSettings" example="privateIngress" -->
+```typescript
+import { Unkey } from "@unkey/api";
+
+const unkey = new Unkey({
+  rootKey: process.env["UNKEY_ROOT_KEY"] ?? "",
+});
+
+async function run() {
+  const result = await unkey.environments.updateSettings({
+    project: "proj_1234abcd",
+    app: "proj_1234abcd",
+    environment: "proj_1234abcd",
+    dockerfile: "./Dockerfile",
+    rootDirectory: ".",
+    buildCommand: "pnpm --filter api build",
+    autoDeploy: true,
+    port: 8080,
+    vCpus: 1,
+    memoryMib: 512,
+    storageMib: 1024,
+    healthcheck: {
+      method: "GET",
+      path: "/healthz",
+      intervalSeconds: 10,
+      timeoutSeconds: 2,
+      failureThreshold: 3,
+      initialDelaySeconds: 5,
+    },
+    shutdownSignal: "SIGTERM",
+    upstreamProtocol: "http1",
+    ingressMode: "public",
+    openapiSpecPath: "/openapi.yaml",
+    regions: [
+      {
+        name: "us-east-1",
+        replicas: {
+          min: 1,
+          max: 3,
+        },
+      },
+    ],
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnkeyCore } from "@unkey/api/core.js";
+import { environmentsUpdateSettings } from "@unkey/api/funcs/environmentsUpdateSettings.js";
+
+// Use `UnkeyCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unkey = new UnkeyCore({
+  rootKey: process.env["UNKEY_ROOT_KEY"] ?? "",
+});
+
+async function run() {
+  const res = await environmentsUpdateSettings(unkey, {
+    project: "proj_1234abcd",
+    app: "proj_1234abcd",
+    environment: "proj_1234abcd",
+    dockerfile: "./Dockerfile",
+    rootDirectory: ".",
+    buildCommand: "pnpm --filter api build",
+    autoDeploy: true,
+    port: 8080,
+    vCpus: 1,
+    memoryMib: 512,
+    storageMib: 1024,
+    healthcheck: {
+      method: "GET",
+      path: "/healthz",
+      intervalSeconds: 10,
+      timeoutSeconds: 2,
+      failureThreshold: 3,
+      initialDelaySeconds: 5,
+    },
+    shutdownSignal: "SIGTERM",
+    upstreamProtocol: "http1",
+    ingressMode: "public",
     openapiSpecPath: "/openapi.yaml",
     regions: [
       {
@@ -1474,6 +1589,7 @@ async function run() {
     },
     shutdownSignal: "SIGTERM",
     upstreamProtocol: "http1",
+    ingressMode: "public",
     openapiSpecPath: "/openapi.yaml",
     regions: [
       {
@@ -1529,6 +1645,7 @@ async function run() {
     },
     shutdownSignal: "SIGTERM",
     upstreamProtocol: "http1",
+    ingressMode: "public",
     openapiSpecPath: "/openapi.yaml",
     regions: [
       {
@@ -1566,12 +1683,13 @@ run();
 
 ### Errors
 
-| Error Type                          | Status Code                         | Content Type                        |
-| ----------------------------------- | ----------------------------------- | ----------------------------------- |
-| errors.BadRequestErrorResponse      | 400                                 | application/json                    |
-| errors.UnauthorizedErrorResponse    | 401                                 | application/json                    |
-| errors.ForbiddenErrorResponse       | 403                                 | application/json                    |
-| errors.NotFoundErrorResponse        | 404                                 | application/json                    |
-| errors.TooManyRequestsErrorResponse | 429                                 | application/problem+json            |
-| errors.InternalServerErrorResponse  | 500                                 | application/json                    |
-| errors.APIError                     | 4XX, 5XX                            | \*/\*                               |
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| errors.BadRequestErrorResponse         | 400                                    | application/json                       |
+| errors.UnauthorizedErrorResponse       | 401                                    | application/json                       |
+| errors.ForbiddenErrorResponse          | 403                                    | application/json                       |
+| errors.NotFoundErrorResponse           | 404                                    | application/json                       |
+| errors.PreconditionFailedErrorResponse | 412                                    | application/json                       |
+| errors.TooManyRequestsErrorResponse    | 429                                    | application/problem+json               |
+| errors.InternalServerErrorResponse     | 500                                    | application/json                       |
+| errors.APIError                        | 4XX, 5XX                               | \*/\*                                  |

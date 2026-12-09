@@ -34,6 +34,7 @@ let value: Environment = {
     },
     shutdownSignal: "SIGTERM",
     upstreamProtocol: "http1",
+    ingressMode: "public",
     openapiSpecPath: "/openapi.yaml",
   },
   build: {

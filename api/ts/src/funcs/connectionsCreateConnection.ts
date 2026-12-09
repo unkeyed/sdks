@@ -36,6 +36,10 @@ import { Result } from "../types/fp.js";
  *
  * Deployments that run do not change. Start a new deployment to give the environment the connection.
  *
+ * **`app`**
+ *
+ * The connection reaches another app of the project over private networking. `config.app.envVars.host` is the full name of the variable that gets the target's private hostname, such as `PAYMENTS_HOST`. Unkey adds nothing to it. `config.app.target` selects which deployment of the target app the connection reaches: `{"type": "automatic"}`, or `{"type": "environment", "environmentId": ...}`. A variable name that the environment or another of its connections already has gets a `400` that names it.
+ *
  * **`planetscale_database`**
  *
  * The connection gives each deployment database URLs in environment variables. `config.planetscaleDatabase.branch` takes the branch id or its name, such as `main`. The connection stores the id, so a renamed branch keeps it. `envVars` names the variable of each URL:
@@ -43,22 +47,24 @@ import { Result } from "../types/fp.js";
  * - `unpooledUrl` is the read-write URL that skips PgBouncer. Only Postgres databases have it.
  * - `replicaUrl` turns the read-only replica URL on.
  *
- * Unkey sets names that start with `UNKEY`, and app connections set names that end with `_HOST`, so a variable cannot use either.
+ * `UNKEY` and names that start with `UNKEY_` or `KUBERNETES_` are reserved for every connection.
  *
  * - The branch can still provision. Each deployment needs a ready branch to get its credentials, also a deployment that a Git push starts. A deployment that starts before `databases.listBranches` shows the branch `ready` can fail, and it does not restart when the branch becomes ready. Redeploy once the branch is `ready`.
  * - A read-only replica URL needs a branch with replicas. Without them you get a `412`.
  * - A variable name that the environment already has gets a `400` that names it.
  *
- * The workspace must have the `databases`, `connections` and `app_v2` flags. Without them you get a `403`.
+ * The workspace must have the `databases`, `connections` and `app_v2` flags. Without them you get a `403`. Connections to apps do not need them. They need the `private_network_enable` flag instead, or you get a `403`.
  *
  * **Required Permissions**
  *
- * Your root key must be able to read the resource. For a `planetscale_database`, that is one of these permissions:
+ * Your root key must be able to read the resource. For an `app`, that is read on the target app, such as `unkey:v1:<workspace_id>:projects/<project_id>/apps/<app_id>#read`, plus read on the target environment when `target.type` is `environment`.
+ *
+ * For a `planetscale_database`, that is one of these permissions:
  * - `unkey:v1:<workspace_id>:projects/* /databases/*#read` (to read the databases of any project)
  * - `unkey:v1:<workspace_id>:projects/<project_id>/databases/*#read` (to read the databases of one project)
  * - `unkey:v1:<workspace_id>:projects/<project_id>/databases/<database_id>#read` (to read one database)
  *
- * It must also be able to write the credentials of the database, because Unkey creates a credential for each deployment of the connected environment. The caller never gets the credential. That is one of these permissions:
+ * For a `planetscale_database`, it must also be able to write the credentials of the database, because Unkey creates a credential for each deployment of the connected environment. The caller never gets the credential. That is one of these permissions:
  * - `unkey:v1:<workspace_id>:projects/* /databases/* /credentials/*#write` (for the databases of any project)
  * - `unkey:v1:<workspace_id>:projects/<project_id>/databases/* /credentials/*#write` (for the databases of one project)
  * - `unkey:v1:<workspace_id>:projects/<project_id>/databases/<database_id>/credentials/*#write` (for one database)

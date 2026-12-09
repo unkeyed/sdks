@@ -1,6 +1,6 @@
 # ConnectionResourceType
 
-The type of the resource that an environment connects to.
+The type of the resource that an environment connects to. `app` is another app in the same project, reached over private networking.
 
 ## Example Usage
 
@@ -13,5 +13,5 @@ let value: ConnectionResourceType = "planetscale_database";
 ## Values
 
 ```typescript
-"planetscale_database"
+"planetscale_database" | "app"
 ```

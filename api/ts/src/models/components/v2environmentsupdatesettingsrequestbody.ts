@@ -10,6 +10,10 @@ import {
   EnvironmentHealthcheck$outboundSchema,
 } from "./environmenthealthcheck.js";
 import {
+  EnvironmentIngressMode,
+  EnvironmentIngressMode$outboundSchema,
+} from "./environmentingressmode.js";
+import {
   EnvironmentRegion,
   EnvironmentRegion$Outbound,
   EnvironmentRegion$outboundSchema,
@@ -142,6 +146,12 @@ export type V2EnvironmentsUpdateSettingsRequestBody = {
    */
   upstreamProtocol?: EnvironmentUpstreamProtocol | undefined;
   /**
+   * Who can reach the app's deployments. `public` gives each deployment generated domains and allows custom domains. `private` gives no public domains. A change applies to the next deployment.
+   *
+   * @remarks
+   */
+  ingressMode?: EnvironmentIngressMode | undefined;
+  /**
    * Path to the OpenAPI spec file within the build. Must start with a slash.
    *
    * @remarks
@@ -177,6 +187,7 @@ export type V2EnvironmentsUpdateSettingsRequestBody$Outbound = {
   healthcheck?: EnvironmentHealthcheck$Outbound | null | undefined;
   shutdownSignal?: string | undefined;
   upstreamProtocol?: string | undefined;
+  ingressMode?: string | undefined;
   openapiSpecPath?: string | null | undefined;
   regions?: Array<EnvironmentRegion$Outbound> | undefined;
 };
@@ -204,6 +215,7 @@ export const V2EnvironmentsUpdateSettingsRequestBody$outboundSchema: z.ZodType<
     healthcheck: z.nullable(EnvironmentHealthcheck$outboundSchema).optional(),
     shutdownSignal: EnvironmentShutdownSignal$outboundSchema.optional(),
     upstreamProtocol: EnvironmentUpstreamProtocol$outboundSchema.optional(),
+    ingressMode: EnvironmentIngressMode$outboundSchema.optional(),
     openapiSpecPath: z.nullable(z.string()).optional(),
     regions: z.array(EnvironmentRegion$outboundSchema).optional(),
   })

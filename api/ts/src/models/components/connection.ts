@@ -7,9 +7,9 @@ import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
-  ConnectionConfig,
-  ConnectionConfig$inboundSchema,
-} from "./connectionconfig.js";
+  ConnectionConfigUnion,
+  ConnectionConfigUnion$inboundSchema,
+} from "./connectionconfigunion.js";
 import {
   ConnectionResourceType,
   ConnectionResourceType$inboundSchema,
@@ -24,7 +24,7 @@ export type Connection = {
    */
   id: string;
   /**
-   * The type of the resource that an environment connects to.
+   * The type of the resource that an environment connects to. `app` is another app in the same project, reached over private networking.
    */
   resourceType: ConnectionResourceType;
   /**
@@ -44,9 +44,9 @@ export type Connection = {
    */
   createdAt: number;
   /**
-   * The config of a connection. It has one member, named after the type of the resource.
+   * The config of a connection. It has exactly one member, named after the type of the resource.
    */
-  config: ConnectionConfig;
+  config: ConnectionConfigUnion;
 };
 
 /** @internal */
@@ -62,7 +62,7 @@ export const Connection$inboundSchema: z.ZodType<
     appId: z.string(),
     environmentId: z.string(),
     createdAt: z.number().int(),
-    config: ConnectionConfig$inboundSchema,
+    config: ConnectionConfigUnion$inboundSchema,
   })
 );
 

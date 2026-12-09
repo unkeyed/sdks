@@ -385,13 +385,13 @@ run();
 * [migrateKeys](docs/sdks/keys/README.md#migratekeys) - Migrate API key(s)
 * [removePermissions](docs/sdks/keys/README.md#removepermissions) - Remove key permissions
 * [removeRoles](docs/sdks/keys/README.md#removeroles) - Remove key roles
-* [rerollKey](docs/sdks/keys/README.md#rerollkey) - Reroll Key
 * [setPermissions](docs/sdks/keys/README.md#setpermissions) - Set key permissions
 * [setRoles](docs/sdks/keys/README.md#setroles) - Set key roles
 * [updateCredits](docs/sdks/keys/README.md#updatecredits) - Update key credits
 * [updateKey](docs/sdks/keys/README.md#updatekey) - Update key settings
 * [verifyKey](docs/sdks/keys/README.md#verifykey) - Verify API key
 * [whoami](docs/sdks/keys/README.md#whoami) - Get API key by hash
+* [rerollKey](docs/sdks/keys/README.md#rerollkey) - Reroll API key
 
 ### [Logs](docs/sdks/logs/README.md)
 
@@ -553,7 +553,7 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`keysMigrateKeys`](docs/sdks/keys/README.md#migratekeys) - Migrate API key(s)
 - [`keysRemovePermissions`](docs/sdks/keys/README.md#removepermissions) - Remove key permissions
 - [`keysRemoveRoles`](docs/sdks/keys/README.md#removeroles) - Remove key roles
-- [`keysRerollKey`](docs/sdks/keys/README.md#rerollkey) - Reroll Key
+- [`keysRerollKey`](docs/sdks/keys/README.md#rerollkey) - Reroll API key
 - [`keysSetPermissions`](docs/sdks/keys/README.md#setpermissions) - Set key permissions
 - [`keysSetRoles`](docs/sdks/keys/README.md#setroles) - Set key roles
 - [`keysUpdateCredits`](docs/sdks/keys/README.md#updatecredits) - Update key credits
@@ -801,7 +801,7 @@ run();
 
 
 **Inherit from [`UnkeyError`](./src/models/errors/unkeyerror.ts)**:
-* [`PreconditionFailedErrorResponse`](./src/models/errors/preconditionfailederrorresponse.ts): Error response when one or more conditions specified in the request headers are not met. This typically occurs when: - Using conditional requests with If-Match or If-None-Match headers - The resource version doesn't match the expected value - Optimistic concurrency control detects a conflict  To resolve this error, fetch the latest version of the resource and retry with updated conditions. Status code `412`. Applicable to 28 of 131 methods.*
+* [`PreconditionFailedErrorResponse`](./src/models/errors/preconditionfailederrorresponse.ts): Error response when one or more conditions specified in the request headers are not met. This typically occurs when: - Using conditional requests with If-Match or If-None-Match headers - The resource version doesn't match the expected value - Optimistic concurrency control detects a conflict  To resolve this error, fetch the latest version of the resource and retry with updated conditions. Status code `412`. Applicable to 31 of 131 methods.*
 * [`ConflictErrorResponse`](./src/models/errors/conflicterrorresponse.ts): Error response when the request conflicts with the current state of the resource. This occurs when: - Attempting to create a resource that already exists - Modifying a resource that has been changed by another operation - Violating unique constraints or business rules  To resolve this error, check the current state of the resource and adjust your request accordingly. Status code `409`. Applicable to 20 of 131 methods.*
 * [`ServiceUnavailableErrorResponse`](./src/models/errors/serviceunavailableerrorresponse.ts): Error response when a required service is temporarily unavailable. This indicates that the service exists but cannot be reached or is not responding.  When you encounter this error: - The service is likely experiencing temporary issues - Retrying the request after a short delay may succeed - If the error persists, the service may be undergoing maintenance - Contact Unkey support if the issue continues. Status code `503`. Applicable to 17 of 131 methods.*
 * [`UnprocessableEntityErrorResponse`](./src/models/errors/unprocessableentityerrorresponse.ts): Error response when the request is syntactically valid but cannot be processed due to semantic constraints or resource limitations. This occurs when: - A query exceeds execution time limits - A query uses more memory than allowed - A query scans too many rows - A query result exceeds size limits  The request syntax is correct, but the operation cannot be completed due to business rules or resource constraints. Review the error details for specific limitations and adjust your request accordingly. Status code `422`. Applicable to 7 of 131 methods.*

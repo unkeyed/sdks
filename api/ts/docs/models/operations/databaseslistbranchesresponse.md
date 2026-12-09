@@ -1,19 +1,19 @@
-# ConnectionConfig
-
-The config of a connection. It has one member, named after the type of the resource.
+# DatabasesListBranchesResponse
 
 ## Example Usage
 
 ```typescript
-import { ConnectionConfig } from "@unkey/api/models/components";
+import { DatabasesListBranchesResponse } from "@unkey/api/models/operations";
 
-let value: ConnectionConfig = {
-  planetscaleDatabase: {
-    branch: "b4n8w2yc6rtv",
-    envVars: {
-      url: "PAYMENTS_URL",
-      unpooledUrl: "PAYMENTS_UNPOOLED_URL",
-      replicaUrl: "PAYMENTS_REPLICA_URL",
+let value: DatabasesListBranchesResponse = {
+  result: {
+    meta: {
+      requestId: "req_123",
+    },
+    data: [],
+    pagination: {
+      cursor: "eyJrZXkiOiJrZXlfMTIzNCIsInRzIjoxNjk5Mzc4ODAwfQ==",
+      hasMore: true,
     },
   },
 };
@@ -23,4 +23,4 @@ let value: ConnectionConfig = {
 
 | Field                                                                                                            | Type                                                                                                             | Required                                                                                                         | Description                                                                                                      |
 | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `planetscaleDatabase`                                                                                            | [components.PlanetscaleDatabaseConnectionConfig](../../models/components/planetscaledatabaseconnectionconfig.md) | :heavy_minus_sign:                                                                                               | How an environment connects to a PlanetScale database.                                                           |
+| `result`                                                                                                         | [components.V2DatabasesListBranchesResponseBody](../../models/components/v2databaseslistbranchesresponsebody.md) | :heavy_check_mark:                                                                                               | N/A                                                                                                              |

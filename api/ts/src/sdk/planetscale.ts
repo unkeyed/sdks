@@ -10,7 +10,9 @@ import { integrationsPlanetscaleListOrganizations } from "../funcs/integrationsP
 import { integrationsPlanetscaleListRegions } from "../funcs/integrationsPlanetscaleListRegions.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as components from "../models/components/index.js";
+import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
+import { PageIterator, unwrapResultIterator } from "../types/operations.js";
 
 export class Planetscale extends ClientSDK {
   /**
@@ -81,9 +83,9 @@ export class Planetscale extends ClientSDK {
    * List the cluster sizes of a PlanetScale region
    *
    * @remarks
-   * List the cluster sizes and prices for an engine in an AWS region. Pass `size` as `cluster.size` to `databases.createDatabase` or `databases.createBranch`.
+   * List the cluster sizes and prices for an engine in an AWS region. Pass `size` as `cluster.size` to `databases.createDatabase` or `databases.createBranch`. A size with `development` set to `true` is for `databases.createBranch` only.
    *
-   * `monthlyPrice` is PlanetScale's monthly list price in USD by cluster type, not a quote. A missing key means no published price. Development sizes have no `monthlyPrice` here, but a development branch can still cost money.
+   * `monthlyPrice` is PlanetScale's monthly list price in USD by cluster type, not a quote. A missing key means no published price for that cluster type. Development sizes have no `monthlyPrice` here, but a development branch can still cost money.
    *
    * Needs a connected PlanetScale account.
    *
@@ -133,13 +135,18 @@ export class Planetscale extends ClientSDK {
       components.V2IntegrationsPlanetscaleListOrganizationDatabasesRequestBody,
     options?: RequestOptions,
   ): Promise<
-    components.V2IntegrationsPlanetscaleListOrganizationDatabasesResponseBody
+    PageIterator<
+      operations.IntegrationsPlanetscaleListOrganizationDatabasesResponse,
+      { cursor: string }
+    >
   > {
-    return unwrapAsync(integrationsPlanetscaleListOrganizationDatabases(
-      this,
-      request,
-      options,
-    ));
+    return unwrapResultIterator(
+      integrationsPlanetscaleListOrganizationDatabases(
+        this,
+        request,
+        options,
+      ),
+    );
   }
 
   /**
@@ -168,9 +175,12 @@ export class Planetscale extends ClientSDK {
     request: components.V2IntegrationsPlanetscaleListOrganizationsRequestBody,
     options?: RequestOptions,
   ): Promise<
-    components.V2IntegrationsPlanetscaleListOrganizationsResponseBody
+    PageIterator<
+      operations.IntegrationsPlanetscaleListOrganizationsResponse,
+      { cursor: string }
+    >
   > {
-    return unwrapAsync(integrationsPlanetscaleListOrganizations(
+    return unwrapResultIterator(integrationsPlanetscaleListOrganizations(
       this,
       request,
       options,

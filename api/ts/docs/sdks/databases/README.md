@@ -2114,7 +2114,9 @@ async function run() {
     cursor: "2",
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -2142,7 +2144,9 @@ async function run() {
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("databasesListBranches failed:", res.error);
   }
@@ -2167,7 +2171,9 @@ async function run() {
     cursor: "2",
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -2195,7 +2201,9 @@ async function run() {
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("databasesListBranches failed:", res.error);
   }
@@ -2219,7 +2227,9 @@ async function run() {
     database: "psdb_1234abcd",
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -2246,7 +2256,9 @@ async function run() {
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("databasesListBranches failed:", res.error);
   }
@@ -2270,7 +2282,9 @@ async function run() {
     database: "payments",
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -2297,7 +2311,9 @@ async function run() {
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("databasesListBranches failed:", res.error);
   }
@@ -2322,7 +2338,9 @@ async function run() {
     cursor: "2",
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -2350,7 +2368,9 @@ async function run() {
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("databasesListBranches failed:", res.error);
   }
@@ -2376,7 +2396,9 @@ async function run() {
     cursor: "2",
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -2405,7 +2427,9 @@ async function run() {
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("databasesListBranches failed:", res.error);
   }
@@ -2430,7 +2454,9 @@ async function run() {
     cursor: "2",
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -2458,7 +2484,9 @@ async function run() {
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("databasesListBranches failed:", res.error);
   }
@@ -2483,7 +2511,9 @@ async function run() {
     cursor: "2",
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -2511,7 +2541,9 @@ async function run() {
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("databasesListBranches failed:", res.error);
   }
@@ -2536,7 +2568,9 @@ async function run() {
     cursor: "2",
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -2564,7 +2598,9 @@ async function run() {
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("databasesListBranches failed:", res.error);
   }
@@ -2589,7 +2625,9 @@ async function run() {
     cursor: "2",
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -2617,7 +2655,9 @@ async function run() {
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("databasesListBranches failed:", res.error);
   }
@@ -2637,7 +2677,7 @@ run();
 
 ### Response
 
-**Promise\<[components.V2DatabasesListBranchesResponseBody](../../models/components/v2databaseslistbranchesresponsebody.md)\>**
+**Promise\<[operations.DatabasesListBranchesResponse](../../models/operations/databaseslistbranchesresponse.md)\>**
 
 ### Errors
 
@@ -2692,7 +2732,9 @@ async function run() {
     project: "proj_1234abcd",
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -2718,7 +2760,9 @@ async function run() {
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("databasesListDatabases failed:", res.error);
   }
@@ -2741,7 +2785,9 @@ async function run() {
     project: "payments-service",
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -2767,7 +2813,9 @@ async function run() {
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("databasesListDatabases failed:", res.error);
   }
@@ -2791,7 +2839,9 @@ async function run() {
     cursor: "psdb_1234abcd",
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -2818,7 +2868,9 @@ async function run() {
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("databasesListDatabases failed:", res.error);
   }
@@ -2843,7 +2895,9 @@ async function run() {
     cursor: "psdb_1234abcd",
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -2871,7 +2925,9 @@ async function run() {
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("databasesListDatabases failed:", res.error);
   }
@@ -2895,7 +2951,9 @@ async function run() {
     cursor: "psdb_1234abcd",
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -2922,7 +2980,9 @@ async function run() {
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("databasesListDatabases failed:", res.error);
   }
@@ -2942,7 +3002,7 @@ run();
 
 ### Response
 
-**Promise\<[components.V2DatabasesListDatabasesResponseBody](../../models/components/v2databaseslistdatabasesresponsebody.md)\>**
+**Promise\<[operations.DatabasesListDatabasesResponse](../../models/operations/databaseslistdatabasesresponse.md)\>**
 
 ### Errors
 

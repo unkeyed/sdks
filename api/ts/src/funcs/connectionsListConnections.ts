@@ -23,25 +23,34 @@ import * as errors from "../models/errors/index.js";
 import { ResponseValidationError } from "../models/errors/responsevalidationerror.js";
 import { SDKValidationError } from "../models/errors/sdkvalidationerror.js";
 import { UnkeyError } from "../models/errors/unkeyerror.js";
+import * as operations from "../models/operations/index.js";
 import { APICall, APIPromise } from "../types/async.js";
 import { Result } from "../types/fp.js";
+import {
+  createPageIterator,
+  haltIterator,
+  PageIterator,
+  Paginator,
+} from "../types/operations.js";
 
 /**
  * List connections
  *
  * @remarks
- * List the connections of a project to resources of one type. Every connection has the same fields for each resource type. `config` holds the settings of the connection, in one member named after the type of the resource.
+ * List the connections of a project. Set `resourceType` to list the connections to resources of one type, or leave it out to list every type. Every connection has the same fields for each resource type. `config` holds the settings of the connection, in one member named after the type of the resource.
  *
  * Connections of deleted environments are left out. `resourceId`, `app` and `environment` are optional filters. Set `resourceId` to list the connections of one resource, and `app`, or `app` and `environment`, to list the connections of one app or one environment. Results are ordered by connection id. Use `cursor` to page through them.
  *
- * The workspace must have the `databases`, `connections` and `app_v2` flags. Without them you get a `403`.
- *
  * **Required Permissions**
  *
- * Your root key must have one of the following permissions:
+ * For `planetscale_database`, your root key must have one of the following permissions:
  * - `unkey:v1:<workspace_id>:projects/* /databases/*#read` (to read the databases of any project)
  * - `unkey:v1:<workspace_id>:projects/<project_id>/databases/*#read` (to read the databases of one project)
  * - `unkey:v1:<workspace_id>:projects/<project_id>/databases/<database_id>#read` (to read one database)
+ *
+ * Without `resourceType`, your root key must be able to read databases or apps of the project, and the list holds only the types it can read.
+ *
+ * For `app`, your root key must be able to read apps of the project, such as `unkey:v1:<workspace_id>:projects/<project_id>/apps/*#read`. The list holds only connections to target apps the key can read. An `app` connection's `resourceId` is the target app, and its `config.app` has the connection name and target rule.
  *
  * The list holds only the connections the key can read:
  * - `unkey:v1:<workspace_id>:projects/* /apps/* /environments/* /connections/*#read` (to read every connection)
@@ -56,39 +65,9 @@ export function connectionsListConnections(
   request: components.V2ConnectionsListConnectionsRequestBody,
   options?: RequestOptions,
 ): APIPromise<
-  Result<
-    components.V2ConnectionsListConnectionsResponseBody,
-    | errors.BadRequestErrorResponse
-    | errors.UnauthorizedErrorResponse
-    | errors.ForbiddenErrorResponse
-    | errors.NotFoundErrorResponse
-    | errors.TooManyRequestsErrorResponse
-    | errors.InternalServerErrorResponse
-    | UnkeyError
-    | ResponseValidationError
-    | ConnectionError
-    | RequestAbortedError
-    | RequestTimeoutError
-    | InvalidRequestError
-    | UnexpectedClientError
-    | SDKValidationError
-  >
-> {
-  return new APIPromise($do(
-    client,
-    request,
-    options,
-  ));
-}
-
-async function $do(
-  client: UnkeyCore,
-  request: components.V2ConnectionsListConnectionsRequestBody,
-  options?: RequestOptions,
-): Promise<
-  [
+  PageIterator<
     Result<
-      components.V2ConnectionsListConnectionsResponseBody,
+      operations.ConnectionsListConnectionsResponse,
       | errors.BadRequestErrorResponse
       | errors.UnauthorizedErrorResponse
       | errors.ForbiddenErrorResponse
@@ -104,6 +83,42 @@ async function $do(
       | UnexpectedClientError
       | SDKValidationError
     >,
+    { cursor: string }
+  >
+> {
+  return new APIPromise($do(
+    client,
+    request,
+    options,
+  ));
+}
+
+async function $do(
+  client: UnkeyCore,
+  request: components.V2ConnectionsListConnectionsRequestBody,
+  options?: RequestOptions,
+): Promise<
+  [
+    PageIterator<
+      Result<
+        operations.ConnectionsListConnectionsResponse,
+        | errors.BadRequestErrorResponse
+        | errors.UnauthorizedErrorResponse
+        | errors.ForbiddenErrorResponse
+        | errors.NotFoundErrorResponse
+        | errors.TooManyRequestsErrorResponse
+        | errors.InternalServerErrorResponse
+        | UnkeyError
+        | ResponseValidationError
+        | ConnectionError
+        | RequestAbortedError
+        | RequestTimeoutError
+        | InvalidRequestError
+        | UnexpectedClientError
+        | SDKValidationError
+      >,
+      { cursor: string }
+    >,
     APICall,
   ]
 > {
@@ -116,7 +131,7 @@ async function $do(
     "Input validation failed",
   );
   if (!parsed.ok) {
-    return [parsed, { status: "invalid" }];
+    return [haltIterator(parsed), { status: "invalid" }];
   }
   const payload = parsed.value;
   const body = encodeJSON("body", payload, { explode: true });
@@ -168,7 +183,7 @@ async function $do(
     timeoutMs: options?.timeoutMs || client._options.timeoutMs || -1,
   }, options);
   if (!requestRes.ok) {
-    return [requestRes, { status: "invalid" }];
+    return [haltIterator(requestRes), { status: "invalid" }];
   }
   const req = requestRes.value;
 
@@ -180,7 +195,7 @@ async function $do(
     retryCodes: context.retryCodes,
   });
   if (!doResult.ok) {
-    return [doResult, { status: "request-error", request: req }];
+    return [haltIterator(doResult), { status: "request-error", request: req }];
   }
   const response = doResult.value;
 
@@ -188,8 +203,8 @@ async function $do(
     HttpMeta: { Response: response, Request: req },
   };
 
-  const [result] = await M.match<
-    components.V2ConnectionsListConnectionsResponseBody,
+  const [result, raw] = await M.match<
+    operations.ConnectionsListConnectionsResponse,
     | errors.BadRequestErrorResponse
     | errors.UnauthorizedErrorResponse
     | errors.ForbiddenErrorResponse
@@ -205,10 +220,9 @@ async function $do(
     | UnexpectedClientError
     | SDKValidationError
   >(
-    M.json(
-      200,
-      components.V2ConnectionsListConnectionsResponseBody$inboundSchema,
-    ),
+    M.json(200, operations.ConnectionsListConnectionsResponse$inboundSchema, {
+      key: "Result",
+    }),
     M.jsonErr(400, errors.BadRequestErrorResponse$inboundSchema),
     M.jsonErr(401, errors.UnauthorizedErrorResponse$inboundSchema),
     M.jsonErr(403, errors.ForbiddenErrorResponse$inboundSchema),
@@ -219,8 +233,63 @@ async function $do(
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });
   if (!result.ok) {
-    return [result, { status: "complete", request: req, response }];
+    return [haltIterator(result), {
+      status: "complete",
+      request: req,
+      response,
+    }];
   }
 
-  return [result, { status: "complete", request: req, response }];
+  const nextFunc = (
+    responseData: unknown,
+  ): {
+    next: Paginator<
+      Result<
+        operations.ConnectionsListConnectionsResponse,
+        | errors.BadRequestErrorResponse
+        | errors.UnauthorizedErrorResponse
+        | errors.ForbiddenErrorResponse
+        | errors.NotFoundErrorResponse
+        | errors.TooManyRequestsErrorResponse
+        | errors.InternalServerErrorResponse
+        | UnkeyError
+        | ResponseValidationError
+        | ConnectionError
+        | RequestAbortedError
+        | RequestTimeoutError
+        | InvalidRequestError
+        | UnexpectedClientError
+        | SDKValidationError
+      >
+    >;
+    "~next"?: { cursor: string };
+  } => {
+    const nextCursor =
+      (responseData as { pagination: { cursor?: unknown } }).pagination.cursor;
+    if (typeof nextCursor !== "string") {
+      return { next: () => null };
+    }
+    if (nextCursor.trim() === "") {
+      return { next: () => null };
+    }
+
+    const nextVal = () =>
+      connectionsListConnections(
+        client,
+        {
+          ...request,
+          cursor: nextCursor,
+        },
+        options,
+      );
+
+    return { next: nextVal, "~next": { cursor: nextCursor } };
+  };
+
+  const page = { ...result, ...nextFunc(raw) };
+  return [{ ...page, ...createPageIterator(page, (v) => !v.ok) }, {
+    status: "complete",
+    request: req,
+    response,
+  }];
 }

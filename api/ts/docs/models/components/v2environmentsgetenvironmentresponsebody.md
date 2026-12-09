@@ -38,6 +38,7 @@ let value: V2EnvironmentsGetEnvironmentResponseBody = {
       },
       shutdownSignal: "SIGTERM",
       upstreamProtocol: "http1",
+      ingressMode: "public",
       openapiSpecPath: "/openapi.yaml",
     },
     build: {

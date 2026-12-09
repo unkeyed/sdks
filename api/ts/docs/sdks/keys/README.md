@@ -14,13 +14,13 @@ API key management operations
 * [migrateKeys](#migratekeys) - Migrate API key(s)
 * [removePermissions](#removepermissions) - Remove key permissions
 * [removeRoles](#removeroles) - Remove key roles
-* [rerollKey](#rerollkey) - Reroll Key
 * [setPermissions](#setpermissions) - Set key permissions
 * [setRoles](#setroles) - Set key roles
 * [updateCredits](#updatecredits) - Update key credits
 * [updateKey](#updatekey) - Update key settings
 * [verifyKey](#verifykey) - Verify API key
 * [whoami](#whoami) - Get API key by hash
+* [rerollKey](#rerollkey) - Reroll API key
 
 ## addPermissions
 
@@ -979,119 +979,6 @@ run();
 | errors.InternalServerErrorResponse  | 500                                 | application/json                    |
 | errors.APIError                     | 4XX, 5XX                            | \*/\*                               |
 
-## rerollKey
-
-Generate a new API key while preserving the configuration from an existing key.
-
-This operation creates a fresh key with a new token while maintaining all settings from the original key:
-- Permissions and roles
-- Custom metadata
-- Rate limit configurations
-- Identity associations
-- Remaining credits
-- Recovery settings
-
-**Key Generation:**
-- The system attempts to extract the prefix from the original key
-- If prefix extraction fails, the default API prefix is used
-- Key length follows the API's default byte configuration (or 16 bytes if not specified)
-
-**Original Key Handling:**
-- The original key will be revoked after the duration specified in `expiration`
-- Set `expiration` to 0 to revoke immediately
-- This allows for graceful key rotation with an overlap period
-
-Common use cases include:
-- Rotating keys for security compliance
-- Issuing replacement keys for compromised credentials
-- Creating backup keys with identical permissions
-
-**Important:** Analytics and usage metrics are tracked at both the key level AND identity level. If the original key has an identity, the new key will inherit it, allowing you to track usage across both individual keys and the overall identity.
-
-**Required Permissions**
-
-Your credential must grant `write` on the original key:
-`unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/<key_id>#write`.
-A matching wildcard grant also satisfies this requirement. The same permission applies to recoverable keys.
-
-
-### Example Usage
-
-<!-- UsageSnippet language="typescript" operationID="keys.rerollKey" method="post" path="/v2/keys.rerollKey" -->
-```typescript
-import { Unkey } from "@unkey/api";
-
-const unkey = new Unkey({
-  rootKey: process.env["UNKEY_ROOT_KEY"] ?? "",
-});
-
-async function run() {
-  const result = await unkey.keys.rerollKey({
-    keyId: "key_2cGKbMxRyIzhCxo1Idjz8q",
-    expiration: 86400000,
-  });
-
-  console.log(result);
-}
-
-run();
-```
-
-### Standalone function
-
-The standalone function version of this method:
-
-```typescript
-import { UnkeyCore } from "@unkey/api/core.js";
-import { keysRerollKey } from "@unkey/api/funcs/keysRerollKey.js";
-
-// Use `UnkeyCore` for best tree-shaking performance.
-// You can create one instance of it to use across an application.
-const unkey = new UnkeyCore({
-  rootKey: process.env["UNKEY_ROOT_KEY"] ?? "",
-});
-
-async function run() {
-  const res = await keysRerollKey(unkey, {
-    keyId: "key_2cGKbMxRyIzhCxo1Idjz8q",
-    expiration: 86400000,
-  });
-  if (res.ok) {
-    const { value: result } = res;
-    console.log(result);
-  } else {
-    console.log("keysRerollKey failed:", res.error);
-  }
-}
-
-run();
-```
-
-### Parameters
-
-| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `request`                                                                                                                                                                      | [components.V2KeysRerollKeyRequestBody](../../models/components/v2keysrerollkeyrequestbody.md)                                                                                 | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
-| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
-| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
-| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
-
-### Response
-
-**Promise\<[components.V2KeysRerollKeyResponseBody](../../models/components/v2keysrerollkeyresponsebody.md)\>**
-
-### Errors
-
-| Error Type                          | Status Code                         | Content Type                        |
-| ----------------------------------- | ----------------------------------- | ----------------------------------- |
-| errors.BadRequestErrorResponse      | 400                                 | application/json                    |
-| errors.UnauthorizedErrorResponse    | 401                                 | application/json                    |
-| errors.ForbiddenErrorResponse       | 403                                 | application/json                    |
-| errors.NotFoundErrorResponse        | 404                                 | application/json                    |
-| errors.TooManyRequestsErrorResponse | 429                                 | application/problem+json            |
-| errors.InternalServerErrorResponse  | 500                                 | application/json                    |
-| errors.APIError                     | 4XX, 5XX                            | \*/\*                               |
-
 ## setPermissions
 
 Replace all permissions on a key with the specified set in a single atomic operation.
@@ -1823,3 +1710,97 @@ run();
 | errors.TooManyRequestsErrorResponse | 429                                 | application/problem+json            |
 | errors.InternalServerErrorResponse  | 500                                 | application/json                    |
 | errors.APIError                     | 4XX, 5XX                            | \*/\*                               |
+
+## rerollKey
+
+Create a new key that copies an existing key's name, metadata, identity, credits, rate limits, roles, permissions, expiration, and enabled state.
+
+The keyspace sets how the new key is generated and stored:
+- The new key uses the original key's prefix. If the original key has none, it uses the keyspace's default prefix, if any.
+- The random part of every key has a fixed length and about 256 bits of entropy.
+- Unkey always stores a hash of the key. If the keyspace enables recovery, Unkey also stores an encrypted value that allows recovering the key later.
+
+**Required Permissions**
+
+Your credential needs `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/<key_id>#write`.
+
+Without write permission, this endpoint returns 404 so the caller cannot tell whether the key exists. If your credential can read the key, it returns 403 and names the missing permission.
+
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="keys.rerollKey" method="post" path="/v3/keys.rerollKey" -->
+```typescript
+import { Unkey } from "@unkey/api";
+
+const unkey = new Unkey({
+  rootKey: process.env["UNKEY_ROOT_KEY"] ?? "",
+});
+
+async function run() {
+  const result = await unkey.keys.rerollKey({
+    keyId: "key_2cGKbMxRyIzhCxo1Idjz8q",
+    expiration: 86400000,
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnkeyCore } from "@unkey/api/core.js";
+import { keysRerollKey } from "@unkey/api/funcs/keysRerollKey.js";
+
+// Use `UnkeyCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unkey = new UnkeyCore({
+  rootKey: process.env["UNKEY_ROOT_KEY"] ?? "",
+});
+
+async function run() {
+  const res = await keysRerollKey(unkey, {
+    keyId: "key_2cGKbMxRyIzhCxo1Idjz8q",
+    expiration: 86400000,
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("keysRerollKey failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [components.V3KeysRerollKeyRequestBody](../../models/components/v3keysrerollkeyrequestbody.md)                                                                                 | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[components.V3KeysRerollKeyResponseBody](../../models/components/v3keysrerollkeyresponsebody.md)\>**
+
+### Errors
+
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| errors.BadRequestErrorResponse         | 400                                    | application/json                       |
+| errors.UnauthorizedErrorResponse       | 401                                    | application/json                       |
+| errors.ForbiddenErrorResponse          | 403                                    | application/json                       |
+| errors.NotFoundErrorResponse           | 404                                    | application/json                       |
+| errors.PreconditionFailedErrorResponse | 412                                    | application/json                       |
+| errors.TooManyRequestsErrorResponse    | 429                                    | application/problem+json               |
+| errors.InternalServerErrorResponse     | 500                                    | application/json                       |
+| errors.APIError                        | 4XX, 5XX                               | \*/\*                                  |

@@ -195,9 +195,9 @@ run();
 
 ## listClusterSizes
 
-List the cluster sizes and prices for an engine in an AWS region. Pass `size` as `cluster.size` to `databases.createDatabase` or `databases.createBranch`.
+List the cluster sizes and prices for an engine in an AWS region. Pass `size` as `cluster.size` to `databases.createDatabase` or `databases.createBranch`. A size with `development` set to `true` is for `databases.createBranch` only.
 
-`monthlyPrice` is PlanetScale's monthly list price in USD by cluster type, not a quote. A missing key means no published price. Development sizes have no `monthlyPrice` here, but a development branch can still cost money.
+`monthlyPrice` is PlanetScale's monthly list price in USD by cluster type, not a quote. A missing key means no published price for that cluster type. Development sizes have no `monthlyPrice` here, but a development branch can still cost money.
 
 Needs a connected PlanetScale account.
 
@@ -540,7 +540,9 @@ async function run() {
     cursor: "2",
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -567,7 +569,9 @@ async function run() {
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("integrationsPlanetscaleListOrganizationDatabases failed:", res.error);
   }
@@ -590,7 +594,9 @@ async function run() {
     organization: "acme",
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -616,7 +622,9 @@ async function run() {
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("integrationsPlanetscaleListOrganizationDatabases failed:", res.error);
   }
@@ -640,7 +648,9 @@ async function run() {
     cursor: "2",
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -667,7 +677,9 @@ async function run() {
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("integrationsPlanetscaleListOrganizationDatabases failed:", res.error);
   }
@@ -692,7 +704,9 @@ async function run() {
     cursor: "2",
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -720,7 +734,9 @@ async function run() {
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("integrationsPlanetscaleListOrganizationDatabases failed:", res.error);
   }
@@ -744,7 +760,9 @@ async function run() {
     cursor: "2",
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -771,7 +789,9 @@ async function run() {
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("integrationsPlanetscaleListOrganizationDatabases failed:", res.error);
   }
@@ -795,7 +815,9 @@ async function run() {
     cursor: "2",
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -822,7 +844,9 @@ async function run() {
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("integrationsPlanetscaleListOrganizationDatabases failed:", res.error);
   }
@@ -846,7 +870,9 @@ async function run() {
     cursor: "2",
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -873,7 +899,9 @@ async function run() {
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("integrationsPlanetscaleListOrganizationDatabases failed:", res.error);
   }
@@ -893,7 +921,7 @@ run();
 
 ### Response
 
-**Promise\<[components.V2IntegrationsPlanetscaleListOrganizationDatabasesResponseBody](../../models/components/v2integrationsplanetscalelistorganizationdatabasesresponsebody.md)\>**
+**Promise\<[operations.IntegrationsPlanetscaleListOrganizationDatabasesResponse](../../models/operations/integrationsplanetscalelistorganizationdatabasesresponse.md)\>**
 
 ### Errors
 
@@ -943,7 +971,9 @@ const unkey = new Unkey({
 async function run() {
   const result = await unkey.integrations.planetscale.listOrganizations({});
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -967,7 +997,9 @@ async function run() {
   const res = await integrationsPlanetscaleListOrganizations(unkey, {});
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("integrationsPlanetscaleListOrganizations failed:", res.error);
   }
@@ -990,7 +1022,9 @@ async function run() {
     cursor: "2",
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -1016,7 +1050,9 @@ async function run() {
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("integrationsPlanetscaleListOrganizations failed:", res.error);
   }
@@ -1039,7 +1075,9 @@ async function run() {
     cursor: "2",
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -1065,7 +1103,9 @@ async function run() {
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("integrationsPlanetscaleListOrganizations failed:", res.error);
   }
@@ -1089,7 +1129,9 @@ async function run() {
     cursor: "2",
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -1116,7 +1158,9 @@ async function run() {
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("integrationsPlanetscaleListOrganizations failed:", res.error);
   }
@@ -1139,7 +1183,9 @@ async function run() {
     cursor: "2",
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -1165,7 +1211,9 @@ async function run() {
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("integrationsPlanetscaleListOrganizations failed:", res.error);
   }
@@ -1188,7 +1236,9 @@ async function run() {
     cursor: "2",
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -1214,7 +1264,9 @@ async function run() {
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("integrationsPlanetscaleListOrganizations failed:", res.error);
   }
@@ -1237,7 +1289,9 @@ async function run() {
     cursor: "2",
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -1263,7 +1317,9 @@ async function run() {
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("integrationsPlanetscaleListOrganizations failed:", res.error);
   }
@@ -1283,7 +1339,7 @@ run();
 
 ### Response
 
-**Promise\<[components.V2IntegrationsPlanetscaleListOrganizationsResponseBody](../../models/components/v2integrationsplanetscalelistorganizationsresponsebody.md)\>**
+**Promise\<[operations.IntegrationsPlanetscaleListOrganizationsResponse](../../models/operations/integrationsplanetscalelistorganizationsresponse.md)\>**
 
 ### Errors
 

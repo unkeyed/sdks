@@ -25,9 +25,9 @@ export type V2ConnectionsListConnectionsRequestBody = {
    */
   resourceId?: string | undefined;
   /**
-   * The type of the resource that an environment connects to.
+   * The type of the resource that an environment connects to. `app` is another app in the same project, reached over private networking.
    */
-  resourceType: ConnectionResourceType;
+  resourceType?: ConnectionResourceType | undefined;
   /**
    * Identifies a resource by either its unique ID or its slug.
    *
@@ -62,7 +62,7 @@ export type V2ConnectionsListConnectionsRequestBody = {
 export type V2ConnectionsListConnectionsRequestBody$Outbound = {
   project: string;
   resourceId?: string | undefined;
-  resourceType: string;
+  resourceType?: string | undefined;
   app?: string | undefined;
   environment?: string | undefined;
   limit: number;
@@ -78,7 +78,7 @@ export const V2ConnectionsListConnectionsRequestBody$outboundSchema: z.ZodType<
   z.object({
     project: z.string(),
     resourceId: z.string().optional(),
-    resourceType: ConnectionResourceType$outboundSchema,
+    resourceType: ConnectionResourceType$outboundSchema.optional(),
     app: z.string().optional(),
     environment: z.string().optional(),
     limit: z.number().int().default(100),
