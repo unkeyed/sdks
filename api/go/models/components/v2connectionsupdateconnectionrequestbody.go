@@ -5,8 +5,8 @@ package components
 type V2ConnectionsUpdateConnectionRequestBody struct {
 	// The id of the connection, from `connections.listConnections` or `connections.createConnection`.
 	ConnectionID string `json:"connectionId"`
-	// The config of a connection. It has one member, named after the type of the resource.
-	Config ConnectionConfig `json:"config"`
+	// The config of a connection. It has exactly one member, named after the type of the resource.
+	Config ConnectionConfigUnion `json:"config"`
 }
 
 func (v *V2ConnectionsUpdateConnectionRequestBody) GetConnectionID() string {
@@ -16,9 +16,9 @@ func (v *V2ConnectionsUpdateConnectionRequestBody) GetConnectionID() string {
 	return v.ConnectionID
 }
 
-func (v *V2ConnectionsUpdateConnectionRequestBody) GetConfig() ConnectionConfig {
+func (v *V2ConnectionsUpdateConnectionRequestBody) GetConfig() ConnectionConfigUnion {
 	if v == nil {
-		return ConnectionConfig{}
+		return ConnectionConfigUnion{}
 	}
 	return v.Config
 }

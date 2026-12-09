@@ -1,6 +1,6 @@
 # ConnectionResourceType
 
-The type of the resource that an environment connects to.
+The type of the resource that an environment connects to. `app` is another app in the same project, reached over private networking.
 
 ## Example Usage
 
@@ -18,3 +18,4 @@ value := components.ConnectionResourceTypePlanetscaleDatabase
 | Name                                        | Value                                       |
 | ------------------------------------------- | ------------------------------------------- |
 | `ConnectionResourceTypePlanetscaleDatabase` | planetscale_database                        |
+| `ConnectionResourceTypeApp`                 | app                                         |

@@ -1,0 +1,9 @@
+# ConnectionConfig2
+
+
+## Fields
+
+| Field                                                                                                             | Type                                                                                                              | Required                                                                                                          | Description                                                                                                       |
+| ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `PlanetscaleDatabase`                                                                                             | [*components.PlanetscaleDatabaseConnectionConfig](../../models/components/planetscaledatabaseconnectionconfig.md) | :heavy_minus_sign:                                                                                                | How an environment connects to a PlanetScale database.                                                            |
+| `App`                                                                                                             | [components.AppConnectionConfig](../../models/components/appconnectionconfig.md)                                  | :heavy_check_mark:                                                                                                | How an environment connects to another app of the project over private networking.                                |

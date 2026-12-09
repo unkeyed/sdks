@@ -12,6 +12,8 @@ type DatabasesListBranchesResponse struct {
 	// The branches of the database.
 	//
 	V2DatabasesListBranchesResponseBody *components.V2DatabasesListBranchesResponseBody
+
+	Next func() (*DatabasesListBranchesResponse, error)
 }
 
 func (d DatabasesListBranchesResponse) MarshalJSON() ([]byte, error) {

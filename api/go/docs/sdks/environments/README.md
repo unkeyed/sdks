@@ -836,6 +836,7 @@ func main() {
         }),
         ShutdownSignal: components.EnvironmentShutdownSignalSigterm.ToPointer(),
         UpstreamProtocol: components.EnvironmentUpstreamProtocolHttp1.ToPointer(),
+        IngressMode: components.EnvironmentIngressModePublic.ToPointer(),
         OpenapiSpecPath: optionalnullable.From(unkey.Pointer("/openapi.yaml")),
         Regions: []components.EnvironmentRegion{
             components.EnvironmentRegion{
@@ -899,6 +900,71 @@ func main() {
         }),
         ShutdownSignal: components.EnvironmentShutdownSignalSigterm.ToPointer(),
         UpstreamProtocol: components.EnvironmentUpstreamProtocolHttp1.ToPointer(),
+        IngressMode: components.EnvironmentIngressModePublic.ToPointer(),
+        OpenapiSpecPath: optionalnullable.From(unkey.Pointer("/openapi.yaml")),
+        Regions: []components.EnvironmentRegion{
+            components.EnvironmentRegion{
+                Name: "us-east-1",
+                Replicas: components.Replicas{
+                    Min: 1,
+                    Max: 3,
+                },
+            },
+        },
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.V2EnvironmentsUpdateSettingsResponseBody != nil {
+        // handle response
+    }
+}
+```
+### Example Usage: privateIngress
+
+<!-- UsageSnippet language="go" operationID="environments.updateSettings" method="post" path="/v2/environments.updateSettings" example="privateIngress" -->
+```go
+package main
+
+import(
+	"context"
+	"os"
+	unkey "github.com/unkeyed/sdks/api/go/v4"
+	"github.com/unkeyed/sdks/api/go/v4/optionalnullable"
+	"github.com/unkeyed/sdks/api/go/v4/models/components"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unkey.New(
+        unkey.WithSecurity(os.Getenv("UNKEY_ROOT_KEY")),
+    )
+
+    res, err := s.Environments.UpdateSettings(ctx, components.V2EnvironmentsUpdateSettingsRequestBody{
+        Project: "proj_1234abcd",
+        App: "proj_1234abcd",
+        Environment: "proj_1234abcd",
+        Dockerfile: optionalnullable.From(unkey.Pointer("./Dockerfile")),
+        RootDirectory: unkey.Pointer("."),
+        BuildCommand: optionalnullable.From(unkey.Pointer("pnpm --filter api build")),
+        AutoDeploy: unkey.Pointer(true),
+        Port: unkey.Pointer[int64](8080),
+        VCpus: unkey.Pointer[float64](1.0),
+        MemoryMib: unkey.Pointer[int64](512),
+        StorageMib: unkey.Pointer[int64](1024),
+        Healthcheck: optionalnullable.From(&components.EnvironmentHealthcheck{
+            Method: components.EnvironmentHealthcheckMethodGet,
+            Path: "/healthz",
+            IntervalSeconds: unkey.Pointer[int64](10),
+            TimeoutSeconds: unkey.Pointer[int64](2),
+            FailureThreshold: unkey.Pointer[int64](3),
+            InitialDelaySeconds: unkey.Pointer[int64](5),
+        }),
+        ShutdownSignal: components.EnvironmentShutdownSignalSigterm.ToPointer(),
+        UpstreamProtocol: components.EnvironmentUpstreamProtocolHttp1.ToPointer(),
+        IngressMode: components.EnvironmentIngressModePublic.ToPointer(),
         OpenapiSpecPath: optionalnullable.From(unkey.Pointer("/openapi.yaml")),
         Regions: []components.EnvironmentRegion{
             components.EnvironmentRegion{
@@ -1041,6 +1107,7 @@ func main() {
         }),
         ShutdownSignal: components.EnvironmentShutdownSignalSigterm.ToPointer(),
         UpstreamProtocol: components.EnvironmentUpstreamProtocolHttp1.ToPointer(),
+        IngressMode: components.EnvironmentIngressModePublic.ToPointer(),
         OpenapiSpecPath: optionalnullable.From(unkey.Pointer("/openapi.yaml")),
         Regions: []components.EnvironmentRegion{
             components.EnvironmentRegion{
@@ -1075,12 +1142,13 @@ func main() {
 
 ### Errors
 
-| Error Type                             | Status Code                            | Content Type                           |
-| -------------------------------------- | -------------------------------------- | -------------------------------------- |
-| apierrors.BadRequestErrorResponse      | 400                                    | application/json                       |
-| apierrors.UnauthorizedErrorResponse    | 401                                    | application/json                       |
-| apierrors.ForbiddenErrorResponse       | 403                                    | application/json                       |
-| apierrors.NotFoundErrorResponse        | 404                                    | application/json                       |
-| apierrors.TooManyRequestsErrorResponse | 429                                    | application/problem+json               |
-| apierrors.InternalServerErrorResponse  | 500                                    | application/json                       |
-| apierrors.APIError                     | 4XX, 5XX                               | \*/\*                                  |
+| Error Type                                | Status Code                               | Content Type                              |
+| ----------------------------------------- | ----------------------------------------- | ----------------------------------------- |
+| apierrors.BadRequestErrorResponse         | 400                                       | application/json                          |
+| apierrors.UnauthorizedErrorResponse       | 401                                       | application/json                          |
+| apierrors.ForbiddenErrorResponse          | 403                                       | application/json                          |
+| apierrors.NotFoundErrorResponse           | 404                                       | application/json                          |
+| apierrors.PreconditionFailedErrorResponse | 412                                       | application/json                          |
+| apierrors.TooManyRequestsErrorResponse    | 429                                       | application/problem+json                  |
+| apierrors.InternalServerErrorResponse     | 500                                       | application/json                          |
+| apierrors.APIError                        | 4XX, 5XX                                  | \*/\*                                     |

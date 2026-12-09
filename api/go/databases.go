@@ -6,6 +6,7 @@ import (
 	"bytes"
 	"context"
 	"fmt"
+	"github.com/spyzhov/ajson"
 	"github.com/unkeyed/sdks/api/go/v4/internal/config"
 	"github.com/unkeyed/sdks/api/go/v4/internal/hooks"
 	"github.com/unkeyed/sdks/api/go/v4/internal/utils"
@@ -15,6 +16,8 @@ import (
 	"github.com/unkeyed/sdks/api/go/v4/retry"
 	"net/http"
 	"net/url"
+	"strconv"
+	"strings"
 )
 
 // Databases - Database operations
@@ -563,9 +566,9 @@ func (s *Databases) CreateBranch(ctx context.Context, request components.V2Datab
 					InitialInterval: 50,
 					MaxInterval:     1000,
 					Exponent:        1.5,
-					MaxElapsedTime:  10000,
+					MaxElapsedTime:  -1,
 				},
-				RetryConnectionErrors: true,
+				RetryConnectionErrors: false,
 			}
 		}
 	}
@@ -575,7 +578,7 @@ func (s *Databases) CreateBranch(ctx context.Context, request components.V2Datab
 		httpRes, err = utils.Retry(ctx, utils.Retries{
 			Config: retryConfig,
 			StatusCodes: []string{
-				"5XX",
+				"429",
 			},
 		}, func() (*http.Response, error) {
 			if req.Body != nil && req.Body != http.NoBody && req.GetBody != nil {
@@ -1776,6 +1779,7 @@ func (s *Databases) ListBranches(ctx context.Context, request components.V2Datab
 	if timeout == nil {
 		timeout = s.sdkConfiguration.Timeout
 	}
+	paginationCtx := ctx
 
 	if timeout != nil {
 		var cancel context.CancelFunc
@@ -1903,6 +1907,50 @@ func (s *Databases) ListBranches(ctx context.Context, request components.V2Datab
 			Request:  req,
 			Response: httpRes,
 		},
+	}
+	res.Next = func() (*operations.DatabasesListBranchesResponse, error) {
+		rawBody, err := utils.ConsumeRawBody(httpRes)
+		if err != nil {
+			return nil, err
+		}
+
+		b, err := ajson.Unmarshal(rawBody)
+		if err != nil {
+			return nil, err
+		}
+		nC, err := ajson.Eval(b, "$.pagination.cursor")
+		if err != nil {
+			return nil, err
+		}
+		var nCVal string
+
+		if nC.IsNumeric() {
+			numVal, err := nC.GetNumeric()
+			if err != nil {
+				return nil, err
+			}
+			// GetNumeric returns as float64 so convert to the appropriate type.
+			nCVal = strconv.FormatFloat(numVal, 'f', 0, 64)
+		} else {
+			val, err := nC.Value()
+			if err != nil {
+				return nil, err
+			}
+			if val == nil {
+				return nil, nil
+			}
+			nCVal = val.(string)
+			if strings.TrimSpace(nCVal) == "" {
+				return nil, nil
+			}
+		}
+		request.Cursor = &nCVal
+
+		return s.ListBranches(
+			paginationCtx,
+			request,
+			opts...,
+		)
 	}
 
 	switch {
@@ -2184,6 +2232,7 @@ func (s *Databases) ListDatabases(ctx context.Context, request components.V2Data
 	if timeout == nil {
 		timeout = s.sdkConfiguration.Timeout
 	}
+	paginationCtx := ctx
 
 	if timeout != nil {
 		var cancel context.CancelFunc
@@ -2311,6 +2360,50 @@ func (s *Databases) ListDatabases(ctx context.Context, request components.V2Data
 			Request:  req,
 			Response: httpRes,
 		},
+	}
+	res.Next = func() (*operations.DatabasesListDatabasesResponse, error) {
+		rawBody, err := utils.ConsumeRawBody(httpRes)
+		if err != nil {
+			return nil, err
+		}
+
+		b, err := ajson.Unmarshal(rawBody)
+		if err != nil {
+			return nil, err
+		}
+		nC, err := ajson.Eval(b, "$.pagination.cursor")
+		if err != nil {
+			return nil, err
+		}
+		var nCVal string
+
+		if nC.IsNumeric() {
+			numVal, err := nC.GetNumeric()
+			if err != nil {
+				return nil, err
+			}
+			// GetNumeric returns as float64 so convert to the appropriate type.
+			nCVal = strconv.FormatFloat(numVal, 'f', 0, 64)
+		} else {
+			val, err := nC.Value()
+			if err != nil {
+				return nil, err
+			}
+			if val == nil {
+				return nil, nil
+			}
+			nCVal = val.(string)
+			if strings.TrimSpace(nCVal) == "" {
+				return nil, nil
+			}
+		}
+		request.Cursor = &nCVal
+
+		return s.ListDatabases(
+			paginationCtx,
+			request,
+			opts...,
+		)
 	}
 
 	switch {

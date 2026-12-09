@@ -12,6 +12,8 @@ type IntegrationsPlanetscaleListOrganizationsResponse struct {
 	// One page of the organizations that the PlanetScale account can see.
 	//
 	V2IntegrationsPlanetscaleListOrganizationsResponseBody *components.V2IntegrationsPlanetscaleListOrganizationsResponseBody
+
+	Next func() (*IntegrationsPlanetscaleListOrganizationsResponse, error)
 }
 
 func (i IntegrationsPlanetscaleListOrganizationsResponse) MarshalJSON() ([]byte, error) {

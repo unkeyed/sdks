@@ -11,7 +11,7 @@ type V2ConnectionsCreateConnectionRequestBody struct {
 	// Accepts a prefixed ID (such as 'proj_' or 'app_') or a slug.
 	//
 	ResourceID string `json:"resourceId"`
-	// The type of the resource that an environment connects to.
+	// The type of the resource that an environment connects to. `app` is another app in the same project, reached over private networking.
 	ResourceType ConnectionResourceType `json:"resourceType"`
 	// Identifies a resource by either its unique ID or its slug.
 	// Accepts a prefixed ID (such as 'proj_' or 'app_') or a slug.
@@ -21,8 +21,8 @@ type V2ConnectionsCreateConnectionRequestBody struct {
 	// Accepts a prefixed ID (such as 'proj_' or 'app_') or a slug.
 	//
 	Environment string `json:"environment"`
-	// The config of a connection. It has one member, named after the type of the resource.
-	Config ConnectionConfig `json:"config"`
+	// The config of a connection. It has exactly one member, named after the type of the resource.
+	Config ConnectionConfigUnion `json:"config"`
 }
 
 func (v *V2ConnectionsCreateConnectionRequestBody) GetProject() string {
@@ -60,9 +60,9 @@ func (v *V2ConnectionsCreateConnectionRequestBody) GetEnvironment() string {
 	return v.Environment
 }
 
-func (v *V2ConnectionsCreateConnectionRequestBody) GetConfig() ConnectionConfig {
+func (v *V2ConnectionsCreateConnectionRequestBody) GetConfig() ConnectionConfigUnion {
 	if v == nil {
-		return ConnectionConfig{}
+		return ConnectionConfigUnion{}
 	}
 	return v.Config
 }

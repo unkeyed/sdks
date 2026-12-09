@@ -2,6 +2,10 @@
 
 package components
 
+import (
+	"github.com/unkeyed/sdks/api/go/v4/internal/utils"
+)
+
 // PlanetscaleConnectionEnvVars - The names of the environment variables that each deployment of the environment gets. Each one has a connection URL. Leave out an optional member and deployments do not get that URL.
 type PlanetscaleConnectionEnvVars struct {
 	// The variable with the read-write URL. On Postgres it goes through PgBouncer.
@@ -10,6 +14,17 @@ type PlanetscaleConnectionEnvVars struct {
 	UnpooledURL *string `json:"unpooledUrl,omitzero"`
 	// The variable with the read-only URL that reads from the replicas. The branch must have replicas.
 	ReplicaURL *string `json:"replicaUrl,omitzero"`
+}
+
+func (p PlanetscaleConnectionEnvVars) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PlanetscaleConnectionEnvVars) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, []string{"url"}); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (p *PlanetscaleConnectionEnvVars) GetURL() string {

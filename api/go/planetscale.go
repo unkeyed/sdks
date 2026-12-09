@@ -6,6 +6,7 @@ import (
 	"bytes"
 	"context"
 	"fmt"
+	"github.com/spyzhov/ajson"
 	"github.com/unkeyed/sdks/api/go/v4/internal/config"
 	"github.com/unkeyed/sdks/api/go/v4/internal/hooks"
 	"github.com/unkeyed/sdks/api/go/v4/internal/utils"
@@ -15,6 +16,8 @@ import (
 	"github.com/unkeyed/sdks/api/go/v4/retry"
 	"net/http"
 	"net/url"
+	"strconv"
+	"strings"
 )
 
 type Planetscale struct {
@@ -744,9 +747,9 @@ func (s *Planetscale) DisconnectAccount(ctx context.Context, opts ...operations.
 }
 
 // ListClusterSizes - List the cluster sizes of a PlanetScale region
-// List the cluster sizes and prices for an engine in an AWS region. Pass `size` as `cluster.size` to `databases.createDatabase` or `databases.createBranch`.
+// List the cluster sizes and prices for an engine in an AWS region. Pass `size` as `cluster.size` to `databases.createDatabase` or `databases.createBranch`. A size with `development` set to `true` is for `databases.createBranch` only.
 //
-// `monthlyPrice` is PlanetScale's monthly list price in USD by cluster type, not a quote. A missing key means no published price. Development sizes have no `monthlyPrice` here, but a development branch can still cost money.
+// `monthlyPrice` is PlanetScale's monthly list price in USD by cluster type, not a quote. A missing key means no published price for that cluster type. Development sizes have no `monthlyPrice` here, but a development branch can still cost money.
 //
 // Needs a connected PlanetScale account.
 //
@@ -1206,6 +1209,7 @@ func (s *Planetscale) ListOrganizationDatabases(ctx context.Context, request com
 	if timeout == nil {
 		timeout = s.sdkConfiguration.Timeout
 	}
+	paginationCtx := ctx
 
 	if timeout != nil {
 		var cancel context.CancelFunc
@@ -1333,6 +1337,50 @@ func (s *Planetscale) ListOrganizationDatabases(ctx context.Context, request com
 			Request:  req,
 			Response: httpRes,
 		},
+	}
+	res.Next = func() (*operations.IntegrationsPlanetscaleListOrganizationDatabasesResponse, error) {
+		rawBody, err := utils.ConsumeRawBody(httpRes)
+		if err != nil {
+			return nil, err
+		}
+
+		b, err := ajson.Unmarshal(rawBody)
+		if err != nil {
+			return nil, err
+		}
+		nC, err := ajson.Eval(b, "$.pagination.cursor")
+		if err != nil {
+			return nil, err
+		}
+		var nCVal string
+
+		if nC.IsNumeric() {
+			numVal, err := nC.GetNumeric()
+			if err != nil {
+				return nil, err
+			}
+			// GetNumeric returns as float64 so convert to the appropriate type.
+			nCVal = strconv.FormatFloat(numVal, 'f', 0, 64)
+		} else {
+			val, err := nC.Value()
+			if err != nil {
+				return nil, err
+			}
+			if val == nil {
+				return nil, nil
+			}
+			nCVal = val.(string)
+			if strings.TrimSpace(nCVal) == "" {
+				return nil, nil
+			}
+		}
+		request.Cursor = &nCVal
+
+		return s.ListOrganizationDatabases(
+			paginationCtx,
+			request,
+			opts...,
+		)
 	}
 
 	switch {
@@ -1611,6 +1659,7 @@ func (s *Planetscale) ListOrganizations(ctx context.Context, request components.
 	if timeout == nil {
 		timeout = s.sdkConfiguration.Timeout
 	}
+	paginationCtx := ctx
 
 	if timeout != nil {
 		var cancel context.CancelFunc
@@ -1738,6 +1787,50 @@ func (s *Planetscale) ListOrganizations(ctx context.Context, request components.
 			Request:  req,
 			Response: httpRes,
 		},
+	}
+	res.Next = func() (*operations.IntegrationsPlanetscaleListOrganizationsResponse, error) {
+		rawBody, err := utils.ConsumeRawBody(httpRes)
+		if err != nil {
+			return nil, err
+		}
+
+		b, err := ajson.Unmarshal(rawBody)
+		if err != nil {
+			return nil, err
+		}
+		nC, err := ajson.Eval(b, "$.pagination.cursor")
+		if err != nil {
+			return nil, err
+		}
+		var nCVal string
+
+		if nC.IsNumeric() {
+			numVal, err := nC.GetNumeric()
+			if err != nil {
+				return nil, err
+			}
+			// GetNumeric returns as float64 so convert to the appropriate type.
+			nCVal = strconv.FormatFloat(numVal, 'f', 0, 64)
+		} else {
+			val, err := nC.Value()
+			if err != nil {
+				return nil, err
+			}
+			if val == nil {
+				return nil, nil
+			}
+			nCVal = val.(string)
+			if strings.TrimSpace(nCVal) == "" {
+				return nil, nil
+			}
+		}
+		request.Cursor = &nCVal
+
+		return s.ListOrganizations(
+			paginationCtx,
+			request,
+			opts...,
+		)
 	}
 
 	switch {

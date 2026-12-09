@@ -161,9 +161,9 @@ func main() {
 
 ## ListClusterSizes
 
-List the cluster sizes and prices for an engine in an AWS region. Pass `size` as `cluster.size` to `databases.createDatabase` or `databases.createBranch`.
+List the cluster sizes and prices for an engine in an AWS region. Pass `size` as `cluster.size` to `databases.createDatabase` or `databases.createBranch`. A size with `development` set to `true` is for `databases.createBranch` only.
 
-`monthlyPrice` is PlanetScale's monthly list price in USD by cluster type, not a quote. A missing key means no published price. Development sizes have no `monthlyPrice` here, but a development branch can still cost money.
+`monthlyPrice` is PlanetScale's monthly list price in USD by cluster type, not a quote. A missing key means no published price for that cluster type. Development sizes have no `monthlyPrice` here, but a development branch can still cost money.
 
 Needs a connected PlanetScale account.
 
@@ -423,7 +423,19 @@ func main() {
         log.Fatal(err)
     }
     if res.V2IntegrationsPlanetscaleListOrganizationDatabasesResponseBody != nil {
-        // handle response
+        for {
+            // handle items
+
+            res, err = res.Next()
+
+            if err != nil {
+                // handle error
+            }
+
+            if res == nil {
+                break
+            }
+        }
     }
 }
 ```
@@ -455,7 +467,19 @@ func main() {
         log.Fatal(err)
     }
     if res.V2IntegrationsPlanetscaleListOrganizationDatabasesResponseBody != nil {
-        // handle response
+        for {
+            // handle items
+
+            res, err = res.Next()
+
+            if err != nil {
+                // handle error
+            }
+
+            if res == nil {
+                break
+            }
+        }
     }
 }
 ```
@@ -488,7 +512,19 @@ func main() {
         log.Fatal(err)
     }
     if res.V2IntegrationsPlanetscaleListOrganizationDatabasesResponseBody != nil {
-        // handle response
+        for {
+            // handle items
+
+            res, err = res.Next()
+
+            if err != nil {
+                // handle error
+            }
+
+            if res == nil {
+                break
+            }
+        }
     }
 }
 ```
@@ -522,7 +558,19 @@ func main() {
         log.Fatal(err)
     }
     if res.V2IntegrationsPlanetscaleListOrganizationDatabasesResponseBody != nil {
-        // handle response
+        for {
+            // handle items
+
+            res, err = res.Next()
+
+            if err != nil {
+                // handle error
+            }
+
+            if res == nil {
+                break
+            }
+        }
     }
 }
 ```
@@ -555,7 +603,19 @@ func main() {
         log.Fatal(err)
     }
     if res.V2IntegrationsPlanetscaleListOrganizationDatabasesResponseBody != nil {
-        // handle response
+        for {
+            // handle items
+
+            res, err = res.Next()
+
+            if err != nil {
+                // handle error
+            }
+
+            if res == nil {
+                break
+            }
+        }
     }
 }
 ```
@@ -588,7 +648,19 @@ func main() {
         log.Fatal(err)
     }
     if res.V2IntegrationsPlanetscaleListOrganizationDatabasesResponseBody != nil {
-        // handle response
+        for {
+            // handle items
+
+            res, err = res.Next()
+
+            if err != nil {
+                // handle error
+            }
+
+            if res == nil {
+                break
+            }
+        }
     }
 }
 ```
@@ -621,7 +693,19 @@ func main() {
         log.Fatal(err)
     }
     if res.V2IntegrationsPlanetscaleListOrganizationDatabasesResponseBody != nil {
-        // handle response
+        for {
+            // handle items
+
+            res, err = res.Next()
+
+            if err != nil {
+                // handle error
+            }
+
+            if res == nil {
+                break
+            }
+        }
     }
 }
 ```
@@ -699,7 +783,19 @@ func main() {
         log.Fatal(err)
     }
     if res.V2IntegrationsPlanetscaleListOrganizationsResponseBody != nil {
-        // handle response
+        for {
+            // handle items
+
+            res, err = res.Next()
+
+            if err != nil {
+                // handle error
+            }
+
+            if res == nil {
+                break
+            }
+        }
     }
 }
 ```
@@ -731,7 +827,19 @@ func main() {
         log.Fatal(err)
     }
     if res.V2IntegrationsPlanetscaleListOrganizationsResponseBody != nil {
-        // handle response
+        for {
+            // handle items
+
+            res, err = res.Next()
+
+            if err != nil {
+                // handle error
+            }
+
+            if res == nil {
+                break
+            }
+        }
     }
 }
 ```
@@ -763,7 +871,19 @@ func main() {
         log.Fatal(err)
     }
     if res.V2IntegrationsPlanetscaleListOrganizationsResponseBody != nil {
-        // handle response
+        for {
+            // handle items
+
+            res, err = res.Next()
+
+            if err != nil {
+                // handle error
+            }
+
+            if res == nil {
+                break
+            }
+        }
     }
 }
 ```
@@ -796,7 +916,19 @@ func main() {
         log.Fatal(err)
     }
     if res.V2IntegrationsPlanetscaleListOrganizationsResponseBody != nil {
-        // handle response
+        for {
+            // handle items
+
+            res, err = res.Next()
+
+            if err != nil {
+                // handle error
+            }
+
+            if res == nil {
+                break
+            }
+        }
     }
 }
 ```
@@ -828,7 +960,19 @@ func main() {
         log.Fatal(err)
     }
     if res.V2IntegrationsPlanetscaleListOrganizationsResponseBody != nil {
-        // handle response
+        for {
+            // handle items
+
+            res, err = res.Next()
+
+            if err != nil {
+                // handle error
+            }
+
+            if res == nil {
+                break
+            }
+        }
     }
 }
 ```
@@ -860,7 +1004,19 @@ func main() {
         log.Fatal(err)
     }
     if res.V2IntegrationsPlanetscaleListOrganizationsResponseBody != nil {
-        // handle response
+        for {
+            // handle items
+
+            res, err = res.Next()
+
+            if err != nil {
+                // handle error
+            }
+
+            if res == nil {
+                break
+            }
+        }
     }
 }
 ```
@@ -892,7 +1048,19 @@ func main() {
         log.Fatal(err)
     }
     if res.V2IntegrationsPlanetscaleListOrganizationsResponseBody != nil {
-        // handle response
+        for {
+            // handle items
+
+            res, err = res.Next()
+
+            if err != nil {
+                // handle error
+            }
+
+            if res == nil {
+                break
+            }
+        }
     }
 }
 ```

@@ -367,13 +367,13 @@ func main() {
 * [MigrateKeys](docs/sdks/keys/README.md#migratekeys) - Migrate API key(s)
 * [RemovePermissions](docs/sdks/keys/README.md#removepermissions) - Remove key permissions
 * [RemoveRoles](docs/sdks/keys/README.md#removeroles) - Remove key roles
-* [RerollKey](docs/sdks/keys/README.md#rerollkey) - Reroll Key
 * [SetPermissions](docs/sdks/keys/README.md#setpermissions) - Set key permissions
 * [SetRoles](docs/sdks/keys/README.md#setroles) - Set key roles
 * [UpdateCredits](docs/sdks/keys/README.md#updatecredits) - Update key credits
 * [UpdateKey](docs/sdks/keys/README.md#updatekey) - Update key settings
 * [VerifyKey](docs/sdks/keys/README.md#verifykey) - Verify API key
 * [Whoami](docs/sdks/keys/README.md#whoami) - Get API key by hash
+* [RerollKey](docs/sdks/keys/README.md#rerollkey) - Reroll API key
 
 ### [Logs](docs/sdks/logs/README.md)
 
