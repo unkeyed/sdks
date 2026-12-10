@@ -11,6 +11,7 @@ Customer Portal session management
 * [CreatePortal](#createportal) - Create portal
 * [CreateSession](#createsession) - Create portal session
 * [DeleteDomain](#deletedomain) - Delete portal domain
+* [DeleteKey](#deletekey) - Delete portal key
 * [DeletePortal](#deleteportal) - Delete portal
 * [ExchangeCode](#exchangecode) - Exchange portal code
 * [GetDomain](#getdomain) - Get portal domain
@@ -301,6 +302,8 @@ every keyspace the portal resolves to:
   including when the keyspace stores encrypted keys.
 - `keys:create` requires `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/*#write`,
   the same permission creating a key with `keys.createKey` requires.
+- `keys:delete` requires `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/*#delete`,
+  the same permission deleting a key with `keys.deleteKey` requires.
 - `analytics:read` requires `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/logs#read`.
 
 Broader URN grants that cover these resources and actions are also accepted.
@@ -475,6 +478,75 @@ func main() {
 | apierrors.ForbiddenErrorResponse       | 403                                    | application/json                       |
 | apierrors.NotFoundErrorResponse        | 404                                    | application/json                       |
 | apierrors.TooManyRequestsErrorResponse | 429                                    | application/json                       |
+| apierrors.InternalServerErrorResponse  | 500                                    | application/json                       |
+| apierrors.APIError                     | 4XX, 5XX                               | \*/\*                                  |
+
+## DeleteKey
+
+Delete an API key owned by the authenticated portal session's end user.
+The key stops verifying immediately.
+
+This is the portal-scoped variant of `keys.deleteKey`. It authenticates only
+with a portal session cookie, always soft deletes, and may only delete keys
+owned by the session's external identity; any other key returns 404.
+
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="portal.deleteKey" method="post" path="/v2/portal.deleteKey" -->
+```go
+package main
+
+import(
+	"context"
+	unkey "github.com/unkeyed/sdks/api/go/v4"
+	"github.com/unkeyed/sdks/api/go/v4/models/components"
+	"os"
+	"github.com/unkeyed/sdks/api/go/v4/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unkey.New()
+
+    res, err := s.Portal.DeleteKey(ctx, components.V2PortalDeleteKeyRequestBody{
+        KeyID: "key_2cGKbMxRyIzhCxo1Idjz8q",
+    }, operations.PortalDeleteKeySecurity{
+        PortalSession: os.Getenv("UNKEY_PORTAL_SESSION"),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.V2KeysDeleteKeyResponseBody != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                          | Type                                                                                               | Required                                                                                           | Description                                                                                        |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                              | [context.Context](https://pkg.go.dev/context#Context)                                              | :heavy_check_mark:                                                                                 | The context to use for the request.                                                                |
+| `request`                                                                                          | [components.V2PortalDeleteKeyRequestBody](../../models/components/v2portaldeletekeyrequestbody.md) | :heavy_check_mark:                                                                                 | The request object to use for the request.                                                         |
+| `security`                                                                                         | [operations.PortalDeleteKeySecurity](../../models/operations/portaldeletekeysecurity.md)           | :heavy_check_mark:                                                                                 | The security requirements to use for the request.                                                  |
+| `opts`                                                                                             | [][operations.Option](../../models/operations/option.md)                                           | :heavy_minus_sign:                                                                                 | The options for this request.                                                                      |
+
+### Response
+
+**[*operations.PortalDeleteKeyResponse](../../models/operations/portaldeletekeyresponse.md), error**
+
+### Errors
+
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| apierrors.BadRequestErrorResponse      | 400                                    | application/json                       |
+| apierrors.UnauthorizedErrorResponse    | 401                                    | application/json                       |
+| apierrors.ForbiddenErrorResponse       | 403                                    | application/json                       |
+| apierrors.NotFoundErrorResponse        | 404                                    | application/json                       |
+| apierrors.TooManyRequestsErrorResponse | 429                                    | application/problem+json               |
 | apierrors.InternalServerErrorResponse  | 500                                    | application/json                       |
 | apierrors.APIError                     | 4XX, 5XX                               | \*/\*                                  |
 

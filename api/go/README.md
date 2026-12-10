@@ -401,6 +401,7 @@ func main() {
 * [CreatePortal](docs/sdks/portal/README.md#createportal) - Create portal
 * [CreateSession](docs/sdks/portal/README.md#createsession) - Create portal session
 * [DeleteDomain](docs/sdks/portal/README.md#deletedomain) - Delete portal domain
+* [DeleteKey](docs/sdks/portal/README.md#deletekey) - Delete portal key
 * [DeletePortal](docs/sdks/portal/README.md#deleteportal) - Delete portal
 * [ExchangeCode](docs/sdks/portal/README.md#exchangecode) - Exchange portal code
 * [GetDomain](docs/sdks/portal/README.md#getdomain) - Get portal domain

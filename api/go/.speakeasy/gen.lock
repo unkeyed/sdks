@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 1e71104d-54d7-4d66-ad20-a43a13855261
 management:
-  docChecksum: 85a0938517c3d894bdd8832b315cbfde
+  docChecksum: 781d45d4c06f4c209853f51efd9eaebd
   docVersion: 2.0.0
   speakeasyVersion: 1.814.2
   generationVersion: 2.970.2
-  releaseVersion: 4.0.2
-  configChecksum: daf2fff60a36211e86b80302070707a9
+  releaseVersion: 4.0.3
+  configChecksum: fcca798676e95c0a043420356ca6abec
   repoURL: https://github.com/unkeyed/sdks.git
   repoSubDirectory: api/go
   installationURL: https://github.com/unkeyed/sdks
 persistentEdits:
-  generation_id: 866a37de-c96b-4bcd-b2ab-abb508561856
-  pristine_commit_hash: a99af8b3e133780158242cd9df424c207c73a05a
-  pristine_tree_hash: c56c273283e2a34523dcf4e34f2ac572e6c8078b
+  generation_id: 22548139-accf-480f-a890-5be3a4390397
+  pristine_commit_hash: d5b3749577d1eddaa3f36d6219829ef2c02ae503
+  pristine_tree_hash: bfd3b89ea5a6989736a1479088d11216ce0af4bb
 features:
   go:
     additionalDependencies: 0.1.0
@@ -653,8 +653,8 @@ trackedFiles:
     pristine_git_object: 53569337861162e99c618436b53236a64b4a2558
   docs/models/components/scope.md:
     id: 849dc01be99d
-    last_write_checksum: sha1:0cb624e4ac64197394c7f55dfc3f1ef7f63d2a03
-    pristine_git_object: 9075003c48ecf3457b2e68e1086b765a0a10509c
+    last_write_checksum: sha1:a7e65e875833271eeedf1a5088ad59c1e6452492
+    pristine_git_object: 8fd7cfbc81ea7a3a740823240ab3b87a304b55c7
   docs/models/components/security.md:
     id: 54906b49ea28
     last_write_checksum: sha1:1417955596080e1454ee62f5b3a58099e6901a0c
@@ -1629,8 +1629,8 @@ trackedFiles:
     pristine_git_object: 6375ecf4c5904a886e87b1edd2c30ac97400c900
   docs/models/components/v2portalcreatesessionrequestbody.md:
     id: 504b8c1640cf
-    last_write_checksum: sha1:9190455f1af07cc1062330294fec9df0757f6e25
-    pristine_git_object: 43aa486715bb48cb8774ba99ad15a174005f9ebc
+    last_write_checksum: sha1:c8a3e07fa5e4ce480f95ceda2b94f128e1440a7b
+    pristine_git_object: 7da61a5ecfbcf95856b373664a2eb71917fd8da3
   docs/models/components/v2portalcreatesessionresponsebody.md:
     id: 1128de96ff88
     last_write_checksum: sha1:723166ec2cfd34965fe5af95ba62874550455578
@@ -1647,6 +1647,10 @@ trackedFiles:
     id: 39ffa5f4631e
     last_write_checksum: sha1:dbd2754a79bd796ceb4f7a8ff816e08e9f2e07e5
     pristine_git_object: bb572002a26d041519ce987302b1251d6d7af356
+  docs/models/components/v2portaldeletekeyrequestbody.md:
+    id: de8593afb663
+    last_write_checksum: sha1:9a9f14a66416a3120a1249c9639999f6b44bf816
+    pristine_git_object: 17727017c12526fe5befb71c96005defb85911e7
   docs/models/components/v2portaldeleteportalrequestbody.md:
     id: c83a37134f26
     last_write_checksum: sha1:1d769201c844c56bb0d3ff3e047dbd2eb7f5a95d
@@ -2487,6 +2491,14 @@ trackedFiles:
     id: b48082f9f048
     last_write_checksum: sha1:19f550fbff1b9fd88bc5a6667367ab8afc6b9b8e
     pristine_git_object: aa1298d146f9d5302f03ff628f79f65012e3e16e
+  docs/models/operations/portaldeletekeyresponse.md:
+    id: 0c8bd5632de1
+    last_write_checksum: sha1:777df79cc59e1e08f615f117ab4e6054dafce36d
+    pristine_git_object: 4d8c1112ef97d0e53f2d81c691572d543645520f
+  docs/models/operations/portaldeletekeysecurity.md:
+    id: d254c7510f00
+    last_write_checksum: sha1:3bad1c581c19a802367f68f49680d6a7211bf815
+    pristine_git_object: 92cdcd087b590f324739674676184d90ee9dd5b3
   docs/models/operations/portaldeleteportalresponse.md:
     id: 63287250dd12
     last_write_checksum: sha1:2941b54fdb945d510a9e843c6330221d4d185068
@@ -2709,8 +2721,8 @@ trackedFiles:
     pristine_git_object: e6efd2777b36c21dc8e4f0a17e706d5694113485
   docs/sdks/portal/README.md:
     id: 130ac1af4c35
-    last_write_checksum: sha1:8fdb4cc154e955b1905d54395e2fe49546b9476d
-    pristine_git_object: 509f7b2f882bf870d7aa777cca484be2a481e1aa
+    last_write_checksum: sha1:62c96fb0264f6da7a44035b7d162af742b7d8e05
+    pristine_git_object: 5a470664a577068346494e42043e24eca16b7283
   docs/sdks/projects/README.md:
     id: 1c5f71754e17
     last_write_checksum: sha1:45073b88f11c6435a7d26b912aac56fee3b6df8a
@@ -4289,8 +4301,8 @@ trackedFiles:
     pristine_git_object: bdb33394ac7e9b13176b5610f043d901232c06bc
   models/components/v2portalcreatesessionrequestbody.go:
     id: 25cf7a72f322
-    last_write_checksum: sha1:341c4fdce8a30411b67f75031c380d990da67a8c
-    pristine_git_object: 763e441f3ae895218af44c2ff5ac988c2f958cc2
+    last_write_checksum: sha1:fe6c3004894436c28f491a930813dfb421b4d7a5
+    pristine_git_object: 298c08e770d137d427981f2a7b9c15af270566ae
   models/components/v2portalcreatesessionresponsebody.go:
     id: 01cb6e5571e0
     last_write_checksum: sha1:bdf22699c17c7277f85d6a581fc1b525222f97ee
@@ -4307,6 +4319,10 @@ trackedFiles:
     id: b0c4e9d743f0
     last_write_checksum: sha1:32d043d08e79d4c1b296edf89f92ad012b308275
     pristine_git_object: f3ab0a9333ac62a1208192d4218f2186d823a2c9
+  models/components/v2portaldeletekeyrequestbody.go:
+    id: 05c2d4f09842
+    last_write_checksum: sha1:bb13083655cbda7f58da0c36a0a84f64de42d7d5
+    pristine_git_object: 631be57c9ae9f80a3a15202aef1ff17ed899ddb9
   models/components/v2portaldeleteportalrequestbody.go:
     id: 8a2467568cb0
     last_write_checksum: sha1:3755fbb1050093c78fa2d64baef28e1c5d59189c
@@ -5123,6 +5139,10 @@ trackedFiles:
     id: e2c988e8a073
     last_write_checksum: sha1:f4c2c4ace717b211c603c0cbf1ad9df8ea480725
     pristine_git_object: dba86ccca620ae5b7129b29d343b2c38b7e6b04d
+  models/operations/portaldeletekey.go:
+    id: 2c4d5ef84448
+    last_write_checksum: sha1:5050d8f3baf1959e3558064606c0c73a38cf1f03
+    pristine_git_object: 6b027e14b1f2a0da39e0817e52ee780cd58d8923
   models/operations/portaldeleteportal.go:
     id: 08485a2ea6fe
     last_write_checksum: sha1:dbf4c81118bb58e5e665a6fcf28e2d0afdcec48d
@@ -5285,8 +5305,8 @@ trackedFiles:
     pristine_git_object: 5233729e27ed37de3ecb4b97569f2be34594ffe5
   portal.go:
     id: d4a27eb9bfa7
-    last_write_checksum: sha1:0e75e3569915bef395ad285457500fb70a2f3554
-    pristine_git_object: d6b6edcddba5536ef376fd241747a0f042ab93d3
+    last_write_checksum: sha1:49ed0eaa4c3f2b6f87072ad82824477fca10ea30
+    pristine_git_object: f04b0e65896b1f066a8cc35c25d025338e40c0e1
   projects.go:
     id: 18025b258b56
     last_write_checksum: sha1:932c93dd5ce1e400ca54af7e5b0b069e5297d90c
@@ -5321,8 +5341,8 @@ trackedFiles:
     pristine_git_object: 35c439d2661e08fcb6a854096fd7b9a8561b3938
   unkey.go:
     id: e17c3d20e92b
-    last_write_checksum: sha1:9bf88dd14c8ed1976029374ce318e4a9c4b9968e
-    pristine_git_object: bbc803d844b6d31607004f199de98f3d762cf694
+    last_write_checksum: sha1:c17ad63e37feceb8fb3f2210d1e3061228909e6c
+    pristine_git_object: dc57b5e83f1619ad1b6f8cb630d6f631df7b5008
   workspace.go:
     id: e884b92e3a6b
     last_write_checksum: sha1:93dd1903ed6c82249b3c7d647e4e386e548b0ed6
@@ -11462,9 +11482,28 @@ examples:
       responses:
         "503":
           application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "PlanetScale answered with a server error. Try again in a few seconds.", "status": 503, "title": "Service Unavailable", "type": "https://unkey.com/docs/errors/planetscale/upstream/server_error"}}
+  portal.deleteKey:
+    speakeasy-default-portal-delete-key:
+      requestBody:
+        application/json: {"keyId": "key_2cGKbMxRyIzhCxo1Idjz8q"}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_123"}, "data": {}}
+        "400":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found", "errors": []}}
+        "401":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "403":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "404":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "429":
+          application/problem+json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "500":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: "## Go SDK Changes:\n* `Unkey.Connections.CreateConnection()`:  `request.Request` **Changed** (Breaking ⚠️)\n* `Unkey.Connections.ListConnections()`: \n  *  `request.Request.ResourceType` **Changed**\n  *  `response.Data[]` **Changed** (Breaking ⚠️)\n* `Unkey.Connections.UpdateConnection()`: \n  *  `request.Request.Config` **Changed** (Breaking ⚠️)\n* `Unkey.Deployments.GetDeployment()`:  `response.Data.Runtime.IngressMode` **Added**\n* `Unkey.Deployments.ListDeployments()`:  `response.Data[].Runtime.IngressMode` **Added**\n* `Unkey.Domains.CreateDomain()`:  `error.status[412]` **Added**\n* `Unkey.Environments.GetEnvironment()`:  `response.Data.Runtime.IngressMode` **Added**\n* `Unkey.Environments.ListEnvironments()`:  `response.Data[].Runtime.IngressMode` **Added**\n* `Unkey.Environments.UpdateSettings()`: \n  *  `request.Request.IngressMode` **Added**\n  *  `error.status[412]` **Added**\n* `Unkey.Keys.RerollKey()`:  `error.status[412]` **Added**\n"
+releaseNotes: "## Go SDK Changes:\n* `Unkey.Portal.DeleteKey()`: **Added**\n* `Unkey.Portal.CreateSession()`: \n  *  `request.Request.Scopes[].Enum(keys:delete)` **Added**\n"
 generatedFiles:
   - .gitattributes
   - /models/apierrors/badrequesterrorresponse.go
