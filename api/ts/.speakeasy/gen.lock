@@ -1,20 +1,20 @@
 lockVersion: 2.0.0
 id: 43fe009f-2e53-4f59-b943-58496679a998
 management:
-  docChecksum: 85a0938517c3d894bdd8832b315cbfde
+  docChecksum: 781d45d4c06f4c209853f51efd9eaebd
   docVersion: 2.0.0
   speakeasyVersion: 1.814.2
   generationVersion: 2.970.2
-  releaseVersion: 3.0.2
-  configChecksum: 7339842079d63b56a5d75065092871b9
+  releaseVersion: 3.0.3
+  configChecksum: e95909006aa94f621d6fd7ddbe6ddc24
   repoURL: https://github.com/unkeyed/sdks.git
   repoSubDirectory: api/ts
   installationURL: https://github.com/unkeyed/sdks
   published: true
 persistentEdits:
-  generation_id: b0c79603-ef6c-44f1-a76b-02b12d4b86ec
-  pristine_commit_hash: 82c9ff8b602ae3683f6ec02e902a27860f529e30
-  pristine_tree_hash: e283e042eb7e97374f70f5c662cfd9effbb151ad
+  generation_id: f9eb6a89-07a5-42a6-9e3e-fd0e856ec9d3
+  pristine_commit_hash: f147602a7b415ce609a27a6188d4a5d44f9b9f76
+  pristine_tree_hash: 00265d7e525a609686ff63b52dc5a08b43f8e0c8
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -598,8 +598,8 @@ trackedFiles:
     pristine_git_object: 6195518a94b7790fbe3982d402cd98e1209153d9
   docs/models/components/scope.md:
     id: 849dc01be99d
-    last_write_checksum: sha1:342c36a0066f4cf2bf9a722c8c03ef958e582a3a
-    pristine_git_object: 55f0483076f154a8ff4256d643ce147241b99910
+    last_write_checksum: sha1:dd88bf9681e9e8f2ab54aad6772f779d24892a36
+    pristine_git_object: 5dde243c1a03be75d34ea32fa69bb2b9f5f209f4
   docs/models/components/security.md:
     id: 54906b49ea28
     last_write_checksum: sha1:1f86b311a29f171babea1320d8b8af35996c4a72
@@ -1574,8 +1574,8 @@ trackedFiles:
     pristine_git_object: 1df3b3ea872317a7eb0fd78e3bcb32c825809d0a
   docs/models/components/v2portalcreatesessionrequestbody.md:
     id: 504b8c1640cf
-    last_write_checksum: sha1:70cb30af4bd922afc6cfcf4c1f14e513ae7dbe88
-    pristine_git_object: 4ebb4adeb72a00af07e503c97643f5ba0d39f696
+    last_write_checksum: sha1:9333e96337bacc7449e61bde7e1a01c3ace810e0
+    pristine_git_object: 496d49e0a861a94d6177dccc314fd41042274747
   docs/models/components/v2portalcreatesessionresponsebody.md:
     id: 1128de96ff88
     last_write_checksum: sha1:dfae6ac061a7903fd4bb03a45c81438f183504c6
@@ -1592,6 +1592,10 @@ trackedFiles:
     id: 39ffa5f4631e
     last_write_checksum: sha1:ef6e159b57b0d41d20307a80f03b5843c0b5e522
     pristine_git_object: 164e86cb12749431c6bda3b9627977cfe2d21698
+  docs/models/components/v2portaldeletekeyrequestbody.md:
+    id: de8593afb663
+    last_write_checksum: sha1:1efd55239c081e1da7b191ea951d28f23f9252aa
+    pristine_git_object: 6fa0c00618c42ff8ac372fb7f95e1408e866de9a
   docs/models/components/v2portaldeleteportalrequestbody.md:
     id: c83a37134f26
     last_write_checksum: sha1:3a1ac8be5dedb621a341531fa97c1602c577e48b
@@ -2156,6 +2160,10 @@ trackedFiles:
     id: 26ce488a3d06
     last_write_checksum: sha1:63e1fcec7ca1a3491e8baf6f81feb8844bc41706
     pristine_git_object: d68fccf7dd0e97b622258447870dbf6da2e03611
+  docs/models/operations/portaldeletekeysecurity.md:
+    id: d254c7510f00
+    last_write_checksum: sha1:4d71a8b6e51f46453638a3b994eabf992a221b90
+    pristine_git_object: 3946c359844182d61f7d4d63248512ae7e738cd4
   docs/models/operations/portalexchangecoderesponse.md:
     id: 2ba5bd957e16
     last_write_checksum: sha1:f021571dcdc30c044e66685d23d7bef7085d9df6
@@ -2262,8 +2270,8 @@ trackedFiles:
     pristine_git_object: fc5d4197b54039a34c8f1a01b369764d9e854838
   docs/sdks/portal/README.md:
     id: 130ac1af4c35
-    last_write_checksum: sha1:a1161152d497a21c4d03b28253000f1f8bcf0bf0
-    pristine_git_object: b1a8c67bc4592e66c89cee778d035961d9d8f899
+    last_write_checksum: sha1:f48fc84aeeeaa8a339fecfa5106aae1595187240
+    pristine_git_object: 766c75f8665d2f0adcad09bfdf2c511779ddf0f9
   docs/sdks/projects/README.md:
     id: 1c5f71754e17
     last_write_checksum: sha1:e2552ed5eb619aeec4aa1680ef710a509dabf907
@@ -2302,12 +2310,12 @@ trackedFiles:
     pristine_git_object: de0a8fbcae19f26332e9eee7b811267c13c45b9a
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:309085d29202b01fb1cc85cf0658b93e48659cd5
-    pristine_git_object: e6676ade3940c24e6a98515285cc3cd2877e1225
+    last_write_checksum: sha1:43ba5ed9b3c5a431f2b5a32050acf9ef01f60b38
+    pristine_git_object: e385f3c7714bb509f9d3ef72b5c5196c35c7921d
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:b91316c07c47db6d0dbcd3b2c0ed16728b381171
-    pristine_git_object: bc4f2d47678400264b683f7fc9857b83ebcd7a42
+    last_write_checksum: sha1:dc68d4f98f8900a28e6d4f6a9d067efbee5378c7
+    pristine_git_object: 13839ec83027fae0607672d634fc66124a7862e9
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:5ca9cd6962a4ff7751198caa08a951300c4e8982
@@ -2686,12 +2694,16 @@ trackedFiles:
     pristine_git_object: 399fff6c0c58688ca2cc6f9bd3a9ef58b6fbb7cb
   src/funcs/portalCreateSession.ts:
     id: cada8e3bed72
-    last_write_checksum: sha1:1742a4ae76eb6ae0cec51dbd4f98a3bfaf4d8229
-    pristine_git_object: 3c6340858bf78eb9edcf1cbe04516891076d9fe1
+    last_write_checksum: sha1:3f54db29a65757c4dd43cddb39f3a4462eb9e2e9
+    pristine_git_object: 64556c460b852a26c1ce8bef32e1ff721431ffc6
   src/funcs/portalDeleteDomain.ts:
     id: e671f17f85b8
     last_write_checksum: sha1:0b9a926c8cb5cceab4aea7eab6a86af345c8c49e
     pristine_git_object: 0e2a62ed858185df3b5666f270eff8b4b66e13e0
+  src/funcs/portalDeleteKey.ts:
+    id: 20d9cb8e8b80
+    last_write_checksum: sha1:536fdb39928274ffbd1d2aa471ba618431790717
+    pristine_git_object: 49f66608dac0adb486d763f9384f4fd09240c29f
   src/funcs/portalDeletePortal.ts:
     id: b8d9786f6f9a
     last_write_checksum: sha1:e7deca334761cfe619b9209d520469ea24f18489
@@ -2858,8 +2870,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:c1351f0e202db4a0033e0550060dbeb59144ac37
-    pristine_git_object: b35a97e4c509ee1c97c98bb8e38dd003efa86baf
+    last_write_checksum: sha1:eae983f5bf5d3a140aca7d4280379dad0669e379
+    pristine_git_object: b0db4e123e663781319934bec0a092011d06f41f
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
@@ -3234,8 +3246,8 @@ trackedFiles:
     pristine_git_object: 6ab14d150800b0d6453d18b04bcbbb5ea9f82cf3
   src/models/components/index.ts:
     id: 0aa842dce54d
-    last_write_checksum: sha1:7daaa3b9f1e8729e28e940bcaeb3e42f1029cbff
-    pristine_git_object: ece0d3ce752e9eee9dd279cad9fb503b88e801cc
+    last_write_checksum: sha1:0466a70b87dadedd36a621a204a51e52e59ea5f4
+    pristine_git_object: 4cadecdb6bfd81b5c12a9a3cc2abdeda30d14a7b
   src/models/components/intfilter.ts:
     id: 1711450beed8
     last_write_checksum: sha1:c0aaac4573a6e73759942d1aff697bc76994300a
@@ -4318,8 +4330,8 @@ trackedFiles:
     pristine_git_object: 237713cd8294edca126980fb0e92e25387b8c994
   src/models/components/v2portalcreatesessionrequestbody.ts:
     id: c3ba94933019
-    last_write_checksum: sha1:b7295a2f2c7390ce7efd433562049fa4eaae8070
-    pristine_git_object: de469e5d948a942c1b0345a4b70ba6328d7c0812
+    last_write_checksum: sha1:45a8d521906f7412175c27070527ddeca29b5c6d
+    pristine_git_object: 714f404ddf0c6b787fd0590bc98bd7f5a5ae0ad9
   src/models/components/v2portalcreatesessionresponsebody.ts:
     id: 47e681cd696c
     last_write_checksum: sha1:4de450e6aa7d2e68c9f8fe2735ad1bdd3620e3ba
@@ -4336,6 +4348,10 @@ trackedFiles:
     id: 82355aaa6587
     last_write_checksum: sha1:3c3bca2697f79b19066df042958ef85de83fea85
     pristine_git_object: e988675c76bacde26fed633ea7eda9602aea6c95
+  src/models/components/v2portaldeletekeyrequestbody.ts:
+    id: 002694fe702f
+    last_write_checksum: sha1:2de3b27e3c7ef1038495154bc8a911b9fccc342b
+    pristine_git_object: 932eaa118aa7376f4f8c22748c915eef8c055ec7
   src/models/components/v2portaldeleteportalrequestbody.ts:
     id: d3becb1ae684
     last_write_checksum: sha1:36097007703c4ddc621ac232efff22ec73d9e1d3
@@ -4878,8 +4894,8 @@ trackedFiles:
     pristine_git_object: f24e4e19a2d9cfa912bf219e3cc0f6baabbf984f
   src/models/operations/index.ts:
     id: 0d9ffaf774d2
-    last_write_checksum: sha1:cf3b618349d5e09ed69059b586627a04ba0f18d7
-    pristine_git_object: 51b1486fe0ccd31a7ef1fef803a4807279907af1
+    last_write_checksum: sha1:997b6c0e369b19db1fbebbf1d6f308f9b4716531
+    pristine_git_object: 6f5cf87c5ab07fb5c71716987ef0f1cf4241e4b8
   src/models/operations/integrationsplanetscalelistorganizationdatabases.ts:
     id: 85fcae1447d6
     last_write_checksum: sha1:a718674f02ce5c5919187abb6fe5ff7d1440820a
@@ -4908,6 +4924,10 @@ trackedFiles:
     id: 1d094c36068e
     last_write_checksum: sha1:d5c38d7d36b24f74ab4dafd26f46e5d6817d6b61
     pristine_git_object: a2dc50247b6aca62e066c64fd0508a5d1746c7ee
+  src/models/operations/portaldeletekey.ts:
+    id: fe9e02997f23
+    last_write_checksum: sha1:6649693f4ac0f4f9e9f1d4801146d2798744df9d
+    pristine_git_object: 7421b745ca9ea0ac038afa4d3e9b120d2d40d661
   src/models/operations/portalexchangecode.ts:
     id: 70f308252eff
     last_write_checksum: sha1:e2436ad7e69c9cb5898e2412cfc841093afb07f8
@@ -5090,12 +5110,12 @@ trackedFiles:
     pristine_git_object: 6cd03d8549bc8877b2429d5e17eaeedfd935fe21
   src/sdk/portal.lazy.ts:
     id: 5d8a0fa7b2d8
-    last_write_checksum: sha1:42cc41fd7708b5e4d636cdc2906508e6fe2c4e69
-    pristine_git_object: 940e697fa184b7ccd8bcfd7ce9ee86327ed723b2
+    last_write_checksum: sha1:22631fd55eea12aaa32d4948917c8b0c8fe87772
+    pristine_git_object: 1da3472ce81acc5572d35f1f91af907a4a9e9486
   src/sdk/portal.ts:
     id: d907b3858eda
-    last_write_checksum: sha1:5ed9528c95f5e439743091ab8bc2d772017b6414
-    pristine_git_object: 68676a7b1430662515cfb550129b7f0d6bd6b652
+    last_write_checksum: sha1:1b5d81422cb91660f39345180697828b83c6a6f3
+    pristine_git_object: 45917403ef29e0331ff2bed30142513f511d1a74
   src/sdk/projects.lazy.ts:
     id: 5366d285da78
     last_write_checksum: sha1:8f668ac8fc4aee9a3a0380796eb4eb9ff56c6e21
@@ -11281,9 +11301,28 @@ examples:
       responses:
         "503":
           application/json: {"meta": {"requestId": "req_1234abcd"}, "error": {"detail": "PlanetScale answered with a server error. Try again in a few seconds.", "status": 503, "title": "Service Unavailable", "type": "https://unkey.com/docs/errors/planetscale/upstream/server_error"}}
+  portal.deleteKey:
+    speakeasy-default-portal-delete-key:
+      requestBody:
+        application/json: {"keyId": "key_2cGKbMxRyIzhCxo1Idjz8q"}
+      responses:
+        "200":
+          application/json: {"meta": {"requestId": "req_123"}, "data": {}}
+        "400":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found", "errors": []}}
+        "401":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "403":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "404":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "429":
+          application/problem+json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
+        "500":
+          application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: "## Typescript SDK Changes:\n* `unkey.connections.createConnection()`:  `request` **Changed** (Breaking ⚠️)\n* `unkey.connections.listConnections()`: \n  *  `request.resourceType` **Changed**\n  *  `response.data[]` **Changed** (Breaking ⚠️)\n* `unkey.connections.updateConnection()`: \n  *  `request.config` **Changed** (Breaking ⚠️)\n* `unkey.deployments.getDeployment()`:  `response.data.runtime.ingressMode` **Added**\n* `unkey.deployments.listDeployments()`:  `response.data[].runtime.ingressMode` **Added**\n* `unkey.domains.createDomain()`:  `error.status[412]` **Added**\n* `unkey.environments.getEnvironment()`:  `response.data.runtime.ingressMode` **Added**\n* `unkey.environments.listEnvironments()`:  `response.data[].runtime.ingressMode` **Added**\n* `unkey.environments.updateSettings()`: \n  *  `request.ingressMode` **Added**\n  *  `error.status[412]` **Added**\n* `unkey.keys.rerollKey()`:  `error.status[412]` **Added**\n"
+releaseNotes: "## Typescript SDK Changes:\n* `unkey.portal.deleteKey()`: **Added**\n* `unkey.portal.createSession()`: \n  *  `request.scopes[].enum(keys:delete)` **Added**\n"
 generatedFiles:
   - .gitattributes
   - .npmignore

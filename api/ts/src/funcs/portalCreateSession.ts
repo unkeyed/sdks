@@ -53,6 +53,8 @@ import { Result } from "../types/fp.js";
  *   including when the keyspace stores encrypted keys.
  * - `keys:create` requires `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/*#write`,
  *   the same permission creating a key with `keys.createKey` requires.
+ * - `keys:delete` requires `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/*#delete`,
+ *   the same permission deleting a key with `keys.deleteKey` requires.
  * - `analytics:read` requires `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/logs#read`.
  *
  * Broader URN grants that cover these resources and actions are also accepted.

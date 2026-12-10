@@ -95,6 +95,24 @@ const portalDeleteDomain =
         })).then((module) => module.portalDeleteDomain(...args).$inspect()),
     )) as typeof import("../funcs/portalDeleteDomain.js").portalDeleteDomain;
 
+let portalDeleteKey$module:
+  | Promise<typeof import("../funcs/portalDeleteKey.js")>
+  | undefined;
+const portalDeleteKey =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/portalDeleteKey.js").portalDeleteKey
+    >
+  ) =>
+    new APIPromise(
+      (portalDeleteKey$module ??= import("../funcs/portalDeleteKey.js").catch(
+        (error: unknown) => {
+          portalDeleteKey$module = undefined;
+          throw error;
+        },
+      )).then((module) => module.portalDeleteKey(...args).$inspect()),
+    )) as typeof import("../funcs/portalDeleteKey.js").portalDeleteKey;
+
 let portalDeletePortal$module:
   | Promise<typeof import("../funcs/portalDeletePortal.js")>
   | undefined;
@@ -425,6 +443,8 @@ export class Portal extends ClientSDK {
    *   including when the keyspace stores encrypted keys.
    * - `keys:create` requires `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/*#write`,
    *   the same permission creating a key with `keys.createKey` requires.
+   * - `keys:delete` requires `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/*#delete`,
+   *   the same permission deleting a key with `keys.deleteKey` requires.
    * - `analytics:read` requires `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/logs#read`.
    *
    * Broader URN grants that cover these resources and actions are also accepted.
@@ -468,6 +488,30 @@ export class Portal extends ClientSDK {
   ): Promise<components.V2PortalDeleteDomainResponseBody> {
     return unwrapAsync(portalDeleteDomain(
       this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Delete portal key
+   *
+   * @remarks
+   * Delete an API key owned by the authenticated portal session's end user.
+   * The key stops verifying immediately.
+   *
+   * This is the portal-scoped variant of `keys.deleteKey`. It authenticates only
+   * with a portal session cookie, always soft deletes, and may only delete keys
+   * owned by the session's external identity; any other key returns 404.
+   */
+  async deleteKey(
+    security: operations.PortalDeleteKeySecurity,
+    request: components.V2PortalDeleteKeyRequestBody,
+    options?: RequestOptions,
+  ): Promise<components.V2KeysDeleteKeyResponseBody> {
+    return unwrapAsync(portalDeleteKey(
+      this,
+      security,
       request,
       options,
     ));
