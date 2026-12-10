@@ -16,4 +16,5 @@ value = Scope.KEYS_READ
 | `KEYS_READ`      | keys:read        |
 | `KEYS_REROLL`    | keys:reroll      |
 | `KEYS_CREATE`    | keys:create      |
+| `KEYS_DELETE`    | keys:delete      |
 | `ANALYTICS_READ` | analytics:read   |

@@ -222,6 +222,23 @@ with Unkey(
     print(res)
 
 ```
+### Example Usage: privateIngress
+
+<!-- UsageSnippet language="python" operationID="domains.createDomain" method="post" path="/v2/domains.createDomain" example="privateIngress" -->
+```python
+from unkey.py import Unkey
+
+
+with Unkey(
+    root_key="<YOUR_BEARER_TOKEN_HERE>",
+) as unkey:
+
+    res = unkey.domains.create_domain(project="proj_1234abcd", app="proj_1234abcd", environment="proj_1234abcd", domain="api.acme.com")
+
+    # Handle response
+    print(res)
+
+```
 ### Example Usage: publicSuffix
 
 <!-- UsageSnippet language="python" operationID="domains.createDomain" method="post" path="/v2/domains.createDomain" example="publicSuffix" -->
@@ -290,16 +307,17 @@ with Unkey(
 
 ### Errors
 
-| Error Type                          | Status Code                         | Content Type                        |
-| ----------------------------------- | ----------------------------------- | ----------------------------------- |
-| errors.BadRequestErrorResponse      | 400                                 | application/json                    |
-| errors.UnauthorizedErrorResponse    | 401                                 | application/json                    |
-| errors.ForbiddenErrorResponse       | 403                                 | application/json                    |
-| errors.NotFoundErrorResponse        | 404                                 | application/json                    |
-| errors.ConflictErrorResponse        | 409                                 | application/json                    |
-| errors.TooManyRequestsErrorResponse | 429                                 | application/json                    |
-| errors.InternalServerErrorResponse  | 500                                 | application/json                    |
-| errors.APIError                     | 4XX, 5XX                            | \*/\*                               |
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| errors.BadRequestErrorResponse         | 400                                    | application/json                       |
+| errors.UnauthorizedErrorResponse       | 401                                    | application/json                       |
+| errors.ForbiddenErrorResponse          | 403                                    | application/json                       |
+| errors.NotFoundErrorResponse           | 404                                    | application/json                       |
+| errors.ConflictErrorResponse           | 409                                    | application/json                       |
+| errors.PreconditionFailedErrorResponse | 412                                    | application/json                       |
+| errors.TooManyRequestsErrorResponse    | 429                                    | application/json                       |
+| errors.InternalServerErrorResponse     | 500                                    | application/json                       |
+| errors.APIError                        | 4XX, 5XX                               | \*/\*                                  |
 
 ## delete_domain
 

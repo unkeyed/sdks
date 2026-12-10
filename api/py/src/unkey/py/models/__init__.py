@@ -12,6 +12,11 @@ if TYPE_CHECKING:
     )
     from .apis_listkeysop import ApisListKeysResponse, ApisListKeysResponseTypedDict
     from .app import App, AppTypedDict, SourceType
+    from .appconnectionconfig import AppConnectionConfig, AppConnectionConfigTypedDict
+    from .appconnectionenvvars import (
+        AppConnectionEnvVars,
+        AppConnectionEnvVarsTypedDict,
+    )
     from .appgit import AppGit, AppGitTypedDict
     from .appgitcreateinput import AppGitCreateInput, AppGitCreateInputTypedDict
     from .appgitupdateinput import AppGitUpdateInput, AppGitUpdateInputTypedDict
@@ -30,8 +35,21 @@ if TYPE_CHECKING:
     from .buildlogentry import BuildLogEntry, BuildLogEntryTypedDict
     from .buildlogoutput import BuildLogOutput
     from .connection import Connection, ConnectionTypedDict
-    from .connectionconfig import ConnectionConfig, ConnectionConfigTypedDict
+    from .connectionconfig_union import (
+        ConnectionConfig1,
+        ConnectionConfig1TypedDict,
+        ConnectionConfig2,
+        ConnectionConfig2TypedDict,
+        ConnectionConfigUnion,
+        ConnectionConfigUnionTypedDict,
+    )
     from .connectionresourcetype import ConnectionResourceType
+    from .connections_listconnectionsop import (
+        ConnectionsListConnectionsResponse,
+        ConnectionsListConnectionsResponseTypedDict,
+    )
+    from .connectiontarget import ConnectionTarget, ConnectionTargetTypedDict
+    from .connectiontargettype import ConnectionTargetType
     from .database import Database, DatabaseTypedDict
     from .databasebranch import DatabaseBranch, DatabaseBranchTypedDict
     from .databasebranchcluster import (
@@ -56,6 +74,14 @@ if TYPE_CHECKING:
     )
     from .databaseplanetscale import DatabasePlanetscale, DatabasePlanetscaleTypedDict
     from .databaseregion import DatabaseRegion, DatabaseRegionTypedDict
+    from .databases_listbranchesop import (
+        DatabasesListBranchesResponse,
+        DatabasesListBranchesResponseTypedDict,
+    )
+    from .databases_listdatabasesop import (
+        DatabasesListDatabasesResponse,
+        DatabasesListDatabasesResponseTypedDict,
+    )
     from .databaseschema import DatabaseSchema, DatabaseSchemaTypedDict
     from .databasestatus import DatabaseStatus
     from .databasestorage import DatabaseStorage, DatabaseStorageTypedDict
@@ -112,6 +138,7 @@ if TYPE_CHECKING:
         EnvironmentHealthcheckMethod,
         EnvironmentHealthcheckTypedDict,
     )
+    from .environmentingressmode import EnvironmentIngressMode
     from .environmentkind import EnvironmentKind
     from .environmentregion import EnvironmentRegion, EnvironmentRegionTypedDict
     from .environmentruntime import EnvironmentRuntime, EnvironmentRuntimeTypedDict
@@ -139,6 +166,14 @@ if TYPE_CHECKING:
         IdentitiesListIdentitiesResponseTypedDict,
     )
     from .identity import Identity, IdentityTypedDict
+    from .integrations_planetscale_listorganizationdatabasesop import (
+        IntegrationsPlanetscaleListOrganizationDatabasesResponse,
+        IntegrationsPlanetscaleListOrganizationDatabasesResponseTypedDict,
+    )
+    from .integrations_planetscale_listorganizationsop import (
+        IntegrationsPlanetscaleListOrganizationsResponse,
+        IntegrationsPlanetscaleListOrganizationsResponseTypedDict,
+    )
     from .intfilter import IntFilter, IntFilterTypedDict
     from .keyauthpolicy import KeyauthPolicy, KeyauthPolicyTypedDict
     from .keycreditsdata import KeyCreditsData, KeyCreditsDataTypedDict
@@ -198,6 +233,10 @@ if TYPE_CHECKING:
     from .portal_createsessionop import (
         PortalCreateSessionResponse,
         PortalCreateSessionResponseTypedDict,
+    )
+    from .portal_deletekeyop import (
+        PortalDeleteKeySecurity,
+        PortalDeleteKeySecurityTypedDict,
     )
     from .portal_exchangecodeop import (
         PortalExchangeCodeResponse,
@@ -1211,6 +1250,10 @@ if TYPE_CHECKING:
         V2PortalDeleteDomainResponseBody,
         V2PortalDeleteDomainResponseBodyTypedDict,
     )
+    from .v2portaldeletekeyrequestbody import (
+        V2PortalDeleteKeyRequestBody,
+        V2PortalDeleteKeyRequestBodyTypedDict,
+    )
     from .v2portaldeleteportalrequestbody import (
         V2PortalDeletePortalRequestBody,
         V2PortalDeletePortalRequestBodyTypedDict,
@@ -1606,6 +1649,18 @@ if TYPE_CHECKING:
         V3DeploymentsCreateDeploymentResponseData,
         V3DeploymentsCreateDeploymentResponseDataTypedDict,
     )
+    from .v3keysrerollkeyrequestbody import (
+        V3KeysRerollKeyRequestBody,
+        V3KeysRerollKeyRequestBodyTypedDict,
+    )
+    from .v3keysrerollkeyresponsebody import (
+        V3KeysRerollKeyResponseBody,
+        V3KeysRerollKeyResponseBodyTypedDict,
+    )
+    from .v3keysrerollkeyresponsedata import (
+        V3KeysRerollKeyResponseData,
+        V3KeysRerollKeyResponseDataTypedDict,
+    )
     from .v3ratelimitlimitrequestbody import (
         Record,
         V3RatelimitLimitRequestBody,
@@ -1646,6 +1701,10 @@ __all__ = [
     "ApisListKeysResponse",
     "ApisListKeysResponseTypedDict",
     "App",
+    "AppConnectionConfig",
+    "AppConnectionConfigTypedDict",
+    "AppConnectionEnvVars",
+    "AppConnectionEnvVarsTypedDict",
     "AppGit",
     "AppGitCreateInput",
     "AppGitCreateInputTypedDict",
@@ -1670,10 +1729,19 @@ __all__ = [
     "BuildLogOutput",
     "Code",
     "Connection",
-    "ConnectionConfig",
-    "ConnectionConfigTypedDict",
+    "ConnectionConfig1",
+    "ConnectionConfig1TypedDict",
+    "ConnectionConfig2",
+    "ConnectionConfig2TypedDict",
+    "ConnectionConfigUnion",
+    "ConnectionConfigUnionTypedDict",
     "ConnectionResourceType",
+    "ConnectionTarget",
+    "ConnectionTargetType",
+    "ConnectionTargetTypedDict",
     "ConnectionTypedDict",
+    "ConnectionsListConnectionsResponse",
+    "ConnectionsListConnectionsResponseTypedDict",
     "DNSRecord",
     "DNSRecordType",
     "DNSRecordTypedDict",
@@ -1710,6 +1778,10 @@ __all__ = [
     "DatabaseStorage",
     "DatabaseStorageTypedDict",
     "DatabaseTypedDict",
+    "DatabasesListBranchesResponse",
+    "DatabasesListBranchesResponseTypedDict",
+    "DatabasesListDatabasesResponse",
+    "DatabasesListDatabasesResponseTypedDict",
     "Deployment",
     "DeploymentAction",
     "DeploymentDocker",
@@ -1763,6 +1835,7 @@ __all__ = [
     "EnvironmentHealthcheck",
     "EnvironmentHealthcheckMethod",
     "EnvironmentHealthcheckTypedDict",
+    "EnvironmentIngressMode",
     "EnvironmentKind",
     "EnvironmentRegion",
     "EnvironmentRegionTypedDict",
@@ -1797,6 +1870,10 @@ __all__ = [
     "IdentityTypedDict",
     "IntFilter",
     "IntFilterTypedDict",
+    "IntegrationsPlanetscaleListOrganizationDatabasesResponse",
+    "IntegrationsPlanetscaleListOrganizationDatabasesResponseTypedDict",
+    "IntegrationsPlanetscaleListOrganizationsResponse",
+    "IntegrationsPlanetscaleListOrganizationsResponseTypedDict",
     "KeyCreditsData",
     "KeyCreditsDataTypedDict",
     "KeyCreditsRefill",
@@ -1858,6 +1935,8 @@ __all__ = [
     "PortalCreateKeySecurityTypedDict",
     "PortalCreateSessionResponse",
     "PortalCreateSessionResponseTypedDict",
+    "PortalDeleteKeySecurity",
+    "PortalDeleteKeySecurityTypedDict",
     "PortalDomain",
     "PortalDomainTypedDict",
     "PortalExchangeCodeResponse",
@@ -2401,6 +2480,8 @@ __all__ = [
     "V2PortalDeleteDomainRequestBodyTypedDict",
     "V2PortalDeleteDomainResponseBody",
     "V2PortalDeleteDomainResponseBodyTypedDict",
+    "V2PortalDeleteKeyRequestBody",
+    "V2PortalDeleteKeyRequestBodyTypedDict",
     "V2PortalDeletePortalRequestBody",
     "V2PortalDeletePortalRequestBodyTypedDict",
     "V2PortalDeletePortalResponseBody",
@@ -2602,6 +2683,12 @@ __all__ = [
     "V3DeploymentsCreateDeploymentResponseBodyTypedDict",
     "V3DeploymentsCreateDeploymentResponseData",
     "V3DeploymentsCreateDeploymentResponseDataTypedDict",
+    "V3KeysRerollKeyRequestBody",
+    "V3KeysRerollKeyRequestBodyTypedDict",
+    "V3KeysRerollKeyResponseBody",
+    "V3KeysRerollKeyResponseBodyTypedDict",
+    "V3KeysRerollKeyResponseData",
+    "V3KeysRerollKeyResponseDataTypedDict",
     "V3RatelimitLimitRequestBody",
     "V3RatelimitLimitRequestBodyTypedDict",
     "V3RatelimitLimitResponseBody",
@@ -2631,6 +2718,10 @@ _dynamic_imports: dict[str, str] = {
     "App": ".app",
     "AppTypedDict": ".app",
     "SourceType": ".app",
+    "AppConnectionConfig": ".appconnectionconfig",
+    "AppConnectionConfigTypedDict": ".appconnectionconfig",
+    "AppConnectionEnvVars": ".appconnectionenvvars",
+    "AppConnectionEnvVarsTypedDict": ".appconnectionenvvars",
     "AppGit": ".appgit",
     "AppGitTypedDict": ".appgit",
     "AppGitCreateInput": ".appgitcreateinput",
@@ -2654,9 +2745,18 @@ _dynamic_imports: dict[str, str] = {
     "BuildLogOutput": ".buildlogoutput",
     "Connection": ".connection",
     "ConnectionTypedDict": ".connection",
-    "ConnectionConfig": ".connectionconfig",
-    "ConnectionConfigTypedDict": ".connectionconfig",
+    "ConnectionConfig1": ".connectionconfig_union",
+    "ConnectionConfig1TypedDict": ".connectionconfig_union",
+    "ConnectionConfig2": ".connectionconfig_union",
+    "ConnectionConfig2TypedDict": ".connectionconfig_union",
+    "ConnectionConfigUnion": ".connectionconfig_union",
+    "ConnectionConfigUnionTypedDict": ".connectionconfig_union",
     "ConnectionResourceType": ".connectionresourcetype",
+    "ConnectionsListConnectionsResponse": ".connections_listconnectionsop",
+    "ConnectionsListConnectionsResponseTypedDict": ".connections_listconnectionsop",
+    "ConnectionTarget": ".connectiontarget",
+    "ConnectionTargetTypedDict": ".connectiontarget",
+    "ConnectionTargetType": ".connectiontargettype",
     "Database": ".database",
     "DatabaseTypedDict": ".database",
     "DatabaseBranch": ".databasebranch",
@@ -2685,6 +2785,10 @@ _dynamic_imports: dict[str, str] = {
     "DatabasePlanetscaleTypedDict": ".databaseplanetscale",
     "DatabaseRegion": ".databaseregion",
     "DatabaseRegionTypedDict": ".databaseregion",
+    "DatabasesListBranchesResponse": ".databases_listbranchesop",
+    "DatabasesListBranchesResponseTypedDict": ".databases_listbranchesop",
+    "DatabasesListDatabasesResponse": ".databases_listdatabasesop",
+    "DatabasesListDatabasesResponseTypedDict": ".databases_listdatabasesop",
     "DatabaseSchema": ".databaseschema",
     "DatabaseSchemaTypedDict": ".databaseschema",
     "DatabaseStatus": ".databasestatus",
@@ -2748,6 +2852,7 @@ _dynamic_imports: dict[str, str] = {
     "EnvironmentHealthcheck": ".environmenthealthcheck",
     "EnvironmentHealthcheckMethod": ".environmenthealthcheck",
     "EnvironmentHealthcheckTypedDict": ".environmenthealthcheck",
+    "EnvironmentIngressMode": ".environmentingressmode",
     "EnvironmentKind": ".environmentkind",
     "EnvironmentRegion": ".environmentregion",
     "EnvironmentRegionTypedDict": ".environmentregion",
@@ -2779,6 +2884,10 @@ _dynamic_imports: dict[str, str] = {
     "IdentitiesListIdentitiesResponseTypedDict": ".identities_listidentitiesop",
     "Identity": ".identity",
     "IdentityTypedDict": ".identity",
+    "IntegrationsPlanetscaleListOrganizationDatabasesResponse": ".integrations_planetscale_listorganizationdatabasesop",
+    "IntegrationsPlanetscaleListOrganizationDatabasesResponseTypedDict": ".integrations_planetscale_listorganizationdatabasesop",
+    "IntegrationsPlanetscaleListOrganizationsResponse": ".integrations_planetscale_listorganizationsop",
+    "IntegrationsPlanetscaleListOrganizationsResponseTypedDict": ".integrations_planetscale_listorganizationsop",
     "IntFilter": ".intfilter",
     "IntFilterTypedDict": ".intfilter",
     "KeyauthPolicy": ".keyauthpolicy",
@@ -2839,6 +2948,8 @@ _dynamic_imports: dict[str, str] = {
     "PortalCreateKeySecurityTypedDict": ".portal_createkeyop",
     "PortalCreateSessionResponse": ".portal_createsessionop",
     "PortalCreateSessionResponseTypedDict": ".portal_createsessionop",
+    "PortalDeleteKeySecurity": ".portal_deletekeyop",
+    "PortalDeleteKeySecurityTypedDict": ".portal_deletekeyop",
     "PortalExchangeCodeResponse": ".portal_exchangecodeop",
     "PortalExchangeCodeResponseTypedDict": ".portal_exchangecodeop",
     "PortalGetVerificationsSecurity": ".portal_getverificationsop",
@@ -3385,6 +3496,8 @@ _dynamic_imports: dict[str, str] = {
     "V2PortalDeleteDomainRequestBodyTypedDict": ".v2portaldeletedomainrequestbody",
     "V2PortalDeleteDomainResponseBody": ".v2portaldeletedomainresponsebody",
     "V2PortalDeleteDomainResponseBodyTypedDict": ".v2portaldeletedomainresponsebody",
+    "V2PortalDeleteKeyRequestBody": ".v2portaldeletekeyrequestbody",
+    "V2PortalDeleteKeyRequestBodyTypedDict": ".v2portaldeletekeyrequestbody",
     "V2PortalDeletePortalRequestBody": ".v2portaldeleteportalrequestbody",
     "V2PortalDeletePortalRequestBodyTypedDict": ".v2portaldeleteportalrequestbody",
     "V2PortalDeletePortalResponseBody": ".v2portaldeleteportalresponsebody",
@@ -3586,6 +3699,12 @@ _dynamic_imports: dict[str, str] = {
     "V3DeploymentsCreateDeploymentResponseBodyTypedDict": ".v3deploymentscreatedeploymentresponsebody",
     "V3DeploymentsCreateDeploymentResponseData": ".v3deploymentscreatedeploymentresponsedata",
     "V3DeploymentsCreateDeploymentResponseDataTypedDict": ".v3deploymentscreatedeploymentresponsedata",
+    "V3KeysRerollKeyRequestBody": ".v3keysrerollkeyrequestbody",
+    "V3KeysRerollKeyRequestBodyTypedDict": ".v3keysrerollkeyrequestbody",
+    "V3KeysRerollKeyResponseBody": ".v3keysrerollkeyresponsebody",
+    "V3KeysRerollKeyResponseBodyTypedDict": ".v3keysrerollkeyresponsebody",
+    "V3KeysRerollKeyResponseData": ".v3keysrerollkeyresponsedata",
+    "V3KeysRerollKeyResponseDataTypedDict": ".v3keysrerollkeyresponsedata",
     "Record": ".v3ratelimitlimitrequestbody",
     "V3RatelimitLimitRequestBody": ".v3ratelimitlimitrequestbody",
     "V3RatelimitLimitRequestBodyTypedDict": ".v3ratelimitlimitrequestbody",

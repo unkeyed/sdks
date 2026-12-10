@@ -21,13 +21,13 @@ class V2ConnectionsListConnectionsRequestBodyTypedDict(TypedDict):
     Accepts a prefixed ID (such as 'proj_' or 'app_') or a slug.
 
     """
-    resource_type: ConnectionResourceType
-    r"""The type of the resource that an environment connects to."""
     resource_id: NotRequired[str]
     r"""Identifies a resource by either its unique ID or its slug.
     Accepts a prefixed ID (such as 'proj_' or 'app_') or a slug.
 
     """
+    resource_type: NotRequired[ConnectionResourceType]
+    r"""The type of the resource that an environment connects to. `app` is another app in the same project, reached over private networking."""
     app: NotRequired[str]
     r"""Identifies a resource by either its unique ID or its slug.
     Accepts a prefixed ID (such as 'proj_' or 'app_') or a slug.
@@ -57,16 +57,16 @@ class V2ConnectionsListConnectionsRequestBody(BaseModel):
 
     """
 
-    resource_type: Annotated[
-        ConnectionResourceType, pydantic.Field(alias="resourceType")
-    ]
-    r"""The type of the resource that an environment connects to."""
-
     resource_id: Annotated[Optional[str], pydantic.Field(alias="resourceId")] = None
     r"""Identifies a resource by either its unique ID or its slug.
     Accepts a prefixed ID (such as 'proj_' or 'app_') or a slug.
 
     """
+
+    resource_type: Annotated[
+        Optional[ConnectionResourceType], pydantic.Field(alias="resourceType")
+    ] = None
+    r"""The type of the resource that an environment connects to. `app` is another app in the same project, reached over private networking."""
 
     app: Optional[str] = None
     r"""Identifies a resource by either its unique ID or its slug.
@@ -97,7 +97,9 @@ class V2ConnectionsListConnectionsRequestBody(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["resourceId", "app", "environment", "limit", "cursor"])
+        optional_fields = set(
+            ["resourceId", "resourceType", "app", "environment", "limit", "cursor"]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

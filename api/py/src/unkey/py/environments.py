@@ -1791,6 +1791,7 @@ class Environments(BaseSDK):
         ] = UNSET,
         shutdown_signal: Optional[models.EnvironmentShutdownSignal] = None,
         upstream_protocol: Optional[models.EnvironmentUpstreamProtocol] = None,
+        ingress_mode: Optional[models.EnvironmentIngressMode] = None,
         openapi_spec_path: OptionalNullable[str] = UNSET,
         regions: Optional[
             Union[
@@ -1874,6 +1875,8 @@ class Environments(BaseSDK):
 
         :param upstream_protocol: Protocol used to reach the container.
 
+        :param ingress_mode: Who can reach the app's deployments. `public` gives each deployment generated domains and allows custom domains. `private` gives no public domains. A change applies to the next deployment.
+
         :param openapi_spec_path: Path to the OpenAPI spec file within the build. Must start with a slash.
             Omit to leave unchanged; set null to clear.
 
@@ -1916,6 +1919,7 @@ class Environments(BaseSDK):
             ),
             shutdown_signal=shutdown_signal,
             upstream_protocol=upstream_protocol,
+            ingress_mode=ingress_mode,
             openapi_spec_path=openapi_spec_path,
             regions=utils.get_pydantic_model(
                 regions, Optional[List[models.EnvironmentRegion]]
@@ -2006,6 +2010,11 @@ class Environments(BaseSDK):
                 errors.NotFoundErrorResponseData, http_res
             )
             raise errors.NotFoundErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "412", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.PreconditionFailedErrorResponseData, http_res
+            )
+            raise errors.PreconditionFailedErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "429", "application/problem+json"):
             response_data = unmarshal_json_response(
                 errors.TooManyRequestsErrorResponseData, http_res
@@ -2046,6 +2055,7 @@ class Environments(BaseSDK):
         ] = UNSET,
         shutdown_signal: Optional[models.EnvironmentShutdownSignal] = None,
         upstream_protocol: Optional[models.EnvironmentUpstreamProtocol] = None,
+        ingress_mode: Optional[models.EnvironmentIngressMode] = None,
         openapi_spec_path: OptionalNullable[str] = UNSET,
         regions: Optional[
             Union[
@@ -2129,6 +2139,8 @@ class Environments(BaseSDK):
 
         :param upstream_protocol: Protocol used to reach the container.
 
+        :param ingress_mode: Who can reach the app's deployments. `public` gives each deployment generated domains and allows custom domains. `private` gives no public domains. A change applies to the next deployment.
+
         :param openapi_spec_path: Path to the OpenAPI spec file within the build. Must start with a slash.
             Omit to leave unchanged; set null to clear.
 
@@ -2171,6 +2183,7 @@ class Environments(BaseSDK):
             ),
             shutdown_signal=shutdown_signal,
             upstream_protocol=upstream_protocol,
+            ingress_mode=ingress_mode,
             openapi_spec_path=openapi_spec_path,
             regions=utils.get_pydantic_model(
                 regions, Optional[List[models.EnvironmentRegion]]
@@ -2261,6 +2274,11 @@ class Environments(BaseSDK):
                 errors.NotFoundErrorResponseData, http_res
             )
             raise errors.NotFoundErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "412", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.PreconditionFailedErrorResponseData, http_res
+            )
+            raise errors.PreconditionFailedErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "429", "application/problem+json"):
             response_data = unmarshal_json_response(
                 errors.TooManyRequestsErrorResponseData, http_res

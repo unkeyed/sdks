@@ -5,12 +5,14 @@ from .environmenthealthcheck import (
     EnvironmentHealthcheck,
     EnvironmentHealthcheckTypedDict,
 )
+from .environmentingressmode import EnvironmentIngressMode
 from .environmentshutdownsignal import EnvironmentShutdownSignal
 from .environmentupstreamprotocol import EnvironmentUpstreamProtocol
 import pydantic
-from pydantic import model_serializer
+from pydantic import field_serializer, model_serializer
 from typing import List, Optional
 from typing_extensions import Annotated, NotRequired, TypedDict
+from unkey.py import models
 from unkey.py.types import (
     BaseModel,
     UNSET_SENTINEL,
@@ -55,6 +57,10 @@ class EnvironmentRuntimeTypedDict(TypedDict):
 
     """
     healthcheck: NotRequired[EnvironmentHealthcheckTypedDict]
+    ingress_mode: NotRequired[EnvironmentIngressMode]
+    r"""Who can reach the app's deployments. `public` gives each deployment generated domains and allows custom domains. `private` gives no public domains. A change applies to the next deployment.
+
+    """
     openapi_spec_path: NotRequired[str]
     r"""Path to the OpenAPI spec served by the container, if any.
 
@@ -108,6 +114,13 @@ class EnvironmentRuntime(BaseModel):
 
     healthcheck: Optional[EnvironmentHealthcheck] = None
 
+    ingress_mode: Annotated[
+        Optional[EnvironmentIngressMode], pydantic.Field(alias="ingressMode")
+    ] = None
+    r"""Who can reach the app's deployments. `public` gives each deployment generated domains and allows custom domains. `private` gives no public domains. A change applies to the next deployment.
+
+    """
+
     openapi_spec_path: Annotated[
         Optional[str], pydantic.Field(alias="openapiSpecPath")
     ] = None
@@ -115,12 +128,21 @@ class EnvironmentRuntime(BaseModel):
 
     """
 
+    @field_serializer("ingress_mode")
+    def serialize_ingress_mode(self, value):
+        if isinstance(value, str):
+            try:
+                return models.EnvironmentIngressMode(value)
+            except ValueError:
+                return value
+        return value
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["healthcheck", "openapiSpecPath"])
+        optional_fields = set(["healthcheck", "ingressMode", "openapiSpecPath"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

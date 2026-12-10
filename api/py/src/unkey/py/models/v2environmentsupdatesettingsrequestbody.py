@@ -5,13 +5,15 @@ from .environmenthealthcheck import (
     EnvironmentHealthcheck,
     EnvironmentHealthcheckTypedDict,
 )
+from .environmentingressmode import EnvironmentIngressMode
 from .environmentregion import EnvironmentRegion, EnvironmentRegionTypedDict
 from .environmentshutdownsignal import EnvironmentShutdownSignal
 from .environmentupstreamprotocol import EnvironmentUpstreamProtocol
 import pydantic
-from pydantic import model_serializer
+from pydantic import field_serializer, model_serializer
 from typing import List, Optional
 from typing_extensions import Annotated, NotRequired, TypedDict
+from unkey.py import models
 from unkey.py.types import (
     BaseModel,
     Nullable,
@@ -108,6 +110,10 @@ class V2EnvironmentsUpdateSettingsRequestBodyTypedDict(TypedDict):
     """
     upstream_protocol: NotRequired[EnvironmentUpstreamProtocol]
     r"""Protocol used to reach the container.
+
+    """
+    ingress_mode: NotRequired[EnvironmentIngressMode]
+    r"""Who can reach the app's deployments. `public` gives each deployment generated domains and allows custom domains. `private` gives no public domains. A change applies to the next deployment.
 
     """
     openapi_spec_path: NotRequired[Nullable[str]]
@@ -236,6 +242,13 @@ class V2EnvironmentsUpdateSettingsRequestBody(BaseModel):
 
     """
 
+    ingress_mode: Annotated[
+        Optional[EnvironmentIngressMode], pydantic.Field(alias="ingressMode")
+    ] = None
+    r"""Who can reach the app's deployments. `public` gives each deployment generated domains and allows custom domains. `private` gives no public domains. A change applies to the next deployment.
+
+    """
+
     openapi_spec_path: Annotated[
         OptionalNullable[str], pydantic.Field(alias="openapiSpecPath")
     ] = UNSET
@@ -251,6 +264,15 @@ class V2EnvironmentsUpdateSettingsRequestBody(BaseModel):
     an empty list is rejected because an environment cannot have zero regions.
 
     """
+
+    @field_serializer("ingress_mode")
+    def serialize_ingress_mode(self, value):
+        if isinstance(value, str):
+            try:
+                return models.EnvironmentIngressMode(value)
+            except ValueError:
+                return value
+        return value
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
@@ -272,6 +294,7 @@ class V2EnvironmentsUpdateSettingsRequestBody(BaseModel):
                 "healthcheck",
                 "shutdownSignal",
                 "upstreamProtocol",
+                "ingressMode",
                 "openapiSpecPath",
                 "regions",
             ]

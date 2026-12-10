@@ -5,6 +5,7 @@ from enum import Enum
 
 
 class ConnectionResourceType(str, Enum):
-    r"""The type of the resource that an environment connects to."""
+    r"""The type of the resource that an environment connects to. `app` is another app in the same project, reached over private networking."""
 
     PLANETSCALE_DATABASE = "planetscale_database"
+    APP = "app"
