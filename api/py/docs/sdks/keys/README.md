@@ -14,13 +14,13 @@ API key management operations
 * [migrate_keys](#migrate_keys) - Migrate API key(s)
 * [remove_permissions](#remove_permissions) - Remove key permissions
 * [remove_roles](#remove_roles) - Remove key roles
-* [reroll_key](#reroll_key) - Reroll Key
 * [set_permissions](#set_permissions) - Set key permissions
 * [set_roles](#set_roles) - Set key roles
 * [update_credits](#update_credits) - Update key credits
 * [update_key](#update_key) - Update key settings
 * [verify_key](#verify_key) - Verify API key
 * [whoami](#whoami) - Get API key by hash
+* [reroll_key](#reroll_key) - Reroll API key
 
 ## add_permissions
 
@@ -604,84 +604,6 @@ with Unkey(
 | errors.InternalServerErrorResponse  | 500                                 | application/json                    |
 | errors.APIError                     | 4XX, 5XX                            | \*/\*                               |
 
-## reroll_key
-
-Generate a new API key while preserving the configuration from an existing key.
-
-This operation creates a fresh key with a new token while maintaining all settings from the original key:
-- Permissions and roles
-- Custom metadata
-- Rate limit configurations
-- Identity associations
-- Remaining credits
-- Recovery settings
-
-**Key Generation:**
-- The system attempts to extract the prefix from the original key
-- If prefix extraction fails, the default API prefix is used
-- Key length follows the API's default byte configuration (or 16 bytes if not specified)
-
-**Original Key Handling:**
-- The original key will be revoked after the duration specified in `expiration`
-- Set `expiration` to 0 to revoke immediately
-- This allows for graceful key rotation with an overlap period
-
-Common use cases include:
-- Rotating keys for security compliance
-- Issuing replacement keys for compromised credentials
-- Creating backup keys with identical permissions
-
-**Important:** Analytics and usage metrics are tracked at both the key level AND identity level. If the original key has an identity, the new key will inherit it, allowing you to track usage across both individual keys and the overall identity.
-
-**Required Permissions**
-
-Your credential must grant `write` on the original key:
-`unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/<key_id>#write`.
-A matching wildcard grant also satisfies this requirement. The same permission applies to recoverable keys.
-
-
-### Example Usage
-
-<!-- UsageSnippet language="python" operationID="keys.rerollKey" method="post" path="/v2/keys.rerollKey" -->
-```python
-from unkey.py import Unkey
-
-
-with Unkey(
-    root_key="<YOUR_BEARER_TOKEN_HERE>",
-) as unkey:
-
-    res = unkey.keys.reroll_key(key_id="key_2cGKbMxRyIzhCxo1Idjz8q", expiration=86400000)
-
-    # Handle response
-    print(res)
-
-```
-
-### Parameters
-
-| Parameter                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Required                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Example                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `key_id`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | *str*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | The database identifier of the key to reroll.<br/><br/>This is the unique ID returned when creating or listing keys, NOT the actual API key token.<br/>You can find this ID in:<br/>- The response from `keys.createKey`<br/>- Key verification responses<br/>- The Unkey dashboard<br/>- API key listing endpoints<br/>                                                                                                                                                                                                                                                                                                                  | key_2cGKbMxRyIzhCxo1Idjz8q                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `expiration`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | *Nullable[int]*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Duration in milliseconds until the ORIGINAL key is revoked, starting from now.<br/><br/>This parameter controls the overlap period for key rotation:<br/>- Set to `0` to revoke the original key immediately<br/>- Positive values keep the original key active for the specified duration<br/>- Set to `null` to keep the original key active; it keeps its current expiration, if any<br/>- Allows graceful migration by giving users time to update their credentials<br/><br/>Common overlap periods:<br/>- Immediate revocation: 0<br/>- 1 hour grace period: 3600000<br/>- 24 hours grace period: 86400000<br/>- 7 days grace period: 604800000<br/>- 30 days grace period: 2592000000<br/> | 86400000                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `retries`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Configuration to override the default retry behavior of the client.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-
-### Response
-
-**[models.V2KeysRerollKeyResponseBody](../../models/v2keysrerollkeyresponsebody.md)**
-
-### Errors
-
-| Error Type                          | Status Code                         | Content Type                        |
-| ----------------------------------- | ----------------------------------- | ----------------------------------- |
-| errors.BadRequestErrorResponse      | 400                                 | application/json                    |
-| errors.UnauthorizedErrorResponse    | 401                                 | application/json                    |
-| errors.ForbiddenErrorResponse       | 403                                 | application/json                    |
-| errors.NotFoundErrorResponse        | 404                                 | application/json                    |
-| errors.TooManyRequestsErrorResponse | 429                                 | application/problem+json            |
-| errors.InternalServerErrorResponse  | 500                                 | application/json                    |
-| errors.APIError                     | 4XX, 5XX                            | \*/\*                               |
-
 ## set_permissions
 
 Replace all permissions on a key with the specified set in a single atomic operation.
@@ -1128,3 +1050,62 @@ with Unkey(
 | errors.TooManyRequestsErrorResponse | 429                                 | application/problem+json            |
 | errors.InternalServerErrorResponse  | 500                                 | application/json                    |
 | errors.APIError                     | 4XX, 5XX                            | \*/\*                               |
+
+## reroll_key
+
+Create a new key that copies an existing key's name, metadata, identity, credits, rate limits, roles, permissions, expiration, and enabled state.
+
+The keyspace sets how the new key is generated and stored:
+- The new key uses the original key's prefix. If the original key has none, it uses the keyspace's default prefix, if any.
+- The random part of every key has a fixed length and about 256 bits of entropy.
+- Unkey always stores a hash of the key. If the keyspace enables recovery, Unkey also stores an encrypted value that allows recovering the key later.
+
+**Required Permissions**
+
+Your credential needs `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/<key_id>#write`.
+
+Without write permission, this endpoint returns 404 so the caller cannot tell whether the key exists. If your credential can read the key, it returns 403 and names the missing permission.
+
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="keys.rerollKey" method="post" path="/v3/keys.rerollKey" -->
+```python
+from unkey.py import Unkey
+
+
+with Unkey(
+    root_key="<YOUR_BEARER_TOKEN_HERE>",
+) as unkey:
+
+    res = unkey.keys.reroll_key(key_id="key_2cGKbMxRyIzhCxo1Idjz8q", expiration=86400000)
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                                                                      | Type                                                                                                           | Required                                                                                                       | Description                                                                                                    | Example                                                                                                        |
+| -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `key_id`                                                                                                       | *str*                                                                                                          | :heavy_check_mark:                                                                                             | The ID of the key to reroll.                                                                                   | key_2cGKbMxRyIzhCxo1Idjz8q                                                                                     |
+| `expiration`                                                                                                   | *Nullable[int]*                                                                                                | :heavy_check_mark:                                                                                             | Milliseconds until the original key expires.<br/>`0` expires it immediately. `null` keeps its current expiration.<br/> | 86400000                                                                                                       |
+| `retries`                                                                                                      | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                               | :heavy_minus_sign:                                                                                             | Configuration to override the default retry behavior of the client.                                            |                                                                                                                |
+
+### Response
+
+**[models.V3KeysRerollKeyResponseBody](../../models/v3keysrerollkeyresponsebody.md)**
+
+### Errors
+
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| errors.BadRequestErrorResponse         | 400                                    | application/json                       |
+| errors.UnauthorizedErrorResponse       | 401                                    | application/json                       |
+| errors.ForbiddenErrorResponse          | 403                                    | application/json                       |
+| errors.NotFoundErrorResponse           | 404                                    | application/json                       |
+| errors.PreconditionFailedErrorResponse | 412                                    | application/json                       |
+| errors.TooManyRequestsErrorResponse    | 429                                    | application/problem+json               |
+| errors.InternalServerErrorResponse     | 500                                    | application/json                       |
+| errors.APIError                        | 4XX, 5XX                               | \*/\*                                  |

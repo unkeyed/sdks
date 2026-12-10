@@ -1055,6 +1055,8 @@ class PortalSDK(BaseSDK):
         including when the keyspace stores encrypted keys.
         - `keys:create` requires `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/*#write`,
         the same permission creating a key with `keys.createKey` requires.
+        - `keys:delete` requires `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/*#delete`,
+        the same permission deleting a key with `keys.deleteKey` requires.
         - `analytics:read` requires `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/logs#read`.
 
         Broader URN grants that cover these resources and actions are also accepted.
@@ -1085,16 +1087,20 @@ class PortalSDK(BaseSDK):
             configured on the portal. An end user can never see another identity's
             keys.
 
-            Rerolling, key creation, and usage analytics are all reached from the
-            keys page, so `keys:reroll`, `keys:create`, and `analytics:read` each
-            require `keys:read` in the same session; requesting any of them without it
-            is rejected.
+            Rerolling, key creation, key deletion, and usage analytics are all reached
+            from the keys page, so `keys:reroll`, `keys:create`, `keys:delete`, and
+            `analytics:read` each require `keys:read` in the same session; requesting
+            any of them without it is rejected.
 
             `keys:create` lets the end user create keys for themselves, bounded by the
             `keyCreation` policy, which it requires. It is not available on a portal
             mapped to an app. Created keys never carry credits, so do not grant it if
             you bill on credits. Created keys are ordinary keys in your keyspace: they
             keep working after the session ends, until they expire or you revoke them.
+
+            `keys:delete` lets the end user delete their own keys. The key stops
+            verifying and can't be restored, but its record is kept for audit logs and
+            analytics. It is not available on a portal mapped to an app.
 
             Each scope requires the equivalent permission on your own root key. See
             Required Permissions on this operation.
@@ -1192,10 +1198,7 @@ class PortalSDK(BaseSDK):
                 tags=["portal"],
                 extensions={
                     "x-unkey-mcp": {
-                        "destructive": False,
-                        "idempotent": False,
-                        "readOnly": False,
-                        "toolsets": ["v2"],
+                        "exclude": "Returns only a portal URL that is itself a credential, which MCP tool results must not carry."
                     }
                 },
             ),
@@ -1299,6 +1302,8 @@ class PortalSDK(BaseSDK):
         including when the keyspace stores encrypted keys.
         - `keys:create` requires `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/*#write`,
         the same permission creating a key with `keys.createKey` requires.
+        - `keys:delete` requires `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/*#delete`,
+        the same permission deleting a key with `keys.deleteKey` requires.
         - `analytics:read` requires `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/logs#read`.
 
         Broader URN grants that cover these resources and actions are also accepted.
@@ -1329,16 +1334,20 @@ class PortalSDK(BaseSDK):
             configured on the portal. An end user can never see another identity's
             keys.
 
-            Rerolling, key creation, and usage analytics are all reached from the
-            keys page, so `keys:reroll`, `keys:create`, and `analytics:read` each
-            require `keys:read` in the same session; requesting any of them without it
-            is rejected.
+            Rerolling, key creation, key deletion, and usage analytics are all reached
+            from the keys page, so `keys:reroll`, `keys:create`, `keys:delete`, and
+            `analytics:read` each require `keys:read` in the same session; requesting
+            any of them without it is rejected.
 
             `keys:create` lets the end user create keys for themselves, bounded by the
             `keyCreation` policy, which it requires. It is not available on a portal
             mapped to an app. Created keys never carry credits, so do not grant it if
             you bill on credits. Created keys are ordinary keys in your keyspace: they
             keep working after the session ends, until they expire or you revoke them.
+
+            `keys:delete` lets the end user delete their own keys. The key stops
+            verifying and can't be restored, but its record is kept for audit logs and
+            analytics. It is not available on a portal mapped to an app.
 
             Each scope requires the equivalent permission on your own root key. See
             Required Permissions on this operation.
@@ -1436,10 +1445,7 @@ class PortalSDK(BaseSDK):
                 tags=["portal"],
                 extensions={
                     "x-unkey-mcp": {
-                        "destructive": False,
-                        "idempotent": False,
-                        "readOnly": False,
-                        "toolsets": ["v2"],
+                        "exclude": "Returns only a portal URL that is itself a credential, which MCP tool results must not carry."
                     }
                 },
             ),
@@ -1772,6 +1778,284 @@ class PortalSDK(BaseSDK):
             )
             raise errors.NotFoundErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "429", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.TooManyRequestsErrorResponseData, http_res
+            )
+            raise errors.TooManyRequestsErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "500", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.InternalServerErrorResponseData, http_res
+            )
+            raise errors.InternalServerErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+
+        raise errors.APIError("Unexpected response received", http_res)
+
+    def delete_key(
+        self,
+        *,
+        security: Union[
+            models.PortalDeleteKeySecurity, models.PortalDeleteKeySecurityTypedDict
+        ],
+        key_id: str,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.V2KeysDeleteKeyResponseBody:
+        r"""Delete portal key
+
+        Delete an API key owned by the authenticated portal session's end user.
+        The key stops verifying immediately.
+
+        This is the portal-scoped variant of `keys.deleteKey`. It authenticates only
+        with a portal session cookie, always soft deletes, and may only delete keys
+        owned by the session's external identity; any other key returns 404.
+
+
+        :param security:
+        :param key_id: The database identifier of the key to delete, as returned by `portal.listKeys`.
+            The key must belong to the portal session's end user.
+
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.V2PortalDeleteKeyRequestBody(
+            key_id=key_id,
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/v2/portal.deleteKey",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=utils.get_pydantic_model(security, models.PortalDeleteKeySecurity),
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request, False, False, "json", models.V2PortalDeleteKeyRequestBody
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(50, 1000, 1.5, 10000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["5XX"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="portal.deleteKey",
+                oauth2_scopes=None,
+                security_source=security,
+                tags=["portal"],
+                extensions={
+                    "x-excluded": True,
+                    "x-unkey-mcp": {
+                        "exclude": "Authenticated by the portal session cookie, which an MCP client cannot hold."
+                    },
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.V2KeysDeleteKeyResponseBody, http_res)
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.BadRequestErrorResponseData, http_res
+            )
+            raise errors.BadRequestErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UnauthorizedErrorResponseData, http_res
+            )
+            raise errors.UnauthorizedErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ForbiddenErrorResponseData, http_res
+            )
+            raise errors.ForbiddenErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.NotFoundErrorResponseData, http_res
+            )
+            raise errors.NotFoundErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/problem+json"):
+            response_data = unmarshal_json_response(
+                errors.TooManyRequestsErrorResponseData, http_res
+            )
+            raise errors.TooManyRequestsErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "500", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.InternalServerErrorResponseData, http_res
+            )
+            raise errors.InternalServerErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+
+        raise errors.APIError("Unexpected response received", http_res)
+
+    async def delete_key_async(
+        self,
+        *,
+        security: Union[
+            models.PortalDeleteKeySecurity, models.PortalDeleteKeySecurityTypedDict
+        ],
+        key_id: str,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.V2KeysDeleteKeyResponseBody:
+        r"""Delete portal key
+
+        Delete an API key owned by the authenticated portal session's end user.
+        The key stops verifying immediately.
+
+        This is the portal-scoped variant of `keys.deleteKey`. It authenticates only
+        with a portal session cookie, always soft deletes, and may only delete keys
+        owned by the session's external identity; any other key returns 404.
+
+
+        :param security:
+        :param key_id: The database identifier of the key to delete, as returned by `portal.listKeys`.
+            The key must belong to the portal session's end user.
+
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.V2PortalDeleteKeyRequestBody(
+            key_id=key_id,
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/v2/portal.deleteKey",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=utils.get_pydantic_model(security, models.PortalDeleteKeySecurity),
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request, False, False, "json", models.V2PortalDeleteKeyRequestBody
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(50, 1000, 1.5, 10000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["5XX"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="portal.deleteKey",
+                oauth2_scopes=None,
+                security_source=security,
+                tags=["portal"],
+                extensions={
+                    "x-excluded": True,
+                    "x-unkey-mcp": {
+                        "exclude": "Authenticated by the portal session cookie, which an MCP client cannot hold."
+                    },
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.V2KeysDeleteKeyResponseBody, http_res)
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.BadRequestErrorResponseData, http_res
+            )
+            raise errors.BadRequestErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UnauthorizedErrorResponseData, http_res
+            )
+            raise errors.UnauthorizedErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ForbiddenErrorResponseData, http_res
+            )
+            raise errors.ForbiddenErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.NotFoundErrorResponseData, http_res
+            )
+            raise errors.NotFoundErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/problem+json"):
             response_data = unmarshal_json_response(
                 errors.TooManyRequestsErrorResponseData, http_res
             )

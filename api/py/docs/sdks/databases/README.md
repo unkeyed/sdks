@@ -885,8 +885,10 @@ with Unkey(
 
     res = unkey.databases.list_branches(project="proj_1234abcd", database="proj_1234abcd", limit=100, cursor="2")
 
-    # Handle response
-    print(res)
+    while res is not None:
+        # Handle items
+
+        res = res.next()
 
 ```
 ### Example Usage: branches
@@ -902,8 +904,10 @@ with Unkey(
 
     res = unkey.databases.list_branches(project="proj_1234abcd", database="proj_1234abcd", limit=100, cursor="2")
 
-    # Handle response
-    print(res)
+    while res is not None:
+        # Handle items
+
+        res = res.next()
 
 ```
 ### Example Usage: byId
@@ -919,8 +923,10 @@ with Unkey(
 
     res = unkey.databases.list_branches(project="proj_1234abcd", database="psdb_1234abcd", limit=100, cursor="2")
 
-    # Handle response
-    print(res)
+    while res is not None:
+        # Handle items
+
+        res = res.next()
 
 ```
 ### Example Usage: byName
@@ -936,8 +942,10 @@ with Unkey(
 
     res = unkey.databases.list_branches(project="payments-service", database="payments", limit=100, cursor="2")
 
-    # Handle response
-    print(res)
+    while res is not None:
+        # Handle items
+
+        res = res.next()
 
 ```
 ### Example Usage: databaseNotFound
@@ -953,8 +961,10 @@ with Unkey(
 
     res = unkey.databases.list_branches(project="proj_1234abcd", database="proj_1234abcd", limit=100, cursor="2")
 
-    # Handle response
-    print(res)
+    while res is not None:
+        # Handle items
+
+        res = res.next()
 
 ```
 ### Example Usage: paginated
@@ -970,8 +980,10 @@ with Unkey(
 
     res = unkey.databases.list_branches(project="payments-service", database="payments", limit=20, cursor="2")
 
-    # Handle response
-    print(res)
+    while res is not None:
+        # Handle items
+
+        res = res.next()
 
 ```
 ### Example Usage: planetscaleForbids
@@ -987,8 +999,10 @@ with Unkey(
 
     res = unkey.databases.list_branches(project="proj_1234abcd", database="proj_1234abcd", limit=100, cursor="2")
 
-    # Handle response
-    print(res)
+    while res is not None:
+        # Handle items
+
+        res = res.next()
 
 ```
 ### Example Usage: planetscaleRateLimited
@@ -1004,8 +1018,10 @@ with Unkey(
 
     res = unkey.databases.list_branches(project="proj_1234abcd", database="proj_1234abcd", limit=100, cursor="2")
 
-    # Handle response
-    print(res)
+    while res is not None:
+        # Handle items
+
+        res = res.next()
 
 ```
 ### Example Usage: planetscaleUnavailable
@@ -1021,8 +1037,10 @@ with Unkey(
 
     res = unkey.databases.list_branches(project="proj_1234abcd", database="proj_1234abcd", limit=100, cursor="2")
 
-    # Handle response
-    print(res)
+    while res is not None:
+        # Handle items
+
+        res = res.next()
 
 ```
 ### Example Usage: reconnectRequired
@@ -1038,8 +1056,10 @@ with Unkey(
 
     res = unkey.databases.list_branches(project="proj_1234abcd", database="proj_1234abcd", limit=100, cursor="2")
 
-    # Handle response
-    print(res)
+    while res is not None:
+        # Handle items
+
+        res = res.next()
 
 ```
 
@@ -1055,7 +1075,7 @@ with Unkey(
 
 ### Response
 
-**[models.V2DatabasesListBranchesResponseBody](../../models/v2databaseslistbranchesresponsebody.md)**
+**[models.DatabasesListBranchesResponse](../../models/databaseslistbranchesresponse.md)**
 
 ### Errors
 
@@ -1108,8 +1128,10 @@ with Unkey(
 
     res = unkey.databases.list_databases(project="proj_1234abcd", limit=100, cursor="psdb_1234abcd")
 
-    # Handle response
-    print(res)
+    while res is not None:
+        # Handle items
+
+        res = res.next()
 
 ```
 ### Example Usage: byProjectSlug
@@ -1125,8 +1147,10 @@ with Unkey(
 
     res = unkey.databases.list_databases(project="payments-service", limit=100, cursor="psdb_1234abcd")
 
-    # Handle response
-    print(res)
+    while res is not None:
+        # Handle items
+
+        res = res.next()
 
 ```
 ### Example Usage: databaseList
@@ -1142,8 +1166,10 @@ with Unkey(
 
     res = unkey.databases.list_databases(project="proj_1234abcd", limit=100, cursor="psdb_1234abcd")
 
-    # Handle response
-    print(res)
+    while res is not None:
+        # Handle items
+
+        res = res.next()
 
 ```
 ### Example Usage: paginated
@@ -1159,8 +1185,10 @@ with Unkey(
 
     res = unkey.databases.list_databases(project="payments-service", limit=10, cursor="psdb_1234abcd")
 
-    # Handle response
-    print(res)
+    while res is not None:
+        # Handle items
+
+        res = res.next()
 
 ```
 ### Example Usage: projectNotFound
@@ -1176,8 +1204,10 @@ with Unkey(
 
     res = unkey.databases.list_databases(project="proj_1234abcd", limit=100, cursor="psdb_1234abcd")
 
-    # Handle response
-    print(res)
+    while res is not None:
+        # Handle items
+
+        res = res.next()
 
 ```
 
@@ -1192,7 +1222,7 @@ with Unkey(
 
 ### Response
 
-**[models.V2DatabasesListDatabasesResponseBody](../../models/v2databaseslistdatabasesresponsebody.md)**
+**[models.DatabasesListDatabasesResponse](../../models/databaseslistdatabasesresponse.md)**
 
 ### Errors
 

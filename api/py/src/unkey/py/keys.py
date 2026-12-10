@@ -822,10 +822,7 @@ class Keys(BaseSDK):
                 tags=["keys"],
                 extensions={
                     "x-unkey-mcp": {
-                        "destructive": False,
-                        "idempotent": False,
-                        "readOnly": False,
-                        "toolsets": ["v2"],
+                        "exclude": "Its result is a new key's secret, which MCP tool results must not carry."
                     }
                 },
             ),
@@ -1063,10 +1060,7 @@ class Keys(BaseSDK):
                 tags=["keys"],
                 extensions={
                     "x-unkey-mcp": {
-                        "destructive": False,
-                        "idempotent": False,
-                        "readOnly": False,
-                        "toolsets": ["v2"],
+                        "exclude": "Its result is a new key's secret, which MCP tool results must not carry."
                     }
                 },
             ),
@@ -2657,378 +2651,6 @@ class Keys(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
-    def reroll_key(
-        self,
-        *,
-        key_id: str,
-        expiration: Nullable[int],
-        retries: OptionalNullable[utils.RetryConfig] = UNSET,
-        server_url: Optional[str] = None,
-        timeout_ms: Optional[int] = None,
-        http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.V2KeysRerollKeyResponseBody:
-        r"""Reroll Key
-
-        Generate a new API key while preserving the configuration from an existing key.
-
-        This operation creates a fresh key with a new token while maintaining all settings from the original key:
-        - Permissions and roles
-        - Custom metadata
-        - Rate limit configurations
-        - Identity associations
-        - Remaining credits
-        - Recovery settings
-
-        **Key Generation:**
-        - The system attempts to extract the prefix from the original key
-        - If prefix extraction fails, the default API prefix is used
-        - Key length follows the API's default byte configuration (or 16 bytes if not specified)
-
-        **Original Key Handling:**
-        - The original key will be revoked after the duration specified in `expiration`
-        - Set `expiration` to 0 to revoke immediately
-        - This allows for graceful key rotation with an overlap period
-
-        Common use cases include:
-        - Rotating keys for security compliance
-        - Issuing replacement keys for compromised credentials
-        - Creating backup keys with identical permissions
-
-        **Important:** Analytics and usage metrics are tracked at both the key level AND identity level. If the original key has an identity, the new key will inherit it, allowing you to track usage across both individual keys and the overall identity.
-
-        **Required Permissions**
-
-        Your credential must grant `write` on the original key:
-        `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/<key_id>#write`.
-        A matching wildcard grant also satisfies this requirement. The same permission applies to recoverable keys.
-
-
-        :param key_id: The database identifier of the key to reroll.
-
-            This is the unique ID returned when creating or listing keys, NOT the actual API key token.
-            You can find this ID in:
-            - The response from `keys.createKey`
-            - Key verification responses
-            - The Unkey dashboard
-            - API key listing endpoints
-
-        :param expiration: Duration in milliseconds until the ORIGINAL key is revoked, starting from now.
-
-            This parameter controls the overlap period for key rotation:
-            - Set to `0` to revoke the original key immediately
-            - Positive values keep the original key active for the specified duration
-            - Set to `null` to keep the original key active; it keeps its current expiration, if any
-            - Allows graceful migration by giving users time to update their credentials
-
-            Common overlap periods:
-            - Immediate revocation: 0
-            - 1 hour grace period: 3600000
-            - 24 hours grace period: 86400000
-            - 7 days grace period: 604800000
-            - 30 days grace period: 2592000000
-
-        :param retries: Override the default retry configuration for this method
-        :param server_url: Override the default server URL for this method
-        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
-        :param http_headers: Additional headers to set or replace on requests.
-        """
-        base_url = None
-        url_variables = None
-        if timeout_ms is None:
-            timeout_ms = self.sdk_configuration.timeout_ms
-
-        if server_url is not None:
-            base_url = server_url
-        else:
-            base_url = self._get_url(base_url, url_variables)
-
-        request = models.V2KeysRerollKeyRequestBody(
-            key_id=key_id,
-            expiration=expiration,
-        )
-
-        req = self._build_request(
-            method="POST",
-            path="/v2/keys.rerollKey",
-            base_url=base_url,
-            url_variables=url_variables,
-            request=request,
-            request_body_required=True,
-            request_has_path_params=False,
-            request_has_query_params=True,
-            user_agent_header="user-agent",
-            accept_header_value="application/json",
-            http_headers=http_headers,
-            security=self.sdk_configuration.security,
-            get_serialized_body=lambda: utils.serialize_request_body(
-                request, False, False, "json", models.V2KeysRerollKeyRequestBody
-            ),
-            allow_empty_value=None,
-            timeout_ms=timeout_ms,
-        )
-
-        if retries == UNSET:
-            if self.sdk_configuration.retry_config is not UNSET:
-                retries = self.sdk_configuration.retry_config
-            else:
-                retries = utils.RetryConfig(
-                    "backoff", utils.BackoffStrategy(50, 1000, 1.5, 10000), True
-                )
-
-        retry_config = None
-        if isinstance(retries, utils.RetryConfig):
-            retry_config = (retries, ["5XX"])
-
-        http_res = self.do_request(
-            hook_ctx=HookContext(
-                config=self.sdk_configuration,
-                base_url=base_url or "",
-                operation_id="keys.rerollKey",
-                oauth2_scopes=None,
-                security_source=self.sdk_configuration.security,
-                tags=["keys"],
-                extensions={
-                    "x-unkey-mcp": {
-                        "destructive": True,
-                        "idempotent": False,
-                        "readOnly": False,
-                        "toolsets": ["v2"],
-                    }
-                },
-            ),
-            request=req,
-            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
-            retry_config=retry_config,
-        )
-
-        response_data: Any = None
-        if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.V2KeysRerollKeyResponseBody, http_res)
-        if utils.match_response(http_res, "400", "application/json"):
-            response_data = unmarshal_json_response(
-                errors.BadRequestErrorResponseData, http_res
-            )
-            raise errors.BadRequestErrorResponse(response_data, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
-            response_data = unmarshal_json_response(
-                errors.UnauthorizedErrorResponseData, http_res
-            )
-            raise errors.UnauthorizedErrorResponse(response_data, http_res)
-        if utils.match_response(http_res, "403", "application/json"):
-            response_data = unmarshal_json_response(
-                errors.ForbiddenErrorResponseData, http_res
-            )
-            raise errors.ForbiddenErrorResponse(response_data, http_res)
-        if utils.match_response(http_res, "404", "application/json"):
-            response_data = unmarshal_json_response(
-                errors.NotFoundErrorResponseData, http_res
-            )
-            raise errors.NotFoundErrorResponse(response_data, http_res)
-        if utils.match_response(http_res, "429", "application/problem+json"):
-            response_data = unmarshal_json_response(
-                errors.TooManyRequestsErrorResponseData, http_res
-            )
-            raise errors.TooManyRequestsErrorResponse(response_data, http_res)
-        if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(
-                errors.InternalServerErrorResponseData, http_res
-            )
-            raise errors.InternalServerErrorResponse(response_data, http_res)
-        if utils.match_response(http_res, "4XX", "*"):
-            http_res_text = utils.stream_to_text(http_res)
-            raise errors.APIError("API error occurred", http_res, http_res_text)
-        if utils.match_response(http_res, "5XX", "*"):
-            http_res_text = utils.stream_to_text(http_res)
-            raise errors.APIError("API error occurred", http_res, http_res_text)
-
-        raise errors.APIError("Unexpected response received", http_res)
-
-    async def reroll_key_async(
-        self,
-        *,
-        key_id: str,
-        expiration: Nullable[int],
-        retries: OptionalNullable[utils.RetryConfig] = UNSET,
-        server_url: Optional[str] = None,
-        timeout_ms: Optional[int] = None,
-        http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.V2KeysRerollKeyResponseBody:
-        r"""Reroll Key
-
-        Generate a new API key while preserving the configuration from an existing key.
-
-        This operation creates a fresh key with a new token while maintaining all settings from the original key:
-        - Permissions and roles
-        - Custom metadata
-        - Rate limit configurations
-        - Identity associations
-        - Remaining credits
-        - Recovery settings
-
-        **Key Generation:**
-        - The system attempts to extract the prefix from the original key
-        - If prefix extraction fails, the default API prefix is used
-        - Key length follows the API's default byte configuration (or 16 bytes if not specified)
-
-        **Original Key Handling:**
-        - The original key will be revoked after the duration specified in `expiration`
-        - Set `expiration` to 0 to revoke immediately
-        - This allows for graceful key rotation with an overlap period
-
-        Common use cases include:
-        - Rotating keys for security compliance
-        - Issuing replacement keys for compromised credentials
-        - Creating backup keys with identical permissions
-
-        **Important:** Analytics and usage metrics are tracked at both the key level AND identity level. If the original key has an identity, the new key will inherit it, allowing you to track usage across both individual keys and the overall identity.
-
-        **Required Permissions**
-
-        Your credential must grant `write` on the original key:
-        `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/<key_id>#write`.
-        A matching wildcard grant also satisfies this requirement. The same permission applies to recoverable keys.
-
-
-        :param key_id: The database identifier of the key to reroll.
-
-            This is the unique ID returned when creating or listing keys, NOT the actual API key token.
-            You can find this ID in:
-            - The response from `keys.createKey`
-            - Key verification responses
-            - The Unkey dashboard
-            - API key listing endpoints
-
-        :param expiration: Duration in milliseconds until the ORIGINAL key is revoked, starting from now.
-
-            This parameter controls the overlap period for key rotation:
-            - Set to `0` to revoke the original key immediately
-            - Positive values keep the original key active for the specified duration
-            - Set to `null` to keep the original key active; it keeps its current expiration, if any
-            - Allows graceful migration by giving users time to update their credentials
-
-            Common overlap periods:
-            - Immediate revocation: 0
-            - 1 hour grace period: 3600000
-            - 24 hours grace period: 86400000
-            - 7 days grace period: 604800000
-            - 30 days grace period: 2592000000
-
-        :param retries: Override the default retry configuration for this method
-        :param server_url: Override the default server URL for this method
-        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
-        :param http_headers: Additional headers to set or replace on requests.
-        """
-        base_url = None
-        url_variables = None
-        if timeout_ms is None:
-            timeout_ms = self.sdk_configuration.timeout_ms
-
-        if server_url is not None:
-            base_url = server_url
-        else:
-            base_url = self._get_url(base_url, url_variables)
-
-        request = models.V2KeysRerollKeyRequestBody(
-            key_id=key_id,
-            expiration=expiration,
-        )
-
-        req = self._build_request_async(
-            method="POST",
-            path="/v2/keys.rerollKey",
-            base_url=base_url,
-            url_variables=url_variables,
-            request=request,
-            request_body_required=True,
-            request_has_path_params=False,
-            request_has_query_params=True,
-            user_agent_header="user-agent",
-            accept_header_value="application/json",
-            http_headers=http_headers,
-            security=self.sdk_configuration.security,
-            get_serialized_body=lambda: utils.serialize_request_body(
-                request, False, False, "json", models.V2KeysRerollKeyRequestBody
-            ),
-            allow_empty_value=None,
-            timeout_ms=timeout_ms,
-        )
-
-        if retries == UNSET:
-            if self.sdk_configuration.retry_config is not UNSET:
-                retries = self.sdk_configuration.retry_config
-            else:
-                retries = utils.RetryConfig(
-                    "backoff", utils.BackoffStrategy(50, 1000, 1.5, 10000), True
-                )
-
-        retry_config = None
-        if isinstance(retries, utils.RetryConfig):
-            retry_config = (retries, ["5XX"])
-
-        http_res = await self.do_request_async(
-            hook_ctx=HookContext(
-                config=self.sdk_configuration,
-                base_url=base_url or "",
-                operation_id="keys.rerollKey",
-                oauth2_scopes=None,
-                security_source=self.sdk_configuration.security,
-                tags=["keys"],
-                extensions={
-                    "x-unkey-mcp": {
-                        "destructive": True,
-                        "idempotent": False,
-                        "readOnly": False,
-                        "toolsets": ["v2"],
-                    }
-                },
-            ),
-            request=req,
-            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
-            retry_config=retry_config,
-        )
-
-        response_data: Any = None
-        if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.V2KeysRerollKeyResponseBody, http_res)
-        if utils.match_response(http_res, "400", "application/json"):
-            response_data = unmarshal_json_response(
-                errors.BadRequestErrorResponseData, http_res
-            )
-            raise errors.BadRequestErrorResponse(response_data, http_res)
-        if utils.match_response(http_res, "401", "application/json"):
-            response_data = unmarshal_json_response(
-                errors.UnauthorizedErrorResponseData, http_res
-            )
-            raise errors.UnauthorizedErrorResponse(response_data, http_res)
-        if utils.match_response(http_res, "403", "application/json"):
-            response_data = unmarshal_json_response(
-                errors.ForbiddenErrorResponseData, http_res
-            )
-            raise errors.ForbiddenErrorResponse(response_data, http_res)
-        if utils.match_response(http_res, "404", "application/json"):
-            response_data = unmarshal_json_response(
-                errors.NotFoundErrorResponseData, http_res
-            )
-            raise errors.NotFoundErrorResponse(response_data, http_res)
-        if utils.match_response(http_res, "429", "application/problem+json"):
-            response_data = unmarshal_json_response(
-                errors.TooManyRequestsErrorResponseData, http_res
-            )
-            raise errors.TooManyRequestsErrorResponse(response_data, http_res)
-        if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(
-                errors.InternalServerErrorResponseData, http_res
-            )
-            raise errors.InternalServerErrorResponse(response_data, http_res)
-        if utils.match_response(http_res, "4XX", "*"):
-            http_res_text = await utils.stream_to_text_async(http_res)
-            raise errors.APIError("API error occurred", http_res, http_res_text)
-        if utils.match_response(http_res, "5XX", "*"):
-            http_res_text = await utils.stream_to_text_async(http_res)
-            raise errors.APIError("API error occurred", http_res, http_res_text)
-
-        raise errors.APIError("Unexpected response received", http_res)
-
     def set_permissions(
         self,
         *,
@@ -4554,10 +4176,7 @@ class Keys(BaseSDK):
                 tags=["keys"],
                 extensions={
                     "x-unkey-mcp": {
-                        "destructive": False,
-                        "idempotent": False,
-                        "readOnly": False,
-                        "toolsets": ["v2"],
+                        "exclude": "Takes a full key string, a secret that MCP clients must not ask the model for."
                     }
                 },
             ),
@@ -4752,10 +4371,7 @@ class Keys(BaseSDK):
                 tags=["keys"],
                 extensions={
                     "x-unkey-mcp": {
-                        "destructive": False,
-                        "idempotent": False,
-                        "readOnly": False,
-                        "toolsets": ["v2"],
+                        "exclude": "Takes a full key string, a secret that MCP clients must not ask the model for."
                     }
                 },
             ),
@@ -4889,7 +4505,11 @@ class Keys(BaseSDK):
                 oauth2_scopes=None,
                 security_source=self.sdk_configuration.security,
                 tags=["keys"],
-                extensions={"x-unkey-mcp": {"readOnly": True, "toolsets": ["v2"]}},
+                extensions={
+                    "x-unkey-mcp": {
+                        "exclude": "Takes a full key string, a secret that MCP clients must not ask the model for."
+                    }
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -5026,7 +4646,11 @@ class Keys(BaseSDK):
                 oauth2_scopes=None,
                 security_source=self.sdk_configuration.security,
                 tags=["keys"],
-                extensions={"x-unkey-mcp": {"readOnly": True, "toolsets": ["v2"]}},
+                extensions={
+                    "x-unkey-mcp": {
+                        "exclude": "Takes a full key string, a secret that MCP clients must not ask the model for."
+                    }
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -5056,6 +4680,308 @@ class Keys(BaseSDK):
                 errors.NotFoundErrorResponseData, http_res
             )
             raise errors.NotFoundErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/problem+json"):
+            response_data = unmarshal_json_response(
+                errors.TooManyRequestsErrorResponseData, http_res
+            )
+            raise errors.TooManyRequestsErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "500", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.InternalServerErrorResponseData, http_res
+            )
+            raise errors.InternalServerErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+
+        raise errors.APIError("Unexpected response received", http_res)
+
+    def reroll_key(
+        self,
+        *,
+        key_id: str,
+        expiration: Nullable[int],
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.V3KeysRerollKeyResponseBody:
+        r"""Reroll API key
+
+        Create a new key that copies an existing key's name, metadata, identity, credits, rate limits, roles, permissions, expiration, and enabled state.
+
+        The keyspace sets how the new key is generated and stored:
+        - The new key uses the original key's prefix. If the original key has none, it uses the keyspace's default prefix, if any.
+        - The random part of every key has a fixed length and about 256 bits of entropy.
+        - Unkey always stores a hash of the key. If the keyspace enables recovery, Unkey also stores an encrypted value that allows recovering the key later.
+
+        **Required Permissions**
+
+        Your credential needs `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/<key_id>#write`.
+
+        Without write permission, this endpoint returns 404 so the caller cannot tell whether the key exists. If your credential can read the key, it returns 403 and names the missing permission.
+
+
+        If set, this operation will use `root_key` from the global security.
+
+        :param key_id: The ID of the key to reroll.
+        :param expiration: Milliseconds until the original key expires.
+            `0` expires it immediately. `null` keeps its current expiration.
+
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.V3KeysRerollKeyRequestBody(
+            key_id=key_id,
+            expiration=expiration,
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/v3/keys.rerollKey",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request, False, False, "json", models.V3KeysRerollKeyRequestBody
+            ),
+            allow_empty_value=None,
+            allowed_fields=["root_key"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(50, 1000, 1.5, 10000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["5XX"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="keys.rerollKey",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["keys"],
+                extensions={
+                    "x-unkey-mcp": {
+                        "exclude": "Its result is a new key's secret, which MCP tool results must not carry."
+                    }
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.V3KeysRerollKeyResponseBody, http_res)
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.BadRequestErrorResponseData, http_res
+            )
+            raise errors.BadRequestErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UnauthorizedErrorResponseData, http_res
+            )
+            raise errors.UnauthorizedErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ForbiddenErrorResponseData, http_res
+            )
+            raise errors.ForbiddenErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.NotFoundErrorResponseData, http_res
+            )
+            raise errors.NotFoundErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "412", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.PreconditionFailedErrorResponseData, http_res
+            )
+            raise errors.PreconditionFailedErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/problem+json"):
+            response_data = unmarshal_json_response(
+                errors.TooManyRequestsErrorResponseData, http_res
+            )
+            raise errors.TooManyRequestsErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "500", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.InternalServerErrorResponseData, http_res
+            )
+            raise errors.InternalServerErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+
+        raise errors.APIError("Unexpected response received", http_res)
+
+    async def reroll_key_async(
+        self,
+        *,
+        key_id: str,
+        expiration: Nullable[int],
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.V3KeysRerollKeyResponseBody:
+        r"""Reroll API key
+
+        Create a new key that copies an existing key's name, metadata, identity, credits, rate limits, roles, permissions, expiration, and enabled state.
+
+        The keyspace sets how the new key is generated and stored:
+        - The new key uses the original key's prefix. If the original key has none, it uses the keyspace's default prefix, if any.
+        - The random part of every key has a fixed length and about 256 bits of entropy.
+        - Unkey always stores a hash of the key. If the keyspace enables recovery, Unkey also stores an encrypted value that allows recovering the key later.
+
+        **Required Permissions**
+
+        Your credential needs `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/<key_id>#write`.
+
+        Without write permission, this endpoint returns 404 so the caller cannot tell whether the key exists. If your credential can read the key, it returns 403 and names the missing permission.
+
+
+        If set, this operation will use `root_key` from the global security.
+
+        :param key_id: The ID of the key to reroll.
+        :param expiration: Milliseconds until the original key expires.
+            `0` expires it immediately. `null` keeps its current expiration.
+
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.V3KeysRerollKeyRequestBody(
+            key_id=key_id,
+            expiration=expiration,
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/v3/keys.rerollKey",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request, False, False, "json", models.V3KeysRerollKeyRequestBody
+            ),
+            allow_empty_value=None,
+            allowed_fields=["root_key"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(50, 1000, 1.5, 10000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["5XX"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="keys.rerollKey",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["keys"],
+                extensions={
+                    "x-unkey-mcp": {
+                        "exclude": "Its result is a new key's secret, which MCP tool results must not carry."
+                    }
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.V3KeysRerollKeyResponseBody, http_res)
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.BadRequestErrorResponseData, http_res
+            )
+            raise errors.BadRequestErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UnauthorizedErrorResponseData, http_res
+            )
+            raise errors.UnauthorizedErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ForbiddenErrorResponseData, http_res
+            )
+            raise errors.ForbiddenErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.NotFoundErrorResponseData, http_res
+            )
+            raise errors.NotFoundErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "412", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.PreconditionFailedErrorResponseData, http_res
+            )
+            raise errors.PreconditionFailedErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "429", "application/problem+json"):
             response_data = unmarshal_json_response(
                 errors.TooManyRequestsErrorResponseData, http_res

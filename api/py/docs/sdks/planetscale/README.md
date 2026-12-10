@@ -135,9 +135,9 @@ with Unkey(
 
 ## list_cluster_sizes
 
-List the cluster sizes and prices for an engine in an AWS region. Pass `size` as `cluster.size` to `databases.createDatabase` or `databases.createBranch`.
+List the cluster sizes and prices for an engine in an AWS region. Pass `size` as `cluster.size` to `databases.createDatabase` or `databases.createBranch`. A size with `development` set to `true` is for `databases.createBranch` only.
 
-`monthlyPrice` is PlanetScale's monthly list price in USD by cluster type, not a quote. A missing key means no published price. Development sizes have no `monthlyPrice` here, but a development branch can still cost money.
+`monthlyPrice` is PlanetScale's monthly list price in USD by cluster type, not a quote. A missing key means no published price for that cluster type. Development sizes have no `monthlyPrice` here, but a development branch can still cost money.
 
 Needs a connected PlanetScale account.
 
@@ -297,8 +297,10 @@ with Unkey(
 
     res = unkey.integrations.planetscale.list_organization_databases(organization="acme", limit=100, cursor="2")
 
-    # Handle response
-    print(res)
+    while res is not None:
+        # Handle items
+
+        res = res.next()
 
 ```
 ### Example Usage: firstPage
@@ -314,8 +316,10 @@ with Unkey(
 
     res = unkey.integrations.planetscale.list_organization_databases(organization="acme", limit=100, cursor="2")
 
-    # Handle response
-    print(res)
+    while res is not None:
+        # Handle items
+
+        res = res.next()
 
 ```
 ### Example Usage: notConnected
@@ -331,8 +335,10 @@ with Unkey(
 
     res = unkey.integrations.planetscale.list_organization_databases(organization="acme", limit=100, cursor="2")
 
-    # Handle response
-    print(res)
+    while res is not None:
+        # Handle items
+
+        res = res.next()
 
 ```
 ### Example Usage: paginated
@@ -348,8 +354,10 @@ with Unkey(
 
     res = unkey.integrations.planetscale.list_organization_databases(organization="acme", limit=20, cursor="2")
 
-    # Handle response
-    print(res)
+    while res is not None:
+        # Handle items
+
+        res = res.next()
 
 ```
 ### Example Usage: planetscaleRateLimited
@@ -365,8 +373,10 @@ with Unkey(
 
     res = unkey.integrations.planetscale.list_organization_databases(organization="acme", limit=100, cursor="2")
 
-    # Handle response
-    print(res)
+    while res is not None:
+        # Handle items
+
+        res = res.next()
 
 ```
 ### Example Usage: planetscaleUnavailable
@@ -382,8 +392,10 @@ with Unkey(
 
     res = unkey.integrations.planetscale.list_organization_databases(organization="acme", limit=100, cursor="2")
 
-    # Handle response
-    print(res)
+    while res is not None:
+        # Handle items
+
+        res = res.next()
 
 ```
 ### Example Usage: reconnectRequired
@@ -399,8 +411,10 @@ with Unkey(
 
     res = unkey.integrations.planetscale.list_organization_databases(organization="acme", limit=100, cursor="2")
 
-    # Handle response
-    print(res)
+    while res is not None:
+        # Handle items
+
+        res = res.next()
 
 ```
 
@@ -415,7 +429,7 @@ with Unkey(
 
 ### Response
 
-**[models.V2IntegrationsPlanetscaleListOrganizationDatabasesResponseBody](../../models/v2integrationsplanetscalelistorganizationdatabasesresponsebody.md)**
+**[models.IntegrationsPlanetscaleListOrganizationDatabasesResponse](../../models/integrationsplanetscalelistorganizationdatabasesresponse.md)**
 
 ### Errors
 
@@ -465,8 +479,10 @@ with Unkey(
 
     res = unkey.integrations.planetscale.list_organizations(limit=100, cursor="2")
 
-    # Handle response
-    print(res)
+    while res is not None:
+        # Handle items
+
+        res = res.next()
 
 ```
 ### Example Usage: notConnected
@@ -482,8 +498,10 @@ with Unkey(
 
     res = unkey.integrations.planetscale.list_organizations(limit=100, cursor="2")
 
-    # Handle response
-    print(res)
+    while res is not None:
+        # Handle items
+
+        res = res.next()
 
 ```
 ### Example Usage: organizations
@@ -499,8 +517,10 @@ with Unkey(
 
     res = unkey.integrations.planetscale.list_organizations(limit=100, cursor="2")
 
-    # Handle response
-    print(res)
+    while res is not None:
+        # Handle items
+
+        res = res.next()
 
 ```
 ### Example Usage: paginated
@@ -516,8 +536,10 @@ with Unkey(
 
     res = unkey.integrations.planetscale.list_organizations(limit=20, cursor="2")
 
-    # Handle response
-    print(res)
+    while res is not None:
+        # Handle items
+
+        res = res.next()
 
 ```
 ### Example Usage: planetscaleRateLimited
@@ -533,8 +555,10 @@ with Unkey(
 
     res = unkey.integrations.planetscale.list_organizations(limit=100, cursor="2")
 
-    # Handle response
-    print(res)
+    while res is not None:
+        # Handle items
+
+        res = res.next()
 
 ```
 ### Example Usage: planetscaleUnavailable
@@ -550,8 +574,10 @@ with Unkey(
 
     res = unkey.integrations.planetscale.list_organizations(limit=100, cursor="2")
 
-    # Handle response
-    print(res)
+    while res is not None:
+        # Handle items
+
+        res = res.next()
 
 ```
 ### Example Usage: reconnectRequired
@@ -567,8 +593,10 @@ with Unkey(
 
     res = unkey.integrations.planetscale.list_organizations(limit=100, cursor="2")
 
-    # Handle response
-    print(res)
+    while res is not None:
+        # Handle items
+
+        res = res.next()
 
 ```
 
@@ -582,7 +610,7 @@ with Unkey(
 
 ### Response
 
-**[models.V2IntegrationsPlanetscaleListOrganizationsResponseBody](../../models/v2integrationsplanetscalelistorganizationsresponsebody.md)**
+**[models.IntegrationsPlanetscaleListOrganizationsResponse](../../models/integrationsplanetscalelistorganizationsresponse.md)**
 
 ### Errors
 

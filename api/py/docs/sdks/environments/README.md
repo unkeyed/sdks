@@ -553,7 +553,7 @@ with Unkey(
         "timeout_seconds": 2,
         "failure_threshold": 3,
         "initial_delay_seconds": 5,
-    }, shutdown_signal=models.EnvironmentShutdownSignal.SIGTERM, upstream_protocol=models.EnvironmentUpstreamProtocol.HTTP1, openapi_spec_path="/openapi.yaml", regions=[
+    }, shutdown_signal=models.EnvironmentShutdownSignal.SIGTERM, upstream_protocol=models.EnvironmentUpstreamProtocol.HTTP1, ingress_mode=models.EnvironmentIngressMode.PUBLIC, openapi_spec_path="/openapi.yaml", regions=[
         {
             "name": "us-east-1",
             "replicas": {
@@ -585,7 +585,39 @@ with Unkey(
         "timeout_seconds": 2,
         "failure_threshold": 3,
         "initial_delay_seconds": 5,
-    }, shutdown_signal=models.EnvironmentShutdownSignal.SIGTERM, upstream_protocol=models.EnvironmentUpstreamProtocol.HTTP1, openapi_spec_path="/openapi.yaml", regions=[
+    }, shutdown_signal=models.EnvironmentShutdownSignal.SIGTERM, upstream_protocol=models.EnvironmentUpstreamProtocol.HTTP1, ingress_mode=models.EnvironmentIngressMode.PUBLIC, openapi_spec_path="/openapi.yaml", regions=[
+        {
+            "name": "us-east-1",
+            "replicas": {
+                "min": 1,
+                "max": 3,
+            },
+        },
+    ])
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: privateIngress
+
+<!-- UsageSnippet language="python" operationID="environments.updateSettings" method="post" path="/v2/environments.updateSettings" example="privateIngress" -->
+```python
+from unkey.py import Unkey, models
+
+
+with Unkey(
+    root_key="<YOUR_BEARER_TOKEN_HERE>",
+) as unkey:
+
+    res = unkey.environments.update_settings(project="proj_1234abcd", app="proj_1234abcd", environment="proj_1234abcd", dockerfile="./Dockerfile", root_directory=".", build_command="pnpm --filter api build", auto_deploy=True, port=8080, v_cpus=1.0, memory_mib=512, storage_mib=1024, healthcheck={
+        "method": models.EnvironmentHealthcheckMethod.GET,
+        "path": "/healthz",
+        "interval_seconds": 10,
+        "timeout_seconds": 2,
+        "failure_threshold": 3,
+        "initial_delay_seconds": 5,
+    }, shutdown_signal=models.EnvironmentShutdownSignal.SIGTERM, upstream_protocol=models.EnvironmentUpstreamProtocol.HTTP1, ingress_mode=models.EnvironmentIngressMode.PUBLIC, openapi_spec_path="/openapi.yaml", regions=[
         {
             "name": "us-east-1",
             "replicas": {
@@ -617,7 +649,7 @@ with Unkey(
         "timeout_seconds": 2,
         "failure_threshold": 3,
         "initial_delay_seconds": 5,
-    }, shutdown_signal=models.EnvironmentShutdownSignal.SIGTERM, upstream_protocol=models.EnvironmentUpstreamProtocol.HTTP1, openapi_spec_path="/openapi.yaml", regions=[
+    }, shutdown_signal=models.EnvironmentShutdownSignal.SIGTERM, upstream_protocol=models.EnvironmentUpstreamProtocol.HTTP1, ingress_mode=models.EnvironmentIngressMode.PUBLIC, openapi_spec_path="/openapi.yaml", regions=[
         {
             "name": "us-east-1",
             "replicas": {
@@ -649,7 +681,7 @@ with Unkey(
         "timeout_seconds": 2,
         "failure_threshold": 3,
         "initial_delay_seconds": 5,
-    }, shutdown_signal=models.EnvironmentShutdownSignal.SIGTERM, upstream_protocol=models.EnvironmentUpstreamProtocol.HTTP1, openapi_spec_path="/openapi.yaml", regions=[
+    }, shutdown_signal=models.EnvironmentShutdownSignal.SIGTERM, upstream_protocol=models.EnvironmentUpstreamProtocol.HTTP1, ingress_mode=models.EnvironmentIngressMode.PUBLIC, openapi_spec_path="/openapi.yaml", regions=[
         {
             "name": "us-east-1",
             "replicas": {
@@ -681,7 +713,7 @@ with Unkey(
         "timeout_seconds": 2,
         "failure_threshold": 3,
         "initial_delay_seconds": 5,
-    }, shutdown_signal=models.EnvironmentShutdownSignal.SIGTERM, upstream_protocol=models.EnvironmentUpstreamProtocol.HTTP1, openapi_spec_path="/openapi.yaml", regions=[
+    }, shutdown_signal=models.EnvironmentShutdownSignal.SIGTERM, upstream_protocol=models.EnvironmentUpstreamProtocol.HTTP1, ingress_mode=models.EnvironmentIngressMode.PUBLIC, openapi_spec_path="/openapi.yaml", regions=[
         {
             "name": "us-east-1",
             "replicas": {
@@ -716,6 +748,7 @@ with Unkey(
 | `healthcheck`                                                                                                                                                                                                                                                                                                                                    | [OptionalNullable[models.EnvironmentHealthcheck]](../../models/environmenthealthcheck.md)                                                                                                                                                                                                                                                        | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                               | HTTP healthcheck configuration.<br/>Omit to leave unchanged; set null to remove.<br/>                                                                                                                                                                                                                                                            |                                                                                                                                                                                                                                                                                                                                                  |
 | `shutdown_signal`                                                                                                                                                                                                                                                                                                                                | [Optional[models.EnvironmentShutdownSignal]](../../models/environmentshutdownsignal.md)                                                                                                                                                                                                                                                          | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                               | Signal sent to the container on shutdown.<br/>                                                                                                                                                                                                                                                                                                   | SIGTERM                                                                                                                                                                                                                                                                                                                                          |
 | `upstream_protocol`                                                                                                                                                                                                                                                                                                                              | [Optional[models.EnvironmentUpstreamProtocol]](../../models/environmentupstreamprotocol.md)                                                                                                                                                                                                                                                      | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                               | Protocol used to reach the container.<br/>                                                                                                                                                                                                                                                                                                       | http1                                                                                                                                                                                                                                                                                                                                            |
+| `ingress_mode`                                                                                                                                                                                                                                                                                                                                   | [Optional[models.EnvironmentIngressMode]](../../models/environmentingressmode.md)                                                                                                                                                                                                                                                                | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                               | Who can reach the app's deployments. `public` gives each deployment generated domains and allows custom domains. `private` gives no public domains. A change applies to the next deployment.<br/>                                                                                                                                                | public                                                                                                                                                                                                                                                                                                                                           |
 | `openapi_spec_path`                                                                                                                                                                                                                                                                                                                              | *OptionalNullable[str]*                                                                                                                                                                                                                                                                                                                          | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                               | Path to the OpenAPI spec file within the build. Must start with a slash.<br/>Omit to leave unchanged; set null to clear.<br/>                                                                                                                                                                                                                    | /openapi.yaml                                                                                                                                                                                                                                                                                                                                    |
 | `regions`                                                                                                                                                                                                                                                                                                                                        | List[[models.EnvironmentRegion](../../models/environmentregion.md)]                                                                                                                                                                                                                                                                              | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                               | Desired set of regions with per-region replica bounds.<br/>Omit to leave regions unchanged; when present, this replaces the full set<br/>(regions absent from the list are removed). At least one region is required;<br/>an empty list is rejected because an environment cannot have zero regions.<br/>                                        |                                                                                                                                                                                                                                                                                                                                                  |
 | `retries`                                                                                                                                                                                                                                                                                                                                        | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                                                                                                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                               | Configuration to override the default retry behavior of the client.                                                                                                                                                                                                                                                                              |                                                                                                                                                                                                                                                                                                                                                  |
@@ -726,12 +759,13 @@ with Unkey(
 
 ### Errors
 
-| Error Type                          | Status Code                         | Content Type                        |
-| ----------------------------------- | ----------------------------------- | ----------------------------------- |
-| errors.BadRequestErrorResponse      | 400                                 | application/json                    |
-| errors.UnauthorizedErrorResponse    | 401                                 | application/json                    |
-| errors.ForbiddenErrorResponse       | 403                                 | application/json                    |
-| errors.NotFoundErrorResponse        | 404                                 | application/json                    |
-| errors.TooManyRequestsErrorResponse | 429                                 | application/problem+json            |
-| errors.InternalServerErrorResponse  | 500                                 | application/json                    |
-| errors.APIError                     | 4XX, 5XX                            | \*/\*                               |
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| errors.BadRequestErrorResponse         | 400                                    | application/json                       |
+| errors.UnauthorizedErrorResponse       | 401                                    | application/json                       |
+| errors.ForbiddenErrorResponse          | 403                                    | application/json                       |
+| errors.NotFoundErrorResponse           | 404                                    | application/json                       |
+| errors.PreconditionFailedErrorResponse | 412                                    | application/json                       |
+| errors.TooManyRequestsErrorResponse    | 429                                    | application/problem+json               |
+| errors.InternalServerErrorResponse     | 500                                    | application/json                       |
+| errors.APIError                        | 4XX, 5XX                               | \*/\*                                  |
