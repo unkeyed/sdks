@@ -18,4 +18,5 @@ value := components.ScopeKeysRead
 | `ScopeKeysRead`      | keys:read            |
 | `ScopeKeysReroll`    | keys:reroll          |
 | `ScopeKeysCreate`    | keys:create          |
+| `ScopeKeysDelete`    | keys:delete          |
 | `ScopeAnalyticsRead` | analytics:read       |

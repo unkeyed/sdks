@@ -299,3 +299,13 @@ Based on:
 - [go v4.0.2] api/go
 ### Releases
 - [Go v4.0.2] https://github.com/unkeyed/sdks/releases/tag/api/go/v4.0.2 - api/go
+
+## 2026-12-10 17:43:12
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.2 (2.970.2) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [go v4.0.3] api/go
+### Releases
+- [Go v4.0.3] https://github.com/unkeyed/sdks/releases/tag/api/go/v4.0.3 - api/go
