@@ -19,6 +19,7 @@ export * from "./permissionslistpermissions.js";
 export * from "./permissionslistroles.js";
 export * from "./portalcreatekey.js";
 export * from "./portalcreatesession.js";
+export * from "./portaldeletekey.js";
 export * from "./portalexchangecode.js";
 export * from "./portalgetverifications.js";
 export * from "./portallistkeys.js";

@@ -15,6 +15,7 @@ export const Scope = {
   KeysRead: "keys:read",
   KeysReroll: "keys:reroll",
   KeysCreate: "keys:create",
+  KeysDelete: "keys:delete",
   AnalyticsRead: "analytics:read",
 } as const;
 export type Scope = ClosedEnum<typeof Scope>;
@@ -43,16 +44,20 @@ export type V2PortalCreateSessionRequestBody = {
    * configured on the portal. An end user can never see another identity's
    * keys.
    *
-   * Rerolling, key creation, and usage analytics are all reached from the
-   * keys page, so `keys:reroll`, `keys:create`, and `analytics:read` each
-   * require `keys:read` in the same session; requesting any of them without it
-   * is rejected.
+   * Rerolling, key creation, key deletion, and usage analytics are all reached
+   * from the keys page, so `keys:reroll`, `keys:create`, `keys:delete`, and
+   * `analytics:read` each require `keys:read` in the same session; requesting
+   * any of them without it is rejected.
    *
    * `keys:create` lets the end user create keys for themselves, bounded by the
    * `keyCreation` policy, which it requires. It is not available on a portal
    * mapped to an app. Created keys never carry credits, so do not grant it if
    * you bill on credits. Created keys are ordinary keys in your keyspace: they
    * keep working after the session ends, until they expire or you revoke them.
+   *
+   * `keys:delete` lets the end user delete their own keys. The key stops
+   * verifying and can't be restored, but its record is kept for audit logs and
+   * analytics. It is not available on a portal mapped to an app.
    *
    * Each scope requires the equivalent permission on your own root key. See
    * Required Permissions on this operation.

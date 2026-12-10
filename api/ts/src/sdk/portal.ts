@@ -7,6 +7,7 @@ import { portalCreateKey } from "../funcs/portalCreateKey.js";
 import { portalCreatePortal } from "../funcs/portalCreatePortal.js";
 import { portalCreateSession } from "../funcs/portalCreateSession.js";
 import { portalDeleteDomain } from "../funcs/portalDeleteDomain.js";
+import { portalDeleteKey } from "../funcs/portalDeleteKey.js";
 import { portalDeletePortal } from "../funcs/portalDeletePortal.js";
 import { portalExchangeCode } from "../funcs/portalExchangeCode.js";
 import { portalGetDomain } from "../funcs/portalGetDomain.js";
@@ -146,6 +147,8 @@ export class Portal extends ClientSDK {
    *   including when the keyspace stores encrypted keys.
    * - `keys:create` requires `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/*#write`,
    *   the same permission creating a key with `keys.createKey` requires.
+   * - `keys:delete` requires `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/*#delete`,
+   *   the same permission deleting a key with `keys.deleteKey` requires.
    * - `analytics:read` requires `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/logs#read`.
    *
    * Broader URN grants that cover these resources and actions are also accepted.
@@ -189,6 +192,30 @@ export class Portal extends ClientSDK {
   ): Promise<components.V2PortalDeleteDomainResponseBody> {
     return unwrapAsync(portalDeleteDomain(
       this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Delete portal key
+   *
+   * @remarks
+   * Delete an API key owned by the authenticated portal session's end user.
+   * The key stops verifying immediately.
+   *
+   * This is the portal-scoped variant of `keys.deleteKey`. It authenticates only
+   * with a portal session cookie, always soft deletes, and may only delete keys
+   * owned by the session's external identity; any other key returns 404.
+   */
+  async deleteKey(
+    security: operations.PortalDeleteKeySecurity,
+    request: components.V2PortalDeleteKeyRequestBody,
+    options?: RequestOptions,
+  ): Promise<components.V2KeysDeleteKeyResponseBody> {
+    return unwrapAsync(portalDeleteKey(
+      this,
+      security,
       request,
       options,
     ));

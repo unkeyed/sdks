@@ -11,6 +11,7 @@ Customer Portal session management
 * [createPortal](#createportal) - Create portal
 * [createSession](#createsession) - Create portal session
 * [deleteDomain](#deletedomain) - Delete portal domain
+* [deleteKey](#deletekey) - Delete portal key
 * [deletePortal](#deleteportal) - Delete portal
 * [exchangeCode](#exchangecode) - Exchange portal code
 * [getDomain](#getdomain) - Get portal domain
@@ -374,6 +375,8 @@ every keyspace the portal resolves to:
   including when the keyspace stores encrypted keys.
 - `keys:create` requires `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/*#write`,
   the same permission creating a key with `keys.createKey` requires.
+- `keys:delete` requires `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/*#delete`,
+  the same permission deleting a key with `keys.deleteKey` requires.
 - `analytics:read` requires `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/logs#read`.
 
 Broader URN grants that cover these resources and actions are also accepted.
@@ -620,6 +623,92 @@ run();
 | errors.ForbiddenErrorResponse       | 403                                 | application/json                    |
 | errors.NotFoundErrorResponse        | 404                                 | application/json                    |
 | errors.TooManyRequestsErrorResponse | 429                                 | application/json                    |
+| errors.InternalServerErrorResponse  | 500                                 | application/json                    |
+| errors.APIError                     | 4XX, 5XX                            | \*/\*                               |
+
+## deleteKey
+
+Delete an API key owned by the authenticated portal session's end user.
+The key stops verifying immediately.
+
+This is the portal-scoped variant of `keys.deleteKey`. It authenticates only
+with a portal session cookie, always soft deletes, and may only delete keys
+owned by the session's external identity; any other key returns 404.
+
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="portal.deleteKey" method="post" path="/v2/portal.deleteKey" -->
+```typescript
+import { Unkey } from "@unkey/api";
+
+const unkey = new Unkey();
+
+async function run() {
+  const result = await unkey.portal.deleteKey({
+    portalSession: process.env["UNKEY_PORTAL_SESSION"] ?? "",
+  }, {
+    keyId: "key_2cGKbMxRyIzhCxo1Idjz8q",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnkeyCore } from "@unkey/api/core.js";
+import { portalDeleteKey } from "@unkey/api/funcs/portalDeleteKey.js";
+
+// Use `UnkeyCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unkey = new UnkeyCore();
+
+async function run() {
+  const res = await portalDeleteKey(unkey, {
+    portalSession: process.env["UNKEY_PORTAL_SESSION"] ?? "",
+  }, {
+    keyId: "key_2cGKbMxRyIzhCxo1Idjz8q",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("portalDeleteKey failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [components.V2PortalDeleteKeyRequestBody](../../models/components/v2portaldeletekeyrequestbody.md)                                                                             | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `security`                                                                                                                                                                     | [operations.PortalDeleteKeySecurity](../../models/operations/portaldeletekeysecurity.md)                                                                                       | :heavy_check_mark:                                                                                                                                                             | The security requirements to use for the request.                                                                                                                              |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[components.V2KeysDeleteKeyResponseBody](../../models/components/v2keysdeletekeyresponsebody.md)\>**
+
+### Errors
+
+| Error Type                          | Status Code                         | Content Type                        |
+| ----------------------------------- | ----------------------------------- | ----------------------------------- |
+| errors.BadRequestErrorResponse      | 400                                 | application/json                    |
+| errors.UnauthorizedErrorResponse    | 401                                 | application/json                    |
+| errors.ForbiddenErrorResponse       | 403                                 | application/json                    |
+| errors.NotFoundErrorResponse        | 404                                 | application/json                    |
+| errors.TooManyRequestsErrorResponse | 429                                 | application/problem+json            |
 | errors.InternalServerErrorResponse  | 500                                 | application/json                    |
 | errors.APIError                     | 4XX, 5XX                            | \*/\*                               |
 
