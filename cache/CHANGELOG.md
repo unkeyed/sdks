@@ -1,5 +1,12 @@
 # @unkey/cache
 
+## 1.5.1
+
+### Patch Changes
+
+- b91413c: Backfill faster tiers after a hit in a slower tier, and surface SWR loader errors.
+- 7cee663: Use the correct Cloudflare cache purge URL.
+
 ## 1.5.0
 
 ### Minor Changes
