@@ -1,20 +1,20 @@
 lockVersion: 2.0.0
 id: 43fe009f-2e53-4f59-b943-58496679a998
 management:
-  docChecksum: 781d45d4c06f4c209853f51efd9eaebd
+  docChecksum: 084992acae4342d655c0277bf26d66a3
   docVersion: 2.0.0
-  speakeasyVersion: 1.814.2
-  generationVersion: 2.970.2
-  releaseVersion: 3.0.3
-  configChecksum: e95909006aa94f621d6fd7ddbe6ddc24
+  speakeasyVersion: 1.814.7
+  generationVersion: 2.973.8
+  releaseVersion: 3.0.4
+  configChecksum: 2afebcdc909f200a4a29a663de69ee5c
   repoURL: https://github.com/unkeyed/sdks.git
   repoSubDirectory: api/ts
   installationURL: https://github.com/unkeyed/sdks
   published: true
 persistentEdits:
-  generation_id: f9eb6a89-07a5-42a6-9e3e-fd0e856ec9d3
-  pristine_commit_hash: f147602a7b415ce609a27a6188d4a5d44f9b9f76
-  pristine_tree_hash: 00265d7e525a609686ff63b52dc5a08b43f8e0c8
+  generation_id: 87d4c485-caa8-4afa-90bc-d01966ed831e
+  pristine_commit_hash: 048c1146031fc62e1e581ca9d565e1415ac3ac8f
+  pristine_tree_hash: 5ffa9102cee52308e71bbc92af31eeb2daa8bfee
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -2278,8 +2278,8 @@ trackedFiles:
     pristine_git_object: eb8884eb549e1c6291ccb05066b9cb4d9d16de87
   docs/sdks/ratelimit/README.md:
     id: b2f3b80218aa
-    last_write_checksum: sha1:39ad8ab7b49b96625d47c21bb54731b40c0cac76
-    pristine_git_object: 3e85b3d1883418ba32c39cdf2e50803f660699b4
+    last_write_checksum: sha1:7b32c605cefdeb5b6ed9b934a615f6999fbaf957
+    pristine_git_object: 0f8104b9ca449616a9e9a7558861668e07827bd3
   docs/sdks/rootkeys/README.md:
     id: 6c7959344b5a
     last_write_checksum: sha1:b9339522bd0a9b688b16fdf9541971b1870ed23a
@@ -2310,12 +2310,12 @@ trackedFiles:
     pristine_git_object: de0a8fbcae19f26332e9eee7b811267c13c45b9a
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:43ba5ed9b3c5a431f2b5a32050acf9ef01f60b38
-    pristine_git_object: e385f3c7714bb509f9d3ef72b5c5196c35c7921d
+    last_write_checksum: sha1:ff5c68f31d0d1f9970732cdde7cbcb8ee2856877
+    pristine_git_object: 9b58a470a9f3849ac3fa1ab9945d7f4270b0a799
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:dc68d4f98f8900a28e6d4f6a9d067efbee5378c7
-    pristine_git_object: 13839ec83027fae0607672d634fc66124a7862e9
+    last_write_checksum: sha1:75270c3d09b39efaec29305e7c556fe2be4dcb61
+    pristine_git_object: e7168ff98ae60e18ae602cdb97018d63f218c8a0
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:5ca9cd6962a4ff7751198caa08a951300c4e8982
@@ -2778,8 +2778,8 @@ trackedFiles:
     pristine_git_object: 05e3a6dbc83343d9a60eba1864443e9409f3fb01
   src/funcs/ratelimitDeleteNamespace.ts:
     id: 11a9b3e076f4
-    last_write_checksum: sha1:f2b4680a1869fb59be3c331eac79ed0840be39e7
-    pristine_git_object: 2df2b5d0babec67971c522694070df7a6adcd2cf
+    last_write_checksum: sha1:f9dad9fb93505b383ca0e1b7ca577e911f8440c1
+    pristine_git_object: 3aa3d14046dc2f3dcc25eeff2f31af710f7c71da
   src/funcs/ratelimitDeleteOverride.ts:
     id: a57e20d3f008
     last_write_checksum: sha1:516f0924a1040e5b4f8ddb285c7eeef379cfcbc9
@@ -2870,8 +2870,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:eae983f5bf5d3a140aca7d4280379dad0669e379
-    pristine_git_object: b0db4e123e663781319934bec0a092011d06f41f
+    last_write_checksum: sha1:17880128d675cdb9537b983fbf96bfb9d0be98e8
+    pristine_git_object: 5d7a749089c0dc3f7231769f9af4ed6795037994
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
@@ -5126,12 +5126,12 @@ trackedFiles:
     pristine_git_object: 933ff541f1b9a010412db322ad19252eec595b34
   src/sdk/ratelimit.lazy.ts:
     id: adac55e08706
-    last_write_checksum: sha1:54a1677b5a1c591f9cb4933154a2d668d1d42733
-    pristine_git_object: 076262af8731be3845108a4f3e9432aa115fc7a3
+    last_write_checksum: sha1:c6ec17b9ca8ef4974126c078c8a6d2f22fac9538
+    pristine_git_object: ba83279d79814d88050f481f89956c40ac266a7e
   src/sdk/ratelimit.ts:
     id: 014e7f752612
-    last_write_checksum: sha1:44685c4e7cd130f16341b5a90fcb772a86d60a7d
-    pristine_git_object: aeb0ac1bb5572ac73801ce4cf4a6c0ee04ec32e8
+    last_write_checksum: sha1:8f822a971c967837ceeebc0e0a09238c3e1e406e
+    pristine_git_object: a26b5735840813f67d2c3c06ff5a47eb2b636f50
   src/sdk/rootkeys.lazy.ts:
     id: 531b8854feba
     last_write_checksum: sha1:a9330e53ebab89fdc8f420c103b2e6f2c8220665
@@ -11322,7 +11322,6 @@ examples:
           application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: "## Typescript SDK Changes:\n* `unkey.portal.deleteKey()`: **Added**\n* `unkey.portal.createSession()`: \n  *  `request.scopes[].enum(keys:delete)` **Added**\n"
 generatedFiles:
   - .gitattributes
   - .npmignore
