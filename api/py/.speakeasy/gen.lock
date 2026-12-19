@@ -1,20 +1,20 @@
 lockVersion: 2.0.0
 id: 8a9e26c7-28d4-48cc-ad07-e968ac5cd901
 management:
-  docChecksum: 781d45d4c06f4c209853f51efd9eaebd
+  docChecksum: 084992acae4342d655c0277bf26d66a3
   docVersion: 2.0.0
-  speakeasyVersion: 1.814.2
-  generationVersion: 2.970.2
-  releaseVersion: 4.0.2
-  configChecksum: 5338a7cf98f368fe07bc22a9732192ef
+  speakeasyVersion: 1.814.7
+  generationVersion: 2.973.8
+  releaseVersion: 4.0.3
+  configChecksum: d0d333f2307947ce9e55107e90d0a938
   repoURL: https://github.com/unkeyed/sdks.git
   repoSubDirectory: api/py
   installationURL: https://github.com/unkeyed/sdks.git#subdirectory=api/py
   published: true
 persistentEdits:
-  generation_id: 92a51f68-1045-4a36-a67b-3db6af091a20
-  pristine_commit_hash: f51f16da64ddf1fc0a6929947a34322f91203f21
-  pristine_tree_hash: e19d4fd229d2d30d84a1b665245cedafe36dd3b0
+  generation_id: 598168de-506b-4c41-ac7e-997af5c5de59
+  pristine_commit_hash: 6f94f48b9e0adb54ee8d41ecd1cda5b1b2bfde3a
+  pristine_tree_hash: d195a6620a94b3beb48f6557ec3305e5c1e86e84
 features:
   python:
     additionalDependencies: 1.1.0
@@ -2273,8 +2273,8 @@ trackedFiles:
     pristine_git_object: 46fe4af88194f1b83661fe0bf6c7ccca540c4fd5
   docs/sdks/ratelimit/README.md:
     id: b2f3b80218aa
-    last_write_checksum: sha1:2414b98cfc56ad613419a201dd4736bfc39ab492
-    pristine_git_object: 200c71d29b53241b9cb7843a17ca3d5bbd50e19a
+    last_write_checksum: sha1:7fe3e493040bc6bc7cc2dc25a07d380640c0fd16
+    pristine_git_object: 584e3961fc51bb579f941422399e4ebbea866abd
   docs/sdks/rootkeys/README.md:
     id: 6c7959344b5a
     last_write_checksum: sha1:e5387a0b71bd6e6fe46fa6e19ab56b85b709996d
@@ -2297,8 +2297,8 @@ trackedFiles:
     pristine_git_object: 43d75a1f5fcbc2d342920d185250d8f50a58d5e4
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:8d1c0ba01636546c96fb48ee11d9c63f1f3abe1d
-    pristine_git_object: bb67623d0caf87d5ac9090533bd09468c843e420
+    last_write_checksum: sha1:8081fafb4d3e302b913510e3a30ff1c220a7eded
+    pristine_git_object: a5cf339636b8742bc46c1ab765efbbeaa897bf08
   scripts/prepare_readme.py:
     id: e0c5957a6035
     last_write_checksum: sha1:623648abfc037d1a6a3a146251169d77b83801ae
@@ -2325,8 +2325,8 @@ trackedFiles:
     pristine_git_object: e3bace255cef14ba5daa2e931aa3c0974a372218
   src/unkey/py/_version.py:
     id: dd5769ea5724
-    last_write_checksum: sha1:a9d7f9a0a98146e4f75ecf78c269337d7a1b30ef
-    pristine_git_object: a857f753776a5b226c63349d4fe8970084850a9f
+    last_write_checksum: sha1:df623d47db8e6a4634e615d4e37db2d738a5495d
+    pristine_git_object: 815946101490af5462e7c3a9310aae70a8a67e80
   src/unkey/py/analytics.py:
     id: 8a9a23d68313
     last_write_checksum: sha1:c87badd220007d493b5c6994c2ba75ea0293fda2
@@ -4453,8 +4453,8 @@ trackedFiles:
     pristine_git_object: 3e38f1a929f7d6b1d6de74604aa87e3d8f010544
   src/unkey/py/ratelimit.py:
     id: 67e95f778961
-    last_write_checksum: sha1:4c600a4593380c2d1c0fe0c2ee9e7b025fb890d2
-    pristine_git_object: cf6e1250c7dce96e33cbdbc04477e1e0662c4b7c
+    last_write_checksum: sha1:558c2ad71c95b789fb355dff4e18f1f124407d02
+    pristine_git_object: 64e3a34a12b11401156ea15f578da523af4f4126
   src/unkey/py/rootkeys.py:
     id: e1cf82242130
     last_write_checksum: sha1:434808249954951130af861d9953bb0a50ba4f0e
@@ -10677,7 +10677,6 @@ examples:
           application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: "## Python SDK Changes:\n* `unkey.connections.create_connection()`:  `request` **Changed** (Breaking ⚠️)\n* `unkey.connections.list_connections()`: \n  *  `request.resource_type` **Changed**\n  *  `response.data[]` **Changed** (Breaking ⚠️)\n* `unkey.connections.update_connection()`:  `request.config` **Changed** (Breaking ⚠️)\n* `unkey.portal.delete_key()`: **Added**\n* `unkey.deployments.get_deployment()`:  `response.data.runtime.ingress_mode` **Added**\n* `unkey.deployments.list_deployments()`:  `response.data[].runtime.ingress_mode` **Added**\n* `unkey.domains.create_domain()`:  `error.status[412]` **Added**\n* `unkey.environments.get_environment()`:  `response.data.runtime.ingress_mode` **Added**\n* `unkey.environments.list_environments()`:  `response.data[].runtime.ingress_mode` **Added**\n* `unkey.environments.update_settings()`: \n  *  `request.ingress_mode` **Added**\n  *  `error.status[412]` **Added**\n* `unkey.keys.reroll_key()`:  `error.status[412]` **Added**\n* `unkey.portal.create_session()`: \n  *  `request.scopes[].enum(keys:delete)` **Added**\n"
 generatedFiles:
   - .gitattributes
   - .vscode/settings.json
