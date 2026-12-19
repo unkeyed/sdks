@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 1e71104d-54d7-4d66-ad20-a43a13855261
 management:
-  docChecksum: 781d45d4c06f4c209853f51efd9eaebd
+  docChecksum: 084992acae4342d655c0277bf26d66a3
   docVersion: 2.0.0
-  speakeasyVersion: 1.814.2
-  generationVersion: 2.970.2
-  releaseVersion: 4.0.3
-  configChecksum: fcca798676e95c0a043420356ca6abec
+  speakeasyVersion: 1.814.7
+  generationVersion: 2.973.8
+  releaseVersion: 4.0.4
+  configChecksum: 5176eb7d37fb7678a2c84cda2b1e1be3
   repoURL: https://github.com/unkeyed/sdks.git
   repoSubDirectory: api/go
   installationURL: https://github.com/unkeyed/sdks
 persistentEdits:
-  generation_id: 22548139-accf-480f-a890-5be3a4390397
-  pristine_commit_hash: d5b3749577d1eddaa3f36d6219829ef2c02ae503
-  pristine_tree_hash: bfd3b89ea5a6989736a1479088d11216ce0af4bb
+  generation_id: 464687cb-5d09-4671-b11b-a4029b1258ee
+  pristine_commit_hash: e12e406fcdbf4efe297d39285edd6b94ea36d992
+  pristine_tree_hash: 64fa9c3d349bff4d545af53d90fe22fe1e001fc7
 features:
   go:
     additionalDependencies: 0.1.0
@@ -2729,8 +2729,8 @@ trackedFiles:
     pristine_git_object: 1ce1abcb9ea35afd349e2c7b8dd68fba8c5a635c
   docs/sdks/ratelimit/README.md:
     id: b2f3b80218aa
-    last_write_checksum: sha1:6b517bc819593e1ba6cf82e7c6e11bd7e12d330b
-    pristine_git_object: ba104dda9c67f4cc11272eb01d599f97d8696008
+    last_write_checksum: sha1:5ce069001e73fd5d58c33f04154000356ceb27e3
+    pristine_git_object: d5684a53af6a00bdcebadfb4ba6885a46ce302d9
   docs/sdks/rootkeys/README.md:
     id: 6c7959344b5a
     last_write_checksum: sha1:159e1028b53f35e9e912b11b90bf9ca8963274a2
@@ -5313,8 +5313,8 @@ trackedFiles:
     pristine_git_object: a2bfd03459cd37ff36308617f32c04f1e3c9a1a2
   ratelimit.go:
     id: 480e0ac1bd3e
-    last_write_checksum: sha1:c7816cea6ea55ad98674fced222a9f08e3ec4cab
-    pristine_git_object: cf8c174a05e39c75aee6eb6d41529c0278384db4
+    last_write_checksum: sha1:7c48c30dc8ea1e28579c8c7d9437fe6a7b0eef9a
+    pristine_git_object: ce8c040077152746e7d1eacd2a358db0103a3c09
   retry/config.go:
     id: 82d673cb0389
     last_write_checksum: sha1:102d1953fbd7e9f312c4442c71ccca2eaaeaa27d
@@ -5341,8 +5341,8 @@ trackedFiles:
     pristine_git_object: 35c439d2661e08fcb6a854096fd7b9a8561b3938
   unkey.go:
     id: e17c3d20e92b
-    last_write_checksum: sha1:c17ad63e37feceb8fb3f2210d1e3061228909e6c
-    pristine_git_object: dc57b5e83f1619ad1b6f8cb630d6f631df7b5008
+    last_write_checksum: sha1:ba05cbe1c45fcad292d3f5cd6e27647b9751fa58
+    pristine_git_object: 8d43cd1e2b7ed941f1848022357b7be5e6f5e593
   workspace.go:
     id: e884b92e3a6b
     last_write_checksum: sha1:93dd1903ed6c82249b3c7d647e4e386e548b0ed6
@@ -11503,7 +11503,6 @@ examples:
           application/json: {"meta": {"requestId": "req_123"}, "error": {"detail": "Property foo is required but is missing.", "status": 404, "title": "Not Found", "type": "https://unkey.com/docs/errors/unkey/resource/not_found"}}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: "## Go SDK Changes:\n* `Unkey.Portal.DeleteKey()`: **Added**\n* `Unkey.Portal.CreateSession()`: \n  *  `request.Request.Scopes[].Enum(keys:delete)` **Added**\n"
 generatedFiles:
   - .gitattributes
   - /models/apierrors/badrequesterrorresponse.go
