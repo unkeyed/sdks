@@ -329,3 +329,13 @@ Based on:
 - [typescript v3.0.3] api/ts
 ### Releases
 - [NPM v3.0.3] https://www.npmjs.com/package/@unkey/api/v/3.0.3 - api/ts
+
+## 2026-12-26 00:24:03
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.8 (2.973.9) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [typescript v3.0.4] api/ts
+### Releases
+- [NPM v3.0.4] https://www.npmjs.com/package/@unkey/api/v/3.0.4 - api/ts
