@@ -1,4 +1,4 @@
-import { Err, type Result } from "@unkey/error";
+import { Err, Ok, type Result } from "@unkey/error";
 import SuperJSON from "superjson";
 import { CacheError } from "../errors";
 import type { Entry, Store } from "../stores";
@@ -64,12 +64,11 @@ export class EncryptedStore<TNamespace extends string, TValue = unknown>
       const { iv, ciphertext } = res.val.value as { iv: string; ciphertext: string };
       const decrypted = await this.decrypt(iv, ciphertext);
 
-      res.val.value = SuperJSON.parse(decrypted);
+      // Return a new entry: the inner store may hold on to the one it returned.
+      return Ok({ ...res.val, value: SuperJSON.parse<TValue>(decrypted) });
     } catch (e) {
       return Err(new CacheError({ tier: this.name, key, message: (e as Error).message }));
     }
-
-    return res;
   }
 
   public async set(
@@ -78,10 +77,10 @@ export class EncryptedStore<TNamespace extends string, TValue = unknown>
     value: Entry<TValue>,
   ): Promise<Result<void, CacheError>> {
     const { iv, ciphertext } = await this.encrypt(SuperJSON.stringify(value.value));
-    // @ts-expect-error
-    value.value = { iv, ciphertext };
+    // Store a new entry: the caller may share `value` with other tiers.
+    const encrypted = { ...value, value: { iv, ciphertext } } as unknown as Entry<TValue>;
 
-    const res = await this.store.set(namespace, this.buildCacheKey(key), value);
+    const res = await this.store.set(namespace, this.buildCacheKey(key), encrypted);
 
     return res;
   }
