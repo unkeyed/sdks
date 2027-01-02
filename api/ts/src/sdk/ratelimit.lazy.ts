@@ -221,7 +221,7 @@ export class Ratelimit extends ClientSDK {
    * @remarks
    * Delete a rate limit namespace and all of its overrides, identified by the namespace ID or name.
    *
-   * **Important**: A deleted name cannot be reused. `ratelimit.limit` and `ratelimit.multiLimit` return 410 for it instead of creating a new namespace, so a deleted namespace does not turn into unlimited traffic. Other API nodes can take up to a minute to see the deletion.
+   * **Important**: `ratelimit.limit` and `ratelimit.multiLimit` return 410 for it instead of creating a new namespace, so a deleted namespace does not turn into unlimited traffic. Other API nodes can take up to a minute to see the deletion.
    *
    * **Required Permissions**
    *
